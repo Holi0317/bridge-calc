@@ -1,0 +1,6 @@
+allowBuilds:
+  core-js: true
+  ejs: true
+  es5-ext: true
+  fsevents: true
+  jss: true
