@@ -18,9 +18,9 @@
  * 4. Translate strings
  * 5. Add a new entry under languages zone that maps the new language to its name
  *    in all other local files
- * 6. Send a pull request on GitLab
+ * 6. Send a pull request on GitHub
  *
- * You may check out zh-tw as an example. Or open up an issue on GitLab and I'll prepare for you.
+ * You may check out zh-tw as an example. Or open up an issue on GitHub and I'll prepare for you.
  */
 
 const local = {

@@ -15,7 +15,7 @@ export function VersionDisplayImpl({t}: ITranslateMixin) {
         {t('Version: {{version}}', {version: `${VERSION}-${HASH}`})}
       </Typography>
       <Typography variant="body1">
-        <a href="https://gitlab.com/holi0317/bridge-calc/tags" rel="noopener" target="_blank">{t('See Changelog')}</a>
+        <a href="https://github.com/holi0317/bridge-calc/tags" rel="noopener" target="_blank">{t('See Changelog')}</a>
       </Typography>
     </div>
   )

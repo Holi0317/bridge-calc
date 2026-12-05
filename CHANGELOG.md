@@ -1,2 +1,2 @@
 # Change log
-Please see [GitLab tags](https://gitlab.com/holi0317/bridge-calc/tags) for change log
+Please see [GitHub release](https://github.com/Holi0317/bridge-calc/releases) for change log

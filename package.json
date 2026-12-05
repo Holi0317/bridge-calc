@@ -2,16 +2,13 @@
   "name": "bridge-calc",
   "version": "2.2.2",
   "description": "Webapp for calculating mark in German Bridge",
-  "author": "Holi0317 <holliswuhollis@gmail.com>",
+  "author": "Holi0317 <whyhollis@gmail.com>",
   "license": "MIT",
-  "repository": {
-    "type": "git",
-    "url": "git://gitlab.com/holi0317/bridge-calc.git"
-  },
+  "repository": "holi0317/bridge-calc",
   "bugs": {
-    "url": "https://gitlab.com/holi0317/bridge-calc/issues"
+    "url": "https://github.com/holi0317/bridge-calc/issues"
   },
-  "homepage": "https://gitlab.com/holi0317/bridge-calc",
+  "homepage": "https://github.com/holi0317/bridge-calc",
   "main": "dist/main.js",
   "scripts": {
     "test": "jest",
