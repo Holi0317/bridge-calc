@@ -1,5 +1,5 @@
 import * as React from "react";
-import flowRight from "lodash-es/flowRight";
+import { flowRight } from "../../../utils";
 import { bindActionCreators } from "redux";
 import { connect } from "react-redux";
 import { translate } from "react-i18next";
@@ -46,11 +46,9 @@ interface IMutateNameDialogState {
   chosenMaker: string;
 }
 
-export class MutateNameDialogImpl extends React.Component {
-  public props: IMutateNameDialogProps &
-    stateType &
-    dispatchType &
-    ITranslateMixin;
+export class MutateNameDialogImpl extends React.Component<
+  IMutateNameDialogProps & stateType & dispatchType & ITranslateMixin
+> {
   public state: IMutateNameDialogState = {
     chosenMaker: "",
   };

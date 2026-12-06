@@ -1,6 +1,6 @@
 import * as React from "react";
 import { connect } from "react-redux";
-import flowRight from "lodash-es/flowRight";
+import { flowRight } from "../../utils";
 import { translate } from "react-i18next";
 import { bindActionCreators } from "redux";
 import Button from "@material-ui/core/Button";
@@ -29,9 +29,7 @@ type dispatchType = ReturnType<typeof mapDispatchToProps>;
 
 type ImportNamesDialogProps = stateType & dispatchType & ITranslateMixin;
 
-export class ImportNamesDialogImpl extends React.Component {
-  public props: ImportNamesDialogProps;
-
+export class ImportNamesDialogImpl extends React.Component<ImportNamesDialogProps> {
   public render() {
     const { open, t } = this.props;
 

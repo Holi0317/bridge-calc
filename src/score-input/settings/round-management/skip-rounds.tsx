@@ -1,5 +1,5 @@
 import * as React from "react";
-import flowRight from "lodash-es/flowRight";
+import { flowRight } from "../../../utils";
 import { translate } from "react-i18next";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
@@ -32,9 +32,9 @@ const mapDispatchToProps = (dispatch: Dispatch) =>
 type stateType = ReturnType<typeof mapStateToProps>;
 type dispatchType = ReturnType<typeof mapDispatchToProps>;
 
-export class SkipRoundsImpl extends React.Component {
-  public props: stateType & dispatchType & ITranslateMixin;
-
+export class SkipRoundsImpl extends React.Component<
+  stateType & dispatchType & ITranslateMixin
+> {
   public render() {
     const { remainingRounds, t } = this.props;
     return (

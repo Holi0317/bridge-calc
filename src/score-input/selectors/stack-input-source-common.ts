@@ -28,5 +28,5 @@ export const stackInputSourceCommonSelector = createSelector(
 );
 
 export type StackInputSourceCommon = IPlayerMap<
-  Array<IDropdownSource<number>>
+  IDropdownSource<number>[]
 > | null;

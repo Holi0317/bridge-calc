@@ -11,11 +11,11 @@ import { themeReducer } from "../../theme/theme-reducer";
 const presistConfig = {
   key: "root",
   version: 2,
-  debug: process.env.NODE_ENV === "development",
+  debug: import.meta.env.MODE === "development",
   whitelist: ["prevGames", "currentGame", "theme"],
   storage,
   migrate: createMigrate(migrations, {
-    debug: process.env.NODE_ENV === "development",
+    debug: import.meta.env.MODE === "development",
   }),
 };
 

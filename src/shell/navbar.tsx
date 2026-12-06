@@ -1,5 +1,5 @@
 import * as React from "react";
-import flowRight from "lodash-es/flowRight";
+import { flowRight } from "../utils";
 import { RouteComponentProps } from "react-router";
 import { withRouter } from "react-router-dom";
 import { translate } from "react-i18next";

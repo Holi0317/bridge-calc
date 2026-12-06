@@ -5,6 +5,6 @@ import { devEnhancer, prodEnchancer } from "./enhancer";
 
 export const store = createStore(
   rootReducer,
-  process.env.NODE_ENV === "production" ? prodEnchancer() : devEnhancer()
+  import.meta.env.MODE === "production" ? prodEnchancer() : devEnhancer()
 );
 export const persistor = persistStore(store);

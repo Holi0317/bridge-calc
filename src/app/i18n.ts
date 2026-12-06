@@ -4,7 +4,7 @@ import LngDetector from "i18next-browser-languagedetector";
 import XHR from "i18next-xhr-backend";
 import { languages } from "./languages";
 
-// TSLint 5 mistakes import.meta for an import declaration.
+// TSLint mistakes import.meta for an import declaration.
 // tslint:disable-next-line:whitespace
 const localeLoaders = import.meta.glob("./locals/*.js");
 
@@ -34,9 +34,9 @@ export const i18n = I18next.use(XHR)
       parse: (data: any) => data,
     },
     cache: {
-      enabled: process.env.NODE_ENV === "production",
+      enabled: import.meta.env.MODE === "production",
     },
-    debug: process.env.NODE_ENV === "development",
+    debug: import.meta.env.MODE === "development",
     defaultNS: "default",
     fallbackLng: "en",
     keySeparator: false,

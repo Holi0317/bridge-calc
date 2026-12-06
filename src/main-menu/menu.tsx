@@ -1,5 +1,5 @@
 import * as React from "react";
-import flowRight from "lodash-es/flowRight";
+import { flowRight } from "../utils";
 import { translate } from "react-i18next";
 import { connect } from "react-redux";
 import Grid from "@material-ui/core/Grid";

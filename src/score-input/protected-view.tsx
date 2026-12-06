@@ -1,5 +1,5 @@
 import * as React from "react";
-import flowRight from "lodash-es/flowRight";
+import { flowRight } from "../utils";
 import { bindActionCreators } from "redux";
 import { Redirect, Route } from "react-router";
 import { connect } from "react-redux";
@@ -33,9 +33,7 @@ type ProtectedViewProps = IProtectedViewProps &
   dispatchType &
   ITranslateMixin;
 
-export class ProtectedViewImpl extends React.Component {
-  public props: ProtectedViewProps;
-
+export class ProtectedViewImpl extends React.Component<ProtectedViewProps> {
   public componentWillMount() {
     this.attemptShowToast(this.props);
   }

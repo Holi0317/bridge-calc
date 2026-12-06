@@ -1,6 +1,6 @@
 import * as React from "react";
 import { bindActionCreators } from "redux";
-import flowRight from "lodash-es/flowRight";
+import { flowRight } from "../utils";
 import { connect } from "react-redux";
 import { translate } from "react-i18next";
 import { NameInputList } from "../name-input-list";

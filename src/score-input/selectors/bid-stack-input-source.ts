@@ -30,7 +30,7 @@ export const bidStackInputSourceSelector = createSelector(
     currentRound: number,
     bidMap: IPlayerMap<number>,
     playerOrder: string[]
-  ): IPlayerMap<Array<IDropdownSource<number>>> => {
+  ): IPlayerMap<IDropdownSource<number>[]> => {
     if (common) {
       return common;
     }

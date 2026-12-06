@@ -1,6 +1,6 @@
 import * as React from "react";
 import { Route, withRouter, matchPath } from "react-router-dom";
-import flowRight from "lodash-es/flowRight";
+import { flowRight } from "../utils";
 import { translate } from "react-i18next";
 import { routes } from "./routes";
 import { ITranslateMixin } from "../types";
@@ -19,12 +19,10 @@ function getActive(pathname: string): number {
 
 type LayoutProps = RouteComponentProps<any> & ITranslateMixin;
 
-export class LayoutImpl extends React.Component {
-  public props: LayoutProps;
-  public state: {
-    active: number;
-  };
-
+export class LayoutImpl extends React.Component<
+  LayoutProps,
+  { active: number }
+> {
   public componentWillMount() {
     this.setActive(this.props.location.pathname);
   }

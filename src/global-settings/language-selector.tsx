@@ -1,5 +1,5 @@
 import * as React from "react";
-import flowRight from "lodash-es/flowRight";
+import { flowRight } from "../utils";
 import { bindActionCreators } from "redux";
 import { TranslationFunction } from "i18next";
 import { connect } from "react-redux";
@@ -11,7 +11,7 @@ import { Dispatch, ITranslateMixin } from "../types";
 
 function transformLanguageArray(
   t: TranslationFunction
-): Array<IDropdownSource<string>> {
+): IDropdownSource<string>[] {
   return languages
     .filter((lang) => lang !== "cimode") // Filter away 'cimode' pseudo language created by i18next
     .map((lang) => ({
@@ -30,9 +30,9 @@ const mapDispatchToProps = (dispatch: Dispatch) =>
 
 type dispatchType = ReturnType<typeof mapDispatchToProps>;
 
-export class LanguageSelectorImpl extends React.Component {
-  public props: dispatchType & ITranslateMixin;
-
+export class LanguageSelectorImpl extends React.Component<
+  dispatchType & ITranslateMixin
+> {
   public render() {
     const { i18n, t } = this.props;
 

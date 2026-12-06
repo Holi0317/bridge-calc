@@ -1,5 +1,5 @@
 import * as React from "react";
-import flowRight from "lodash-es/flowRight";
+import { flowRight } from "../../utils";
 import { bindActionCreators } from "redux";
 import { connect } from "react-redux";
 import { translate } from "react-i18next";
@@ -39,9 +39,7 @@ type dispatchType = ReturnType<typeof mapDispatchToProps>;
 
 type StackInputProps = stateType & dispatchType & ITranslateMixin;
 
-export class StackInputImpl extends React.Component {
-  public props: StackInputProps;
-
+export class StackInputImpl extends React.Component<StackInputProps> {
   public render() {
     const {
       t,

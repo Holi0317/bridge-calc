@@ -1,5 +1,5 @@
 import * as React from "react";
-import flowRight from "lodash-es/flowRight";
+import { flowRight } from "../../utils";
 import { bindActionCreators } from "redux";
 import { connect } from "react-redux";
 import { translate } from "react-i18next";
@@ -30,9 +30,7 @@ type dispatchType = ReturnType<typeof mapDispatchToProps>;
 
 type ActionButtonsProps = stateType & dispatchType & ITranslateMixin;
 
-export class ActionButtonsImpl extends React.Component {
-  public props: ActionButtonsProps;
-
+export class ActionButtonsImpl extends React.Component<ActionButtonsProps> {
   public render() {
     const { currentGame, undo, nextDisabled, t, undoDisabled } = this.props;
     const undoHandler =

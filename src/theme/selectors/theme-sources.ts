@@ -10,7 +10,7 @@ import { IDropdownSource } from "../../material/dropdown";
  */
 export function themeSourcesSelector(
   t: TranslationFunction
-): Array<IDropdownSource<string>> {
+): IDropdownSource<string>[] {
   return Array.from(themes.keys()).map((theme) => ({
     value: theme,
     label: t(theme),

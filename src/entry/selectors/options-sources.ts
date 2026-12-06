@@ -29,6 +29,6 @@ export const optionsSourcesSelector = createSelector(
 );
 
 export interface IEntrySource {
-  rounds: Array<IDropdownSource<number>>;
-  startingRound: Array<IDropdownSource<number>>;
+  rounds: IDropdownSource<number>[];
+  startingRound: IDropdownSource<number>[];
 }
