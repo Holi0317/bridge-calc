@@ -1,3 +1,4 @@
+import { expect, test } from "vitest";
 import { modalEntrySelector } from "./modal-entry";
 
 function makeTree(rest) {

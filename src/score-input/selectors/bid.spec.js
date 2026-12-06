@@ -1,3 +1,4 @@
+import { expect, test } from "vitest";
 import { bidSelector, strBidSelector } from "./bid";
 import {
   genMap,

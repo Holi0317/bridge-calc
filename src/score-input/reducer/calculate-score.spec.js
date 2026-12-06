@@ -1,3 +1,4 @@
+import { expect, test } from "vitest";
 import { calculateScore } from "./calculate-score";
 
 test("it should calculate for correct guess", () => {

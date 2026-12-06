@@ -1,3 +1,4 @@
+import { expect, test } from "vitest";
 import { removeUndef } from "./remove-undef";
 
 test("removeUndef should not mutate original object", () => {

@@ -1,3 +1,4 @@
+import { expect, test } from "vitest";
 import { stageSelector } from "./stage";
 import { GameStage } from "../game-stage";
 import { waitingBidState } from "../../../test-fixtures/current-game-states";

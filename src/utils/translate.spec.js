@@ -1,3 +1,4 @@
+import { expect, test } from "vitest";
 import { trans } from "./translate";
 
 test("Empty options should return key directly", () => {

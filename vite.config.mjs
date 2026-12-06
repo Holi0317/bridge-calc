@@ -54,7 +54,7 @@ export default defineConfig(({ mode }) => ({
   },
   test: {
     environment: "jsdom",
-    globals: true,
+    globals: false,
     include: ["src/**/*.spec.js"],
     coverage: {
       provider: "v8",

@@ -1,3 +1,4 @@
+import { expect, test } from "vitest";
 import { themeReducer as reducer } from "./theme-reducer";
 import { setThemeAction } from "./actions/set-theme";
 import { toggleDarkAction } from "./actions/toggle-dark";

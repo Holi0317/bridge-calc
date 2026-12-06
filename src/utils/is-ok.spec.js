@@ -1,3 +1,4 @@
+import { expect, test } from "vitest";
 import { isOk } from "./is-ok";
 
 test("isOK should return true when empty object is passed in", () => {

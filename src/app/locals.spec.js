@@ -1,3 +1,4 @@
+import { expect, test } from "vitest";
 import * as path from "path";
 import { promises as fs } from "fs";
 import { languages } from "./languages";

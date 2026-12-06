@@ -1,3 +1,4 @@
+import { describe, expect, test } from "vitest";
 import { computeData } from "./compute-data";
 import {
   genMap,

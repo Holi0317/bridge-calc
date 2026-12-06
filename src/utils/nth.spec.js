@@ -1,3 +1,4 @@
+import { expect, test } from "vitest";
 import { nth } from "./nth";
 
 test("nth should work when given index is below array.length", () => {

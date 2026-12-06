@@ -1,3 +1,4 @@
+import { expect, test } from "vitest";
 import { selectedThemeSelector } from "./selected-theme";
 
 test("it should select correct attribute", () => {

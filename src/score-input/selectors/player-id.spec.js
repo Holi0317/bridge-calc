@@ -1,3 +1,4 @@
+import { expect, test } from "vitest";
 import { playerIDSelector } from "./player-id";
 import { waitingBidState } from "../../../test-fixtures/current-game-states";
 

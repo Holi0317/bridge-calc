@@ -1,3 +1,4 @@
+import { expect, test } from "vitest";
 import { makePrevGamesTree } from "../../../test-fixtures/prev-games-state";
 import { reversedPrevGamesSelector } from "./reversed-prev-games";
 

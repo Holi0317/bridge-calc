@@ -1,7 +1,7 @@
 import { winAction } from "./win";
 import { ActionTypes } from "../../action-types";
 import { genMap } from "../../../test-fixtures/current-game-states";
-import { vi } from "vitest";
+import { afterEach, beforeEach, expect, test, vi } from "vitest";
 
 beforeEach(() => {
   vi.useFakeTimers();

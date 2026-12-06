@@ -1,3 +1,4 @@
+import { expect, test } from "vitest";
 import { settingsReducer as reducer } from "./reducer";
 import { defaultState } from "../../../test-fixtures/settings-state";
 import {

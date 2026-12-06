@@ -1,3 +1,4 @@
+import { expect, test } from "vitest";
 import { isArrayEqual } from "./is-array-equal";
 
 test("it should pass for two empty arrays", () => {

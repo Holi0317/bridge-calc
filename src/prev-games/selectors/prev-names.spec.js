@@ -1,3 +1,4 @@
+import { expect, test } from "vitest";
 import { makePrevGamesTree } from "../../../test-fixtures/prev-games-state";
 import { prevNamesSelector } from "./prev-names";
 import { gameStateToPrevGame } from "../converter";

@@ -1,3 +1,4 @@
+import { expect, test } from "vitest";
 import { isDarkThemeSelector } from "./is-dark-theme";
 
 /**

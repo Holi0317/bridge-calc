@@ -1,3 +1,4 @@
+import { expect, test } from "vitest";
 import { makeSettingsTree } from "../../../../test-fixtures/settings-state";
 import { PANEL } from "../panel";
 import { expandedPanelSelector } from "./expanded-panel";

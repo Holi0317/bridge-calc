@@ -1,3 +1,4 @@
+import { expect, test } from "vitest";
 import { computeScores } from "./compute-scores";
 import { genMap } from "../../../test-fixtures/current-game-states";
 

@@ -1,3 +1,4 @@
+import { expect, test } from "vitest";
 import { namesSelector } from "./names";
 import {
   genMap,

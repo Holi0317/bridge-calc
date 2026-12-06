@@ -1,3 +1,4 @@
+import { expect, test } from "vitest";
 import { toastSingletonReducer } from "./toast-singleton-reducer";
 import { showToastAction } from "./actions/show-toast";
 import { closeToastAction } from "./actions/close-toast";

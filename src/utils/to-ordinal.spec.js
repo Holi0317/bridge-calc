@@ -1,3 +1,4 @@
+import { expect, test } from "vitest";
 import { toOrdinal } from "./to-ordinal";
 
 test("toOrdinal should work on 1", () => {

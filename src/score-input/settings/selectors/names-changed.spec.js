@@ -1,3 +1,4 @@
+import { expect, test } from "vitest";
 import { genMap } from "../../../../test-fixtures/current-game-states";
 import { namesChangedSelector } from "./names-changed";
 

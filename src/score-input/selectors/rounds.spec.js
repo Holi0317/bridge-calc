@@ -1,3 +1,4 @@
+import { expect, test } from "vitest";
 import { roundsSelector } from "./rounds";
 import { waitingBidState } from "../../../test-fixtures/current-game-states";
 

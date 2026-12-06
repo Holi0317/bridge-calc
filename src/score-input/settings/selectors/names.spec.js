@@ -1,3 +1,4 @@
+import { expect, test } from "vitest";
 import { namesSelector } from "../../../../src/score-input/settings/selectors/names";
 import { makeSettingsTree } from "../../../../test-fixtures/settings-state";
 
