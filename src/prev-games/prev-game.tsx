@@ -1,5 +1,5 @@
 import * as React from "react";
-import format from "date-fns/format";
+import { format } from "date-fns";
 import { translate } from "react-i18next";
 import ListItem from "@material-ui/core/ListItem";
 import ListItemText from "@material-ui/core/ListItemText";
@@ -9,6 +9,7 @@ import Tooltip from "@material-ui/core/Tooltip";
 import DeleteIcon from "@material-ui/icons/Delete";
 import { PrevGameEntry } from "./types";
 import { ITranslateMixin } from "../types";
+import { getDateLocale } from "../app/date-locale";
 
 export interface IPrevGameProps extends ITranslateMixin {
   game: PrevGameEntry;
@@ -24,7 +25,9 @@ export class PrevGameImpl extends React.Component<IPrevGameProps> {
       <ListItem button onClick={requestDetail}>
         <ListItemText
           primary={t("Game on {{date}}", {
-            date: format(game.startTime, "DD MMM YYYY"),
+            date: format(game.startTime, "dd MMM yyyy", {
+              locale: getDateLocale(),
+            }),
           })}
           secondary={t("With {{players}}", {
             players: Object.values(game.names).join(", "),
