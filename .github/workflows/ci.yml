@@ -90,7 +90,10 @@ jobs:
           set -o pipefail
           output="$(pnpm exec wrangler preview --name "pr-${{ github.event.pull_request.number }}" --json)"
           printf '%s\n' "$output"
-          url="$(printf '%s' "$output" | jq -er '.preview.urls[0]')"
+          # workers-sdk#16028: static-assets workers print asset-upload
+          # progress before the JSON payload; keep only the JSON object.
+          json="$(printf '%s\n' "$output" | awk '/^\{/{f=1} f')"
+          url="$(printf '%s' "$json" | jq -er '.preview.urls[0]')"
           echo "preview_url=$url" >> "$GITHUB_OUTPUT"
 
       # Sticky PR comment: updates the previous comment instead of spamming.
@@ -113,8 +116,11 @@ jobs:
           set -o pipefail
           output="$(pnpm exec wrangler preview --name main --json)"
           printf '%s\n' "$output"
-          url="$(printf '%s' "$output" | jq -er '.preview.urls[0]')"
-          echo "Preview $preview_name: $url" >> "$GITHUB_STEP_SUMMARY"
+          # workers-sdk#16028: static-assets workers print asset-upload
+          # progress before the JSON payload; keep only the JSON object.
+          json="$(printf '%s\n' "$output" | awk '/^\{/{f=1} f')"
+          url="$(printf '%s' "$json" | jq -er '.preview.urls[0]')"
+          echo "Preview: $url" >> "$GITHUB_STEP_SUMMARY"
 
       # Tag: production deploy.
       - name: Deploy production (tag)
