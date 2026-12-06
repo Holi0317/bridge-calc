@@ -8,7 +8,7 @@ import flowRight from "lodash-es/flowRight";
 import { entryOptionsValidator, isEntryOptionsValid } from "./entry-validator";
 import { startAction } from "../score-input/actions/start";
 import { IRootState, ITranslateMixin, Dispatch } from "../types";
-import classes from "./entry.pcss";
+import classes from "./entry.module.pcss";
 
 const mapStateToProps = (state: IRootState, { t }: ITranslateMixin) => ({
   rounds: state.entry.rounds,

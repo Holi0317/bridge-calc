@@ -1,5 +1,5 @@
 export { currentGameReducer } from "./reducer";
-export { GameState } from "./types";
+export * from "./types";
 export {
   isGameState,
   isEndedState,

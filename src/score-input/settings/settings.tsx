@@ -5,7 +5,7 @@ import { RoundManagement } from "./round-management";
 import { SettingsInitializer } from "./settings-initializer";
 import { ChangeMaker } from "./change-maker";
 import { ProtectedView } from "../protected-view";
-import classes from "./settings.pcss";
+import classes from "./settings.module.pcss";
 
 export function SettingsImpl() {
   return (

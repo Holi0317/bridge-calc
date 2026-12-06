@@ -2,9 +2,9 @@ import * as React from "react";
 import { translate } from "react-i18next";
 import { ITranslateMixin } from "../types";
 import Typography from "@material-ui/core/Typography";
-import classes from "./version-display.pcss";
+import classes from "./version-display.module.pcss";
 
-// Variables is injected by webpack
+// Variables are injected by Vite
 declare const VERSION: string;
 declare const HASH: string;
 

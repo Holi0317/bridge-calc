@@ -1,5 +1,5 @@
 import * as React from "react";
-import classes from "./container.pcss";
+import classes from "./container.module.pcss";
 
 interface IContainerProps {
   children: React.ReactNode;

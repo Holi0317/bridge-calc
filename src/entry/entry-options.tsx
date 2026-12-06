@@ -10,7 +10,7 @@ import {
 } from "./actions/set-entry-props";
 import { optionsSourcesSelector } from "./selectors/options-sources";
 import { Dispatch, IRootState, ITranslateMixin } from "../types";
-import classes from "./entry.pcss";
+import classes from "./entry.module.pcss";
 
 const mapStateToProps = (state: IRootState) => {
   const { entry } = state;

@@ -13,7 +13,7 @@ import { toggleExpandAction } from "../actions/toggle-expand";
 import { PANEL } from "../panel";
 import { MakerEditor } from "./maker-editor";
 import { Dispatch, IRootState, ITranslateMixin } from "../../../types";
-import classes from "../settings.pcss";
+import classes from "../settings.module.pcss";
 
 const mapStateToProps = (state: IRootState) => ({
   disabled: changeMakerDisabledSelector(state),

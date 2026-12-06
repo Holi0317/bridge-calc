@@ -1,14 +1,12 @@
 import * as React from "react";
-import * as Loadable from "react-loadable";
+import Loadable from "react-loadable";
 import { connect } from "react-redux";
 import { Loading } from "./loading";
 import { IRootState } from "../types";
 import { Redirect } from "react-router";
 
 const importer = () =>
-  import(
-    "../score-input/layout" /* webpackChunkName: "score-input-view" */
-  ).then((mod) => mod.Layout);
+  import("../score-input/layout").then((mod) => mod.Layout);
 
 export const Content = Loadable({
   loader: importer,
