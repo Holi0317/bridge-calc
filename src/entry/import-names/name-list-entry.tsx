@@ -1,5 +1,5 @@
 import * as React from "react";
-import flowRight from "lodash-es/flowRight";
+import { flowRight } from "../../utils";
 import { bindActionCreators } from "redux";
 import { connect } from "react-redux";
 import { translate } from "react-i18next";
@@ -28,9 +28,9 @@ interface INameEntryProps {
   name: string[];
 }
 
-export class NameListEntryImpl extends React.Component {
-  public props: INameEntryProps & dispatchType & ITranslateMixin;
-
+export class NameListEntryImpl extends React.Component<
+  INameEntryProps & dispatchType & ITranslateMixin
+> {
   public render() {
     return (
       <ListItem button onClick={this.setNames}>

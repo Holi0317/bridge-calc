@@ -1,5 +1,5 @@
 import * as React from "react";
-import flowRight from "lodash-es/flowRight";
+import { flowRight } from "../utils";
 import { connect } from "react-redux";
 import { translate } from "react-i18next";
 import { bindActionCreators } from "redux";
@@ -18,11 +18,9 @@ type dispatchType = ReturnType<typeof mapDispatchToProps>;
 
 type SWRegProps = dispatchType & ITranslateMixin;
 
-class SWRegImpl extends React.Component {
-  public props: SWRegProps;
-
+class SWRegImpl extends React.Component<SWRegProps> {
   public componentDidMount() {
-    if (process.env.NODE_ENV === "production" && "serviceWorker" in navigator) {
+    if (import.meta.env.MODE === "production" && "serviceWorker" in navigator) {
       this.install();
     }
   }

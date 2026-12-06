@@ -1,5 +1,5 @@
 import * as React from "react";
-import flowRight from "lodash-es/flowRight";
+import { flowRight } from "../../utils";
 import { connect } from "react-redux";
 import { translate } from "react-i18next";
 import { endTimeSelector, startTimeSelector } from "../selectors/time";
@@ -32,9 +32,9 @@ const mapStateToProps = (state: IRootState) => ({
 
 type stateType = ReturnType<typeof mapStateToProps>;
 
-export class UsedTimeDisplayImpl extends React.Component {
-  public props: stateType & ITranslateMixin;
-
+export class UsedTimeDisplayImpl extends React.Component<
+  stateType & ITranslateMixin
+> {
   public state = {
     time: "00:00:00",
   };

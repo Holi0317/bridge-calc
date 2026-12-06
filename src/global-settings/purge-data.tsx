@@ -1,5 +1,5 @@
 import * as React from "react";
-import flowRight from "lodash-es/flowRight";
+import { flowRight } from "../utils";
 import { bindActionCreators } from "redux";
 import { translate } from "react-i18next";
 import { connect } from "react-redux";
@@ -23,9 +23,7 @@ type dispatchType = ReturnType<typeof mapDispatchToProps>;
 
 type PurgeDataProps = dispatchType & ITranslateMixin;
 
-export class PurgeDataImpl extends React.Component {
-  public props: PurgeDataProps;
-
+export class PurgeDataImpl extends React.Component<PurgeDataProps> {
   public render() {
     const { t } = this.props;
     return (

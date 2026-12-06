@@ -35,7 +35,7 @@ function safeCounter() {
 
 export function cuid(): string {
   // Make cuid behave a simple counter in testing environment for easier snapshot testing.
-  if (process.env.NODE_ENV === "test") {
+  if (import.meta.env.MODE === "test") {
     return "" + c++;
   }
 

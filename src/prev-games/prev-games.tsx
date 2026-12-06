@@ -1,5 +1,5 @@
 import * as React from "react";
-import flowRight from "lodash-es/flowRight";
+import { flowRight } from "../utils";
 import { translate } from "react-i18next";
 import { bindActionCreators } from "redux";
 import { connect } from "react-redux";
@@ -38,12 +38,9 @@ const mapDispatchToProps = (dispatch: Dispatch) =>
 type stateType = ReturnType<typeof mapStateToProps>;
 type dispatchType = ReturnType<typeof mapDispatchToProps>;
 
-export class PrevGamesImpl extends React.Component {
-  public props: stateType &
-    dispatchType &
-    RouteComponentProps<any> &
-    ITranslateMixin;
-
+export class PrevGamesImpl extends React.Component<
+  stateType & dispatchType & RouteComponentProps<any> & ITranslateMixin
+> {
   public render() {
     const { havePrevGame, prevGames, t } = this.props;
     if (havePrevGame) {

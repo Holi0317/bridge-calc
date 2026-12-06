@@ -8,7 +8,7 @@ import { IDropdownSource } from "../../../material/dropdown";
  */
 export const makerSourceSelector = createSelector(
   namesSelector,
-  (names: IPlayerMap<string>): Array<IDropdownSource<string>> =>
+  (names: IPlayerMap<string>): IDropdownSource<string>[] =>
     Object.entries(names).map(([ID, name]) => ({
       value: ID,
       label: name,

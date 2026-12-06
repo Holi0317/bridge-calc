@@ -1,5 +1,5 @@
 import * as React from "react";
-import flowRight from "lodash-es/flowRight";
+import { flowRight } from "../utils";
 import { connect } from "react-redux";
 import { translate } from "react-i18next";
 import { bindActionCreators } from "redux";
@@ -25,9 +25,9 @@ const mapDispatchToProps = (dispatch: Dispatch) =>
 
 type dispatchType = ReturnType<typeof mapDispatchToProps>;
 
-export class MigrationExecImpl extends React.Component {
-  public props: dispatchType & ITranslateMixin;
-
+export class MigrationExecImpl extends React.Component<
+  dispatchType & ITranslateMixin
+> {
   public componentDidMount() {
     setTimeout(() => {
       if (hasOldData()) {

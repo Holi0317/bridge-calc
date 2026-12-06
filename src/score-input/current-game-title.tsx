@@ -1,5 +1,5 @@
 import * as React from "react";
-import flowRight from "lodash-es/flowRight";
+import { flowRight } from "../utils";
 import { connect } from "react-redux";
 import { translate } from "react-i18next";
 import { gameTitleSelector } from "./selectors/game-title";
@@ -9,9 +9,9 @@ const mapStateToProps = (state: IRootState, { t }: ITranslateMixin) => ({
   title: gameTitleSelector(state, t),
 });
 
-export class CurrentGameTitleImpl extends React.Component {
-  public props: ReturnType<typeof mapStateToProps>;
-
+export class CurrentGameTitleImpl extends React.Component<
+  ReturnType<typeof mapStateToProps>
+> {
   public render() {
     const { title } = this.props;
     return <span>{title}</span>;

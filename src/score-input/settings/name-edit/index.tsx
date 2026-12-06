@@ -1,6 +1,6 @@
 import * as React from "react";
 import { bindActionCreators } from "redux";
-import flowRight from "lodash-es/flowRight";
+import { flowRight } from "../../../utils";
 import { translate } from "react-i18next";
 import { connect } from "react-redux";
 import ExpansionPanel from "@material-ui/core/ExpansionPanel";
@@ -31,9 +31,9 @@ const mapDispatchToProps = (dispatch: Dispatch) =>
 type stateType = ReturnType<typeof mapStateToProps>;
 type dispatchType = ReturnType<typeof mapDispatchToProps>;
 
-export class NameEditImpl extends React.Component {
-  public props: stateType & dispatchType & ITranslateMixin;
-
+export class NameEditImpl extends React.Component<
+  stateType & dispatchType & ITranslateMixin
+> {
   public render() {
     const { expanded, disabled, toggleExpand, t } = this.props;
     const subHeading = disabled

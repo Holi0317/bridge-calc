@@ -1,5 +1,5 @@
 import * as React from "react";
-import flowRight from "lodash-es/flowRight";
+import { flowRight } from "../../../utils";
 import { connect } from "react-redux";
 import { translate } from "react-i18next";
 import Button from "@material-ui/core/Button";
@@ -16,9 +16,9 @@ interface IActionButtonProps {
   requestDialog(): void;
 }
 
-export class ActionButtonsImpl extends React.Component {
-  public props: IActionButtonProps & stateType & ITranslateMixin;
-
+export class ActionButtonsImpl extends React.Component<
+  IActionButtonProps & stateType & ITranslateMixin
+> {
   public render() {
     const { changeDisabled, requestDialog, t } = this.props;
 

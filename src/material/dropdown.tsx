@@ -14,7 +14,7 @@ export interface IDropdownSource<T extends number | string> {
 }
 
 export interface IDropdownProps<T extends number | string> {
-  source: Array<IDropdownSource<T>>;
+  source: IDropdownSource<T>[];
   label: string;
   error?: string;
   value: T;
@@ -25,8 +25,7 @@ export interface IDropdownProps<T extends number | string> {
 
 export class Dropdown<
   SourceType extends number | string
-> extends React.Component {
-  public props: IDropdownProps<SourceType>;
+> extends React.Component<IDropdownProps<SourceType>> {
   private readonly _uid: string;
 
   constructor(props: IDropdownProps<SourceType>) {

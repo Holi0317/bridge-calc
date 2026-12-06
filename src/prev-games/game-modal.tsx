@@ -1,5 +1,5 @@
 import * as React from "react";
-import flowRight from "lodash-es/flowRight";
+import { flowRight } from "../utils";
 import { RouteComponentProps, withRouter } from "react-router";
 import { bindActionCreators } from "redux";
 import { connect } from "react-redux";
@@ -42,11 +42,11 @@ const mapDispatchToProps = (dispatch: Dispatch) =>
 type stateType = ReturnType<typeof mapStateToProps>;
 type dispatchType = ReturnType<typeof mapDispatchToProps>;
 
-export class GameModalImpl extends React.Component {
-  public props: stateType &
+export class GameModalImpl extends React.Component<
+  stateType &
     dispatchType & { fullScreen: boolean } & ITranslateMixin &
-    RouteComponentProps<any>;
-
+    RouteComponentProps<any>
+> {
   public render() {
     const { entry, fullScreen, close, t } = this.props;
 

@@ -4,7 +4,7 @@ import { translate } from "react-i18next";
 import { connect } from "react-redux";
 import { RouteComponentProps, withRouter } from "react-router";
 import Button from "@material-ui/core/Button";
-import flowRight from "lodash-es/flowRight";
+import { flowRight } from "../utils";
 import { entryOptionsValidator, isEntryOptionsValid } from "./entry-validator";
 import { startAction } from "../score-input/actions/start";
 import { IRootState, ITranslateMixin, Dispatch } from "../types";
@@ -29,9 +29,7 @@ type EntryStartButtonProps = stateType &
   RouteComponentProps<any> &
   ITranslateMixin;
 
-export class EntryStartButtonImpl extends React.PureComponent {
-  public props: EntryStartButtonProps;
-
+export class EntryStartButtonImpl extends React.PureComponent<EntryStartButtonProps> {
   public render() {
     const { valid, miscError, t } = this.props;
     return (

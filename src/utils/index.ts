@@ -11,4 +11,5 @@ export { whitelistKeys } from "./whitelist-keys";
 export { isPlayerMapOf } from "./is-player-map-of";
 export { isArrayOf } from "./is-array-of";
 export { isArrayEqual } from "./is-array-equal";
+export { flowRight } from "./flow-right";
 export { cuid, slug } from "./cuid";

@@ -31,7 +31,7 @@ export const winStackInputSourceSelector = createSelector(
     playerID: string[],
     currentRound: number,
     winMap: IPlayerMap<number>
-  ): IPlayerMap<Array<IDropdownSource<number>>> => {
+  ): IPlayerMap<IDropdownSource<number>[]> => {
     if (common) {
       return common;
     }
