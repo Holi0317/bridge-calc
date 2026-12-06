@@ -22,5 +22,5 @@ export function winSelector(state: IRootState): IPlayerMap<number> {
  */
 export const strWinSelector = createSelector(
   winSelector,
-  (win: IPlayerMap<number>) => mapValues(win, (value) => value + "")
+  (win: IPlayerMap<number>) => mapValues(win, (value) => `${value  }`)
 );
