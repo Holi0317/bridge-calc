@@ -17,7 +17,7 @@ import { showGameModalAction } from "./actions/game-modal";
 import { havePrevGamesSelector } from "./selectors/have-prev-games";
 import { reversedPrevGamesSelector } from "./selectors/reversed-prev-games";
 import { IRootState, Dispatch, ITranslateMixin } from "../types";
-import classes from "./prev-games.module.pcss";
+import classes from "./prev-games.module.css";
 
 const mapStateToProps = (state: IRootState) => ({
   currentGame: state.currentGame,

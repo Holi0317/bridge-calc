@@ -2,7 +2,7 @@ import * as React from "react";
 import { TileLink } from "./tile-link";
 import Paper from "@material-ui/core/Paper";
 import Typography from "@material-ui/core/Typography";
-import classes from "./tile.module.pcss";
+import classes from "./tile.module.css";
 
 export interface ITileProps {
   /** Title of the tile */

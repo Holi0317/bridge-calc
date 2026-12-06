@@ -14,8 +14,8 @@
 
 .skip-rounds-btn {
   margin-right: 1em !important;
+}
 
-  &:last-child {
-    margin-right: 0 !important;
-  }
+.skip-rounds-btn:last-child {
+  margin-right: 0 !important;
 }

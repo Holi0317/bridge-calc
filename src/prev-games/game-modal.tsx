@@ -22,7 +22,7 @@ import { deleteGameAction } from "./actions/delete-game";
 import { closeGameModalAction } from "./actions/game-modal";
 import { replaceCurrentGameAction } from "../score-input/actions/replace-current-game";
 import { Dispatch, IRootState, ITranslateMixin } from "../types";
-import classes from "./prev-games.module.pcss";
+import classes from "./prev-games.module.css";
 
 const mapStateToProps = (state: IRootState) => ({
   entry: modalEntrySelector(state),

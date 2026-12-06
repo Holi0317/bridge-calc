@@ -1,7 +1,7 @@
 import * as React from "react";
 import { translate } from "react-i18next";
 import { ITranslateMixin } from "../types";
-import classes from "./ouch.module.pcss";
+import classes from "./ouch.module.css";
 
 function reload() {
   window.location.reload();

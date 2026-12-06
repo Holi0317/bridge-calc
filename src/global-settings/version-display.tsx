@@ -2,7 +2,7 @@ import * as React from "react";
 import { translate } from "react-i18next";
 import { ITranslateMixin } from "../types";
 import Typography from "@material-ui/core/Typography";
-import classes from "./version-display.module.pcss";
+import classes from "./version-display.module.css";
 
 // Variables are injected by Vite
 declare const VERSION: string;

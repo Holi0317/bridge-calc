@@ -2,7 +2,7 @@ import * as React from "react";
 import { arrayMove, SortEnd } from "react-sortable-hoc";
 import { Container } from "./container";
 import { INameInputListProps } from "./types";
-import classes from "./name-input-list.module.pcss";
+import classes from "./name-input-list.module.css";
 
 function createSortEndHandler<T>(items: T[], change: (item: T[]) => void) {
   return ({ oldIndex, newIndex }: SortEnd) =>

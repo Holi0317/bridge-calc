@@ -8,19 +8,19 @@
   overflow: hidden;
   box-sizing: border-box;
   text-align: center;
+}
 
-  &:active {
-    background: var(--selected-color);
-  }
+.tile:active {
+  background: var(--selected-color);
 }
 
 .icon-container {
   margin: 0 auto;
+}
 
-  & > svg {
-    width: 92px !important;
-    height: 92px !important;
-  }
+.icon-container > svg {
+  width: 92px !important;
+  height: 92px !important;
 }
 
 .title-container {

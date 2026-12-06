@@ -1,4 +1,4 @@
-declare module "*.pcss" {
+declare module "*.module.css" {
   interface IClassNames {
     [className: string]: string;
   }

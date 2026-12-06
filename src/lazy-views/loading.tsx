@@ -2,7 +2,7 @@ import * as React from "react";
 import * as Loadable from "react-loadable";
 import { Spinner } from "../material/spinner";
 import { Ouch } from "../error-boundary/ouch";
-import classes from "./loading.module.pcss";
+import classes from "./loading.module.css";
 
 export function Loading({ error, pastDelay }: Loadable.LoadingComponentProps) {
   if (error) {

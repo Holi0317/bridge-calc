@@ -1,5 +1,5 @@
 import * as React from "react";
-import classes from "./spinner.module.pcss";
+import classes from "./spinner.module.css";
 
 export function Spinner() {
   return (
