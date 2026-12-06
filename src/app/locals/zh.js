@@ -165,10 +165,7 @@ const local = {
   'Waiting for Bid stack': '等待輸入估計墩數',
   'Waiting for win stack': '等待輸入贏取墩數',
   'Ended': '已完結',
-  'Load': '載入',
-
-  // Data migration from v1
-  'Migrated game data from old version': '已經從舊版本中匯入資料'
+  'Load': '載入'
 }
 
 export default local
