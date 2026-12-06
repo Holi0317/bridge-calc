@@ -1,8 +1,7 @@
 import * as React from "react";
 import { translate } from "react-i18next";
 import { TranslationFunction } from "i18next";
-import format from "date-fns/format";
-import distanceInWords from "date-fns/distance_in_words";
+import { format, formatDistance } from "date-fns";
 import Table from "@material-ui/core/Table";
 import TableBody from "@material-ui/core/TableBody";
 import TableRow from "@material-ui/core/TableRow";
@@ -10,6 +9,7 @@ import TableCell from "@material-ui/core/TableCell";
 import { GameStage } from "../score-input/game-stage";
 import { PrevGameEntry } from "./types";
 import { ITranslateMixin } from "../types";
+import { getDateLocale } from "../app/date-locale";
 
 function gameStage(stage: GameStage, t: TranslationFunction): string {
   switch (stage) {
@@ -36,7 +36,9 @@ export class EntryDetailImpl extends React.Component<IEntryDetailProps> {
           <TableRow>
             <TableCell>{t("Starting time")}</TableCell>
             <TableCell>
-              {format(entry.startTime, "DD MMM YYYY HH:mm:ss")}
+              {format(entry.startTime, "dd MMM yyyy HH:mm:ss", {
+                locale: getDateLocale(),
+              })}
             </TableCell>
           </TableRow>
 
@@ -59,7 +61,9 @@ export class EntryDetailImpl extends React.Component<IEntryDetailProps> {
             <TableRow>
               <TableCell>{t("Ending time")}</TableCell>
               <TableCell>
-                {format(entry.endTime, "DD MMM YYYY HH:mm:ss")}
+                {format(entry.endTime, "dd MMM yyyy HH:mm:ss", {
+                  locale: getDateLocale(),
+                })}
               </TableCell>
             </TableRow>
           ) : (
@@ -73,7 +77,9 @@ export class EntryDetailImpl extends React.Component<IEntryDetailProps> {
             <TableRow>
               <TableCell>{t("Time used")}</TableCell>
               <TableCell>
-                {distanceInWords(entry.startTime, entry.endTime)}
+                {formatDistance(entry.startTime, entry.endTime, {
+                  locale: getDateLocale(),
+                })}
               </TableCell>
             </TableRow>
           )}
