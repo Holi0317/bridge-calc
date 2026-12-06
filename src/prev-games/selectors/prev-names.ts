@@ -1,6 +1,6 @@
-import {createSelector} from 'reselect'
-import {PrevGameEntry} from '../types'
-import {prevGamesSelector} from './prev-games'
+import { createSelector } from "reselect";
+import { PrevGameEntry } from "../types";
+import { prevGamesSelector } from "./prev-games";
 
 /**
  * Select all names used in previous games
@@ -8,5 +8,5 @@ import {prevGamesSelector} from './prev-games'
 export const prevNamesSelector = createSelector(
   prevGamesSelector,
   (prevGames: PrevGameEntry[]): string[][] =>
-    prevGames.map(game => Object.values(game.names))
-)
+    prevGames.map((game) => Object.values(game.names))
+);

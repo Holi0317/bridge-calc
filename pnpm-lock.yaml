@@ -166,6 +166,9 @@ importers:
       eslint:
         specifier: 5.3.0
         version: 5.3.0(supports-color@5.4.0)
+      eslint-config-prettier:
+        specifier: 6.15.0
+        version: 6.15.0(eslint@5.3.0(supports-color@5.4.0))
       html-loader:
         specifier: 0.5.5
         version: 0.5.5
@@ -217,6 +220,9 @@ importers:
       preload-webpack-plugin:
         specifier: 3.0.0-beta.1
         version: 3.0.0-beta.1(html-webpack-plugin@3.2.0(webpack@4.16.5))(webpack@4.16.5)
+      prettier:
+        specifier: 2.8.8
+        version: 2.8.8
       serve:
         specifier: 9.4.2
         version: 9.4.2
@@ -226,6 +232,9 @@ importers:
       stylelint:
         specifier: 9.4.0
         version: 9.4.0(supports-color@5.4.0)
+      stylelint-config-prettier:
+        specifier: ^1.0.2
+        version: 1.0.2(stylelint@9.4.0(supports-color@5.4.0))
       stylelint-config-standard:
         specifier: 18.2.0
         version: 18.2.0(stylelint@9.4.0(supports-color@5.4.0))
@@ -2377,6 +2386,12 @@ packages:
     resolution: {integrity: sha512-IeMV45ReixHS53K/OmfKAIztN/igDHzTJUhZM3k1jMhIZWjk45SMwAtBsEXiJp3vSPmTcu6CXn7mDvFHRN66fw==}
     engines: {node: '>=4.0'}
     hasBin: true
+
+  eslint-config-prettier@6.15.0:
+    resolution: {integrity: sha512-a1+kOYLR8wMGustcgAjdydMsQ2A/2ipRPwRKUmfYaSxc9ZPcrku080Ctl6zrZzZNs/U82MjSv+qKREkoq3bJaw==}
+    hasBin: true
+    peerDependencies:
+      eslint: '>=3.14.1'
 
   eslint-scope@4.0.0:
     resolution: {integrity: sha512-1G6UTDi7Jc1ELFwnR58HV4fK9OQK4S6N985f166xqXxpjU6plxFISJa2Ba9KCQuFa8RCnj/lSFJbHo7UFDBnUA==}
@@ -4755,6 +4770,11 @@ packages:
     resolution: {integrity: sha512-s/46sYeylUfHNjI+sA/78FAHlmIuKqI9wNnzEOGehAlUUYeObv5C2mOinXBjyUyWmJ2SfcS2/ydApH4hTF4WXQ==}
     engines: {node: '>=0.10.0'}
 
+  prettier@2.8.8:
+    resolution: {integrity: sha512-tdN8qQGvNjw4CHbY+XXk0JgCXn9QiF21a55rBe5LJAU+kDyC4WQn4+awm2Xfk2lQMk5fKup9XgzTZtGkjBdP9Q==}
+    engines: {node: '>=10.13.0'}
+    hasBin: true
+
   pretty-bytes@4.0.2:
     resolution: {integrity: sha512-yJAF+AjbHKlxQ8eezMd/34Mnj/YTQ3i6kLzvVsH4l/BfIFtp444n0wVbnsn66JimZ9uBofv815aRp1zCppxlWw==}
     engines: {node: '>=4'}
@@ -5541,6 +5561,11 @@ packages:
   stylehacks@4.0.0:
     resolution: {integrity: sha512-WpONWCv5lVoBgJ1Q/t0tFV1G2+KERFuzbz0/3HD6R+NDLQReA2TNlBz6WghIYib3T37b4b0i2m2hdvwSZKgnMQ==}
     engines: {node: '>=6.9.0'}
+
+  stylelint-config-prettier@1.0.2:
+    resolution: {integrity: sha512-ZfQVYn4dn9adOEDPIEnfd+E/r1/rSS9PW9Whnkf7AvQrJcGBRH5gbXzWbjsw72kujgvs5wC5/tnvZ1e6uE4DvQ==}
+    peerDependencies:
+      stylelint: '>=8.0.0'
 
   stylelint-config-recommended@2.1.0:
     resolution: {integrity: sha512-ajMbivOD7JxdsnlS5945KYhvt7L/HwN6YeYF2BH6kE4UCLJR0YvXMf+2j7nQpJyYLZx9uZzU5G1ZOSBiWAc6yA==}
@@ -8891,6 +8916,11 @@ snapshots:
     optionalDependencies:
       source-map: 0.6.1
 
+  eslint-config-prettier@6.15.0(eslint@5.3.0(supports-color@5.4.0)):
+    dependencies:
+      eslint: 5.3.0(supports-color@5.4.0)
+      get-stdin: 6.0.0
+
   eslint-scope@4.0.0:
     dependencies:
       esrecurse: 4.2.1
@@ -11822,6 +11852,8 @@ snapshots:
 
   preserve@0.2.0: {}
 
+  prettier@2.8.8: {}
+
   pretty-bytes@4.0.2: {}
 
   pretty-error@2.1.1:
@@ -12806,6 +12838,10 @@ snapshots:
       browserslist: 4.0.1
       postcss: 6.0.23
       postcss-selector-parser: 3.1.1
+
+  stylelint-config-prettier@1.0.2(stylelint@9.4.0(supports-color@5.4.0)):
+    dependencies:
+      stylelint: 9.4.0(supports-color@5.4.0)
 
   stylelint-config-recommended@2.1.0(stylelint@9.4.0(supports-color@5.4.0)):
     dependencies:

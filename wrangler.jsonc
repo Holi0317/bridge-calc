@@ -3,11 +3,11 @@
   "compatibility_date": "2026-12-05",
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "single-page-application",
+    "not_found_handling": "single-page-application"
   },
   // Empty block: preview settings intentionally match production defaults.
   "previews": {},
   "observability": {
-    "enabled": true,
-  },
+    "enabled": true
+  }
 }
