@@ -23,7 +23,6 @@ const base = 36;
 const discreteValues = Math.pow(base, blockSize);
 
 function randomBlock() {
-  // tslint:disable-next-line:no-bitwise
   return pad(((Math.random() * discreteValues) << 0).toString(base), blockSize);
 }
 
@@ -36,7 +35,7 @@ function safeCounter() {
 export function cuid(): string {
   // Make cuid behave a simple counter in testing environment for easier snapshot testing.
   if (import.meta.env.MODE === "test") {
-    return "" + c++;
+    return `${c++}`;
   }
 
   // Starting with a lowercase letter makes it HTML element ID friendly.

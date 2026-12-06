@@ -10,7 +10,7 @@ import { showToastAction } from "../toast-singleton/actions/show-toast";
 import { IRootState, ITranslateMixin, Dispatch } from "../types";
 
 interface IProtectedViewProps {
-  comp: React.ComponentType<{}>;
+  comp: React.ComponentType<any>;
 }
 
 const mapStateToProps = (state: IRootState) => ({

@@ -43,7 +43,7 @@ export const bidStackInputSourceSelector = createSelector(
     if (bidSum <= currentRound) {
       const lastPlayerID: string = last(playerOrder)!;
       const delta = currentRound - bidSum;
-      const option = { value: delta, label: delta + "", disabled: true };
+      const option = { value: delta, label: `${delta}`, disabled: true };
 
       // All bid in the map points to the same object. A clone on the map is needed before mutating it.
       const clonedOptions = bid[lastPlayerID].slice();

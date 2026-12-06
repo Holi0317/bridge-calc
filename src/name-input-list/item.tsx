@@ -13,7 +13,7 @@ import classes from "./name-input-list.module.pcss";
 interface ISortableItemProps extends ITranslateMixin {
   value: string;
   error: string | null;
-  onChange: React.EventHandler<React.KeyboardEvent<{}>>;
+  onChange: React.EventHandler<React.KeyboardEvent<unknown>>;
   remove(): void;
 }
 

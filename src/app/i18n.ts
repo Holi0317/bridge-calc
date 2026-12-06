@@ -4,8 +4,6 @@ import LngDetector from "i18next-browser-languagedetector";
 import XHR from "i18next-xhr-backend";
 import { languages } from "./languages";
 
-// TSLint mistakes import.meta for an import declaration.
-// tslint:disable-next-line:whitespace
 const localeLoaders = import.meta.glob("./locals/*.js");
 
 function loadLocales(url: string, _options: any, callback: any) {
