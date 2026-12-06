@@ -3,7 +3,7 @@ import { connect } from "react-redux";
 import { Container } from "../../material/container";
 import { ScoreboardTable } from "./scoreboard-table";
 import { IRootState } from "../../types";
-import classes from "./scoreboard.module.pcss";
+import classes from "./scoreboard.module.css";
 
 const mapStateToProps = (state: IRootState) => ({
   entry: state.currentGame,

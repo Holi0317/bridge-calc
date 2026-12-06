@@ -8,7 +8,7 @@ import { flowRight } from "../utils";
 import { entryOptionsValidator, isEntryOptionsValid } from "./entry-validator";
 import { startAction } from "../score-input/actions/start";
 import { IRootState, ITranslateMixin, Dispatch } from "../types";
-import classes from "./entry.module.pcss";
+import classes from "./entry.module.css";
 
 const mapStateToProps = (state: IRootState, { t }: ITranslateMixin) => ({
   rounds: state.entry.rounds,

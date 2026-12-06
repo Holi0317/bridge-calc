@@ -1,4 +1,5 @@
 import js from "@eslint/js";
+import css from "@eslint/css";
 import tseslint from "typescript-eslint";
 import prettier from "eslint-config-prettier";
 import globals from "globals";
@@ -49,12 +50,6 @@ export default tseslint.config(
     },
   },
 
-  // postcss.config.js is CommonJS.
-  {
-    files: ["postcss.config.js"],
-    languageOptions: { sourceType: "commonjs" },
-  },
-
   // TypeScript: sources, typings, and typed config files (e2e, playwright).
   ...tseslint.configs.recommended,
   {
@@ -95,6 +90,21 @@ export default tseslint.config(
     rules: {
       // CommonJS configs legitimately use require().
       "@typescript-eslint/no-require-imports": "off",
+    },
+  },
+
+  // CSS: correctness-focused rules only; Prettier handles formatting.
+  {
+    ...css.configs.recommended,
+    files: ["**/*.css"],
+    language: "css/css",
+    rules: {
+      ...css.configs.recommended.rules,
+      // Legacy MUI v1 overrides rely on !important.
+      "css/no-important": "off",
+      // Theme custom properties are assigned from JS at runtime
+      // (src/theme/selectors/css-props.ts), not from any stylesheet.
+      "css/no-invalid-properties": ["error", { allowUnknownVariables: true }],
     },
   },
 

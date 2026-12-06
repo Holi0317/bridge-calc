@@ -9,7 +9,7 @@ import TableBody from "@material-ui/core/TableBody";
 import { GameState } from "../reducer";
 import { computeData } from "./compute-data";
 import { ITranslateMixin } from "../../types";
-import classes from "./scoreboard.module.pcss";
+import classes from "./scoreboard.module.css";
 
 interface IScoreboardTableProps extends ITranslateMixin {
   entry: NonNullable<GameState>;

@@ -1,6 +1,6 @@
 import * as React from "react";
 import { Link } from "react-router-dom";
-import classes from "./tile.module.pcss";
+import classes from "./tile.module.css";
 
 export interface ITileLinkProps {
   /**

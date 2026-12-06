@@ -3,7 +3,7 @@ import { translate } from "react-i18next";
 import { Link } from "react-router-dom";
 import AlertError from "@material-ui/icons/Error";
 import { ITranslateMixin } from "../types";
-import classes from "./not-found.module.pcss";
+import classes from "./not-found.module.css";
 
 export function NotFoundImpl({ t }: ITranslateMixin) {
   return (

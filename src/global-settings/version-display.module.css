@@ -1,0 +1,12 @@
+.text {
+  padding-top: 0.5em;
+}
+
+.text a {
+  color: #ff4081;
+  text-decoration: none;
+}
+
+.text a:hover {
+  text-decoration: underline;
+}

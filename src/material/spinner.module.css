@@ -6,12 +6,12 @@ Credit to https://codepen.io/jczimm/pen/vEBpoL
   position: relative;
   margin: 0 auto;
   width: 100px;
+}
 
-  &::before {
-    content: "";
-    display: block;
-    padding-top: 100%;
-  }
+.spinner::before {
+  content: "";
+  display: block;
+  padding-top: 100%;
 }
 
 .circular {
