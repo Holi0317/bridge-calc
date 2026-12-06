@@ -1,7 +1,5 @@
 import { createSelector } from "reselect";
-import sumBy from "lodash-es/sumBy";
-import mapValues from "lodash-es/mapValues";
-import last from "lodash-es/last";
+import { mapValues } from "es-toolkit";
 import { TranslationFunction } from "i18next";
 import { stageSelector } from "../selectors/stage";
 import { playerOrderSelector } from "../selectors/player-order";
@@ -31,7 +29,10 @@ function validateBid(
   if (!opts.bid) {
     return null;
   }
-  const sum: number = sumBy(Object.entries(opts.bid), ([, value]) => value);
+  const sum: number = Object.values(opts.bid).reduce(
+    (acc, value) => acc + value,
+    0
+  );
   return sum === opts.currentRound
     ? { [opts.lastPlayerID]: t("Cannot choose that") }
     : null;
@@ -44,7 +45,10 @@ function validateWin(
   if (!opts.win || /* Is empty? */ isOk(opts.win)) {
     return null;
   }
-  const sum: number = sumBy(Object.entries(opts.win), ([, value]) => value);
+  const sum: number = Object.values(opts.win).reduce(
+    (acc, value) => acc + value,
+    0
+  );
   if (sum === opts.currentRound) {
     return null;
   }
@@ -78,7 +82,7 @@ export const stackInputValidator = createSelector(
     if (!stage || stage === GameStage.ended) {
       return {};
     }
-    const lastPlayerID = last(playerOrder);
+    const lastPlayerID = playerOrder[playerOrder.length - 1];
 
     const opts = {
       bid,

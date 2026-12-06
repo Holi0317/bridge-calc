@@ -1,5 +1,4 @@
-import mapValues from "lodash-es/mapValues";
-import range from "lodash-es/range";
+import { mapValues, range } from "es-toolkit";
 import { toEndedState, toWaitingBidState } from "./converter";
 import { toFront } from "../../utils";
 import { IEndedState, IWaitingBidState, IWaitingWinState } from "./types";

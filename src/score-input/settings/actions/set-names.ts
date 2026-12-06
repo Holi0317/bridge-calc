@@ -1,4 +1,3 @@
-import fromPairs from "lodash-es/fromPairs";
 import { ActionTypes } from "../../../action-types";
 import { IPlayerMap } from "../../../types";
 import { PlayerName } from "../selectors/name-input-list-source";
@@ -23,5 +22,8 @@ export function setNamesAction(newNames: IPlayerMap<string>): ISetNamesAction {
 export function setNamesFromArrayAction(
   newNames: PlayerName[]
 ): ISetNamesAction {
-  return { type: ActionTypes.SET_NAMES, newNames: fromPairs(newNames) };
+  return {
+    type: ActionTypes.SET_NAMES,
+    newNames: Object.fromEntries(newNames),
+  };
 }

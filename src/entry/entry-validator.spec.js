@@ -3,7 +3,7 @@ import {
   entryOptionsValidator as validator,
   isEntryOptionsValid,
 } from "./entry-validator";
-import range from "lodash-es/range";
+import { range } from "es-toolkit";
 import { trans } from "../utils/translate";
 import { makeEntryTree } from "../../test-fixtures/entry-options";
 
