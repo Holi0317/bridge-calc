@@ -10,8 +10,8 @@ env:
   jest: true
 
 extends:
- - eslint:recommended
- - prettier
+  - eslint:recommended
+  - prettier
 
 rules:
   getter-return: error
@@ -23,12 +23,12 @@ rules:
   array-callback-return: error
   curly: error
   dot-location:
-   - warn
-   - property
+    - warn
+    - property
   dot-notation: error
   eqeqeq:
-   - error
-   - smart
+    - error
+    - smart
   guard-for-in: error
   no-alert: error
   no-else-return: warn
@@ -37,9 +37,9 @@ rules:
   prefer-promise-reject-errors: error
   no-return-await: warn
   yoda:
-   - error
-   - never
-   - exceptRange: true
+    - error
+    - never
+    - exceptRange: true
 
   prefer-const: error
   no-throw-literal: error

@@ -1,7 +1,7 @@
 module.exports = {
   optimization: {
     splitChunks: {
-      name: false
-    }
-  }
-}
+      name: false,
+    },
+  },
+};
