@@ -1,5 +1,4 @@
 import * as React from "react";
-import { RouteProps } from "react-router";
 import {
   MenuView,
   EntryView,
@@ -11,9 +10,11 @@ import {
 import { GameTitle } from "../score-input/title";
 import { titleAugment } from "../utils";
 
-export interface IRoute extends RouteProps {
-  title: React.ComponentType<any>;
+export interface IRoute {
+  path?: string;
   name: string;
+  component: React.ComponentType<any>;
+  title: React.ComponentType<any>;
 }
 
 export const routes: IRoute[] = [
@@ -21,7 +22,6 @@ export const routes: IRoute[] = [
     path: "/",
     name: "root",
     component: MenuView,
-    exact: true,
     title: titleAugment("Bridge calculator"),
   },
   {
@@ -31,7 +31,7 @@ export const routes: IRoute[] = [
     title: titleAugment("Entry"),
   },
   {
-    path: "/score-input",
+    path: "/score-input/*",
     name: "score-input",
     component: ScoreInputView,
     title: GameTitle,

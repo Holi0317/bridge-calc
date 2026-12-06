@@ -1,26 +1,23 @@
 import * as React from "react";
-import Loadable from "react-loadable";
+import { lazy } from "react";
 import { connect } from "react-redux";
-import { Loading } from "./loading";
+import { Navigate } from "react-router-dom";
 import { IRootState } from "../types";
-import { Redirect } from "react-router";
 
-const importer = () =>
-  import("../score-input/layout").then((mod) => mod.Layout);
-
-export const Content = Loadable({
-  loader: importer,
-  loading: Loading,
-});
+const Content = lazy(() =>
+  import("../score-input/layout").then((mod) => ({ default: mod.Layout }))
+);
 
 const mapStateToProps = (state: IRootState) => ({
   gameRedirect: state.currentGame == null,
 });
 
-type LayoutProps = ReturnType<typeof mapStateToProps>;
-
-export function LayoutImpl({ gameRedirect }: LayoutProps) {
-  return gameRedirect ? <Redirect to="/entry" /> : <Content />;
+interface ScoreInputViewProps {
+  gameRedirect: boolean;
 }
 
-export const ScoreInputView = connect(mapStateToProps)(LayoutImpl);
+export function ScoreInputViewImpl({ gameRedirect }: ScoreInputViewProps) {
+  return gameRedirect ? <Navigate to="/entry" replace /> : <Content />;
+}
+
+export const ScoreInputView = connect(mapStateToProps)(ScoreInputViewImpl);

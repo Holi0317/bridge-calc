@@ -1,15 +1,16 @@
 import * as React from "react";
-import { Route, Switch } from "react-router-dom";
+import { matchPath, useLocation } from "react-router-dom";
 import { routes } from "../app/routes";
 
 export function Titles() {
+  const { pathname } = useLocation();
+  const route =
+    routes.find((r) => r.path != null && matchPath(r.path, pathname) != null) ??
+    routes[routes.length - 1];
+  const Title = route.title;
   return (
     <span>
-      <Switch>
-        {routes.map(({ title, name, component, ...rest }) => (
-          <Route key={name} component={title} {...rest} />
-        ))}
-      </Switch>
+      <Title />
     </span>
   );
 }

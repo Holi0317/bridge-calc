@@ -1,9 +1,5 @@
-import Loadable from "react-loadable";
-import { Loading } from "./loading";
+import { lazy } from "react";
 
-const importer = () => import("../prev-games").then((mod) => mod.PrevGames);
-
-export const PrevGamesView = Loadable({
-  loader: importer,
-  loading: Loading,
-});
+export const PrevGamesView = lazy(() =>
+  import("../prev-games").then((mod) => ({ default: mod.PrevGames }))
+);

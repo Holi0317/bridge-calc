@@ -1,7 +1,6 @@
 import * as React from "react";
 import { flowRight } from "../utils";
-import { RouteComponentProps } from "react-router";
-import { withRouter } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { withTranslation, WithTranslation } from "react-i18next";
 import AppBar from "@mui/material/AppBar";
 import Toolbar from "@mui/material/Toolbar";
@@ -13,10 +12,12 @@ import NavigationArrowBack from "@mui/icons-material/ArrowBack";
 import { Titles } from "./titles";
 import classes from "./navbar.module.css";
 
-type NavbarProps = RouteComponentProps<any> & WithTranslation;
+type NavbarProps = WithTranslation;
 
-export function NavbarImpl({ t, history, location }: NavbarProps) {
-  const hasBackBtn = location.pathname !== "/";
+export function NavbarImpl({ t }: NavbarProps) {
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
+  const hasBackBtn = pathname !== "/";
 
   return (
     <AppBar position="static">
@@ -25,7 +26,7 @@ export function NavbarImpl({ t, history, location }: NavbarProps) {
           <Tooltip title={t("Back to menu")}>
             <IconButton
               className={classes.backBtn}
-              onClick={() => history.push("/")}
+              onClick={() => navigate("/")}
             >
               <NavigationArrowBack width="24px" height="24px" />
             </IconButton>
@@ -50,4 +51,4 @@ export function NavbarImpl({ t, history, location }: NavbarProps) {
   );
 }
 
-export const Navbar = flowRight(withRouter, withTranslation())(NavbarImpl);
+export const Navbar = flowRight(withTranslation())(NavbarImpl);

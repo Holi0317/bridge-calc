@@ -3,7 +3,7 @@ import { flowRight } from "../utils";
 import { withTranslation, WithTranslation } from "react-i18next";
 import { bindActionCreators } from "redux";
 import { connect } from "react-redux";
-import { RouteComponentProps, withRouter } from "react-router";
+
 import { Container } from "../material/container";
 import List from "@mui/material/List";
 import Typography from "@mui/material/Typography";
@@ -39,7 +39,7 @@ type stateType = ReturnType<typeof mapStateToProps>;
 type dispatchType = ReturnType<typeof mapDispatchToProps>;
 
 export class PrevGamesImpl extends React.Component<
-  stateType & dispatchType & RouteComponentProps<any> & WithTranslation
+  stateType & dispatchType & WithTranslation
 > {
   public render() {
     const { havePrevGame, prevGames, t } = this.props;
@@ -92,7 +92,6 @@ export class PrevGamesImpl extends React.Component<
 }
 
 export const PrevGames = flowRight(
-  withRouter,
   withTranslation(),
   connect(mapStateToProps, mapDispatchToProps)
 )(PrevGamesImpl);
