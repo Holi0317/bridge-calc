@@ -165,10 +165,7 @@ const local = {
   'Waiting for Bid stack': 'Waiting for Bid stack',
   'Waiting for win stack': 'Waiting for win stack',
   'Ended': 'Ended',
-  'Load': 'Load',
-
-  // Data migration from v1
-  'Migrated game data from old version': 'Migrated game data from old version'
+  'Load': 'Load'
 }
 
 export default local
