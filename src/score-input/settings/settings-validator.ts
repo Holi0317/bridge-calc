@@ -1,5 +1,5 @@
 import { createSelector } from "reselect";
-import { TranslationFunction } from "i18next";
+import type { TFunction } from "i18next";
 import { mapValues } from "es-toolkit";
 import { namesSelector } from "./selectors/names";
 import { dupe, isOk, removeUndef } from "../../utils";
@@ -16,7 +16,7 @@ export interface ISettingsError {
 
 function validateNames(
   names: IPlayerMap<string>,
-  t: TranslationFunction
+  t: TFunction
 ): IPlayerMap<string> {
   const duplicates = dupe(Object.values(names));
   const res: IPlayerMap<string | null> = mapValues(names, (name: string) => {
@@ -35,7 +35,7 @@ function validateMisc(
   names: IPlayerMap<string>,
   currentRound: number,
   expectedRounds: number,
-  t: TranslationFunction
+  t: TFunction
 ): string | null {
   const size = Object.keys(names).length;
   if (size < 2) {
@@ -62,12 +62,12 @@ export const settingsValidator = createSelector(
   namesSelector,
   currentRoundSelector,
   expectedRoundsSelector,
-  (_: IRootState, t: TranslationFunction) => t,
+  (_: IRootState, t: TFunction) => t,
   (
     names: IPlayerMap<string>,
     currentRound: number,
     expectedRounds: number,
-    t: TranslationFunction
+    t: TFunction
   ): ISettingsError => ({
     names: validateNames(names, t),
     misc: validateMisc(names, currentRound, expectedRounds, t),

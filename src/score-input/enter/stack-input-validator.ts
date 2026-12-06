@@ -1,6 +1,6 @@
 import { createSelector } from "reselect";
 import { mapValues } from "es-toolkit";
-import { TranslationFunction } from "i18next";
+import type { TFunction } from "i18next";
 import { stageSelector } from "../selectors/stage";
 import { playerOrderSelector } from "../selectors/player-order";
 import { bidSelector } from "../selectors/bid";
@@ -24,7 +24,7 @@ export interface IStackInputError {
 
 function validateBid(
   opts: IStackInput,
-  t: TranslationFunction
+  t: TFunction
 ): IPlayerMap<string> | null {
   if (!opts.bid) {
     return null;
@@ -40,7 +40,7 @@ function validateBid(
 
 function validateWin(
   opts: IStackInput,
-  t: TranslationFunction
+  t: TFunction
 ): IPlayerMap<string> | null {
   if (!opts.win || /* Is empty? */ isOk(opts.win)) {
     return null;
@@ -70,14 +70,14 @@ export const stackInputValidator = createSelector(
   bidSelector,
   winSelector,
   currentRoundSelector,
-  (_: IRootState, t: TranslationFunction) => t,
+  (_: IRootState, t: TFunction) => t,
   (
     stage: GameStage | null,
     playerOrder: string[],
     bid: IPlayerMap<number>,
     win: IPlayerMap<number>,
     currentRound: number,
-    t: TranslationFunction
+    t: TFunction
   ) => {
     if (!stage || stage === GameStage.ended) {
       return {};

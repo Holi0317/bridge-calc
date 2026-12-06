@@ -2,7 +2,7 @@ import * as React from "react";
 import { flowRight } from "../utils";
 import { bindActionCreators } from "redux";
 import { connect } from "react-redux";
-import { translate } from "react-i18next";
+import { withTranslation, WithTranslation } from "react-i18next";
 import FormControlLabel from "@material-ui/core/FormControlLabel";
 import Switch from "@material-ui/core/Switch";
 import FormGroup from "@material-ui/core/FormGroup";
@@ -12,7 +12,7 @@ import { selectedThemeSelector } from "../theme/selectors/selected-theme";
 import { isDarkThemeSelector } from "../theme/selectors/is-dark-theme";
 import { setThemeAction } from "../theme/actions/set-theme";
 import { toggleDarkAction } from "../theme/actions/toggle-dark";
-import { IRootState, ITranslateMixin, Dispatch } from "../types";
+import { IRootState, Dispatch } from "../types";
 
 const mapStateToProps = (state: IRootState) => ({
   selectedTheme: selectedThemeSelector(state),
@@ -31,7 +31,7 @@ const mapDispatchToProps = (dispatch: Dispatch) =>
 type stateType = ReturnType<typeof mapStateToProps>;
 type dispatchType = ReturnType<typeof mapDispatchToProps>;
 
-type ThemeSelectionProps = stateType & dispatchType & ITranslateMixin;
+type ThemeSelectionProps = stateType & dispatchType & WithTranslation;
 
 export function ThemeSelectionImpl({
   selectedTheme,
@@ -61,6 +61,6 @@ export function ThemeSelectionImpl({
 }
 
 export const ThemeSelection = flowRight(
-  translate(),
+  withTranslation(),
   connect(mapStateToProps, mapDispatchToProps)
 )(ThemeSelectionImpl);

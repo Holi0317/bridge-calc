@@ -1,11 +1,10 @@
 import * as React from "react";
-import { translate } from "react-i18next";
+import { withTranslation, WithTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { JokerIcon } from "./joker-icon";
-import { ITranslateMixin } from "../types";
 import classes from "./no-prev-game-placeholder.module.css";
 
-export function NoPrevGamePlaceholderImpl({ t }: ITranslateMixin) {
+export function NoPrevGamePlaceholderImpl({ t }: WithTranslation) {
   return (
     <div className={classes.container}>
       <JokerIcon className={classes.jokerIcon} />
@@ -17,4 +16,6 @@ export function NoPrevGamePlaceholderImpl({ t }: ITranslateMixin) {
   );
 }
 
-export const NoPrevGamePlaceholder = translate()(NoPrevGamePlaceholderImpl);
+export const NoPrevGamePlaceholder = withTranslation()(
+  NoPrevGamePlaceholderImpl
+);

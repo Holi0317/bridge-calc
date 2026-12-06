@@ -1,5 +1,5 @@
 import { createSelector } from "reselect";
-import { TranslationFunction } from "i18next";
+import type { TFunction } from "i18next";
 import { dupe, removeUndef, isOk } from "../utils";
 import { IRootState } from "../types";
 
@@ -10,10 +10,7 @@ export interface IEntryError {
   misc?: string;
 }
 
-function validateMisc(
-  playerNames: string[],
-  t: TranslationFunction
-): string | null {
+function validateMisc(playerNames: string[], t: TFunction): string | null {
   if (playerNames.length < 2) {
     return t("At least 2 players is required for a game");
   } else if (playerNames.length > playerUpperLimit) {
@@ -24,10 +21,7 @@ function validateMisc(
   return null;
 }
 
-function validatePlayerName(
-  rawNames: string[],
-  t: TranslationFunction
-): string[] | null {
+function validatePlayerName(rawNames: string[], t: TFunction): string[] | null {
   const duplicates = dupe(rawNames);
   const playerNames = rawNames.map((p) =>
     p == null || p === ""
@@ -49,8 +43,8 @@ function validatePlayerName(
  */
 export const entryOptionsValidator = createSelector(
   (state: IRootState) => state.entry.playerNames,
-  (_: IRootState, t: TranslationFunction) => t,
-  (playerNames: string[], t: TranslationFunction): IEntryError => {
+  (_: IRootState, t: TFunction) => t,
+  (playerNames: string[], t: TFunction): IEntryError => {
     const res = {
       misc: validateMisc(playerNames, t),
       playerNames: validatePlayerName(playerNames, t),

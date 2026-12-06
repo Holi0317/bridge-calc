@@ -1,17 +1,15 @@
 import * as React from "react";
 import { flowRight } from "../utils";
 import { bindActionCreators } from "redux";
-import { TranslationFunction } from "i18next";
+import type { TFunction } from "i18next";
 import { connect } from "react-redux";
-import { translate } from "react-i18next";
+import { withTranslation, WithTranslation } from "react-i18next";
 import { Dropdown, IDropdownSource } from "../material/dropdown";
 import { showToastAction } from "../toast-singleton/actions/show-toast";
 import { languages } from "../app/languages";
-import { Dispatch, ITranslateMixin } from "../types";
+import { Dispatch } from "../types";
 
-function transformLanguageArray(
-  t: TranslationFunction
-): IDropdownSource<string>[] {
+function transformLanguageArray(t: TFunction): IDropdownSource<string>[] {
   return languages
     .filter((lang) => lang !== "cimode") // Filter away 'cimode' pseudo language created by i18next
     .map((lang) => ({
@@ -31,7 +29,7 @@ const mapDispatchToProps = (dispatch: Dispatch) =>
 type dispatchType = ReturnType<typeof mapDispatchToProps>;
 
 export class LanguageSelectorImpl extends React.Component<
-  dispatchType & ITranslateMixin
+  dispatchType & WithTranslation
 > {
   public render() {
     const { i18n, t } = this.props;
@@ -63,6 +61,6 @@ export class LanguageSelectorImpl extends React.Component<
 }
 
 export const LanguageSelector = flowRight(
-  translate(),
+  withTranslation(),
   connect(null, mapDispatchToProps)
 )(LanguageSelectorImpl);

@@ -1,9 +1,8 @@
 import * as React from "react";
 import { Route, withRouter, matchPath } from "react-router-dom";
 import { flowRight } from "../utils";
-import { translate } from "react-i18next";
+import { withTranslation, WithTranslation } from "react-i18next";
 import { routes } from "./routes";
-import { ITranslateMixin } from "../types";
 import { RouteComponentProps } from "react-router";
 import Tab from "@material-ui/core/Tab";
 import Tabs from "@material-ui/core/Tabs";
@@ -17,7 +16,7 @@ function getActive(pathname: string): number {
   return index === -1 ? 0 : index;
 }
 
-type LayoutProps = RouteComponentProps<any> & ITranslateMixin;
+type LayoutProps = RouteComponentProps<any> & WithTranslation;
 
 export class LayoutImpl extends React.Component<
   LayoutProps,
@@ -80,4 +79,4 @@ export class LayoutImpl extends React.Component<
   }
 }
 
-export const Layout = flowRight(withRouter, translate())(LayoutImpl);
+export const Layout = flowRight(withRouter, withTranslation())(LayoutImpl);

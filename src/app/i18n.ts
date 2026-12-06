@@ -1,45 +1,29 @@
-import I18next from "i18next";
-import Cache from "i18next-localstorage-cache";
+import { createInstance } from "i18next";
 import LngDetector from "i18next-browser-languagedetector";
-import XHR from "i18next-xhr-backend";
 import { languages } from "./languages";
+import en from "./locals/en";
+import zh from "./locals/zh";
+import zhTw from "./locals/zh-tw";
 
-const localeLoaders = import.meta.glob("./locals/*.js");
+/**
+ * Locales are tiny (~7KB each) and ship with the bundle, so they are loaded
+ * statically instead of through a backend plugin. Language choice persistence
+ * is handled by the language detector (localStorage).
+ */
+export const i18n = createInstance();
 
-function loadLocales(url: string, _options: any, callback: any) {
-  const loadLocale = localeLoaders[`./locals/${url}.js`];
-  if (!loadLocale) {
-    callback(null, { status: "404" });
-    return;
-  }
-
-  loadLocale()
-    .then((local) => {
-      callback(local.default, { status: "200" });
-    })
-    .catch(() => {
-      callback(null, { status: "404" });
-    });
-}
-
-export const i18n = I18next.use(XHR)
-  .use(Cache)
-  .use(LngDetector)
-  .init({
-    backend: {
-      ajax: loadLocales,
-      loadPath: "{{lng}}",
-      parse: (data: any) => data,
-    },
-    cache: {
-      enabled: import.meta.env.MODE === "production",
-    },
-    debug: import.meta.env.MODE === "development",
-    defaultNS: "default",
-    fallbackLng: "en",
-    keySeparator: false,
-    lowerCaseLng: true,
-    ns: "default",
-    nsSeparator: false,
-    whitelist: languages,
-  });
+i18n.use(LngDetector).init({
+  resources: {
+    en: { default: en },
+    zh: { default: zh },
+    "zh-tw": { default: zhTw },
+  },
+  debug: import.meta.env.MODE === "development",
+  defaultNS: "default",
+  fallbackLng: "en",
+  keySeparator: false,
+  lowerCaseLng: true,
+  ns: "default",
+  nsSeparator: false,
+  supportedLngs: languages,
+});

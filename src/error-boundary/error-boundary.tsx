@@ -1,9 +1,8 @@
 import * as React from "react";
-import { translate } from "react-i18next";
-import { ITranslateMixin } from "../types";
+import { withTranslation, WithTranslation } from "react-i18next";
 import { Ouch } from "./ouch";
 
-interface IErrorBoundaryProps extends ITranslateMixin {
+interface IErrorBoundaryProps extends WithTranslation {
   children: React.ReactNode;
 }
 interface IErrorBoundaryState {
@@ -31,4 +30,4 @@ export class ErrorBoundaryImpl extends React.Component<IErrorBoundaryProps> {
   }
 }
 
-export const ErrorBoundary = translate()(ErrorBoundaryImpl);
+export const ErrorBoundary = withTranslation()(ErrorBoundaryImpl);

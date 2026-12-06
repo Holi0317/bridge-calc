@@ -1,6 +1,6 @@
 import * as React from "react";
-import { translate } from "react-i18next";
-import { TranslationFunction } from "i18next";
+import { withTranslation, WithTranslation } from "react-i18next";
+import type { TFunction } from "i18next";
 import { format, formatDistance } from "date-fns";
 import Table from "@material-ui/core/Table";
 import TableBody from "@material-ui/core/TableBody";
@@ -8,10 +8,9 @@ import TableRow from "@material-ui/core/TableRow";
 import TableCell from "@material-ui/core/TableCell";
 import { GameStage } from "../score-input/game-stage";
 import { PrevGameEntry } from "./types";
-import { ITranslateMixin } from "../types";
 import { getDateLocale } from "../app/date-locale";
 
-function gameStage(stage: GameStage, t: TranslationFunction): string {
+function gameStage(stage: GameStage, t: TFunction): string {
   switch (stage) {
     case GameStage.waitingBid:
       return t("Waiting for Bid stack");
@@ -22,7 +21,7 @@ function gameStage(stage: GameStage, t: TranslationFunction): string {
   }
 }
 
-interface IEntryDetailProps extends ITranslateMixin {
+interface IEntryDetailProps extends WithTranslation {
   entry: PrevGameEntry;
 }
 
@@ -89,4 +88,4 @@ export class EntryDetailImpl extends React.Component<IEntryDetailProps> {
   }
 }
 
-export const EntryDetail = translate()(EntryDetailImpl);
+export const EntryDetail = withTranslation()(EntryDetailImpl);

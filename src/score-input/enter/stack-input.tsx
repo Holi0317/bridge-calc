@@ -2,8 +2,8 @@ import * as React from "react";
 import { flowRight } from "../../utils";
 import { bindActionCreators } from "redux";
 import { connect } from "react-redux";
-import { translate } from "react-i18next";
-import Typography from "@material-ui/core/Typography";
+import { withTranslation, WithTranslation } from "react-i18next";
+import Typography, { TypographyProps } from "@material-ui/core/Typography";
 import { Dropdown } from "../../material/dropdown";
 import { GameStage } from "../game-stage";
 import { stageSelector } from "../selectors/stage";
@@ -16,10 +16,17 @@ import { bidStackInputSourceSelector } from "../selectors/bid-stack-input-source
 import { winStackInputSourceSelector } from "../selectors/win-stack-input-source";
 import { setBidAction } from "../actions/set-bid";
 import { setWinAction } from "../actions/set-win";
-import { IRootState, ITranslateMixin, Dispatch } from "../../types";
+import { IRootState, Dispatch } from "../../types";
 import classes from "./stack-input.module.css";
 
-const mapStateToProps = (state: IRootState, { t }: ITranslateMixin) => ({
+// MUI v1's TypographyProps.component rejects "th"/"td" under modern
+// @types/react: TypographyProps['align'] includes "inherit", which is not
+// assignable to ThHTMLAttributes, so TypographyProps fails the structural
+// check ElementType applies. Cast until MUI v1 is upgraded or replaced.
+const asTypographyTag = (tag: "th" | "td") =>
+  tag as unknown as NonNullable<TypographyProps["component"]>;
+
+const mapStateToProps = (state: IRootState, { t }: WithTranslation) => ({
   bidDisabled: stageSelector(state) !== GameStage.waitingBid,
   winDisabled: stageSelector(state) !== GameStage.waitingWin,
   playerOrder: playerOrderSelector(state),
@@ -37,7 +44,7 @@ const mapDispatchToProps = (dispatch: Dispatch) =>
 type stateType = ReturnType<typeof mapStateToProps>;
 type dispatchType = ReturnType<typeof mapDispatchToProps>;
 
-type StackInputProps = stateType & dispatchType & ITranslateMixin;
+type StackInputProps = stateType & dispatchType & WithTranslation;
 
 export class StackInputImpl extends React.Component<StackInputProps> {
   public render() {
@@ -61,7 +68,7 @@ export class StackInputImpl extends React.Component<StackInputProps> {
             <tr>
               <th />
               {playerOrder.map((playerID) => (
-                <Typography component="th" key={playerID}>
+                <Typography component={asTypographyTag("th")} key={playerID}>
                   {names[playerID]}
                 </Typography>
               ))}
@@ -69,7 +76,9 @@ export class StackInputImpl extends React.Component<StackInputProps> {
           </thead>
           <tbody className={classes.body}>
             <tr>
-              <Typography component="td">{t("Bid")}</Typography>
+              <Typography component={asTypographyTag("td")}>
+                {t("Bid")}
+              </Typography>
               {playerOrder.map((playerID) => (
                 <td key={playerID}>
                   <Dropdown
@@ -85,7 +94,9 @@ export class StackInputImpl extends React.Component<StackInputProps> {
             </tr>
 
             <tr>
-              <Typography component="td">{t("Win")}</Typography>
+              <Typography component={asTypographyTag("td")}>
+                {t("Win")}
+              </Typography>
               {playerOrder.map((playerID) => (
                 <td key={playerID}>
                   <Dropdown
@@ -127,6 +138,6 @@ export class StackInputImpl extends React.Component<StackInputProps> {
 }
 
 export const StackInput = flowRight(
-  translate(),
+  withTranslation(),
   connect(mapStateToProps, mapDispatchToProps)
 )(StackInputImpl);
