@@ -1,7 +1,3 @@
-# The legacy TypeScript 3 toolchain assumes a yarn v1-style flat layout with
-# real directories, not pnpm's default isolated layout.
-nodeLinker: hoisted
-
 # Wrangler pulls @types/yargs@17, whose type definitions use TS 4.1+ syntax.
 # It lands in tsconfig typeRoots (node_modules/@types) and TS 3.0 cannot parse
 # it. Types-only override; wrangler's runtime yargs is unaffected.
