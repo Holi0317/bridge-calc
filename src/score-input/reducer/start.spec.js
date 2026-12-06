@@ -1,18 +1,16 @@
 import { start } from "./start";
 
 import { startAction as startAction } from "../actions/start";
-import * as lolex from "lolex";
+import { vi } from "vitest";
 
 const playerNames = ["John", "Mary", "Henry", "Joe"];
 
-let clock = null;
 beforeEach(() => {
-  clock = lolex.install();
+  vi.useFakeTimers();
+  vi.setSystemTime(0);
 });
 afterEach(() => {
-  if (clock) {
-    clock.uninstall();
-  }
+  vi.useRealTimers();
 });
 
 test("it should generate state according to action", () => {

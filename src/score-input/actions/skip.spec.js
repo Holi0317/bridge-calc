@@ -1,15 +1,13 @@
 import { skipAction } from "./skip";
 import { ActionTypes } from "../../action-types";
-import * as lolex from "lolex";
+import { vi } from "vitest";
 
-let clock = null;
 beforeEach(() => {
-  clock = lolex.install();
+  vi.useFakeTimers();
+  vi.setSystemTime(0);
 });
 afterEach(() => {
-  if (clock) {
-    clock.uninstall();
-  }
+  vi.useRealTimers();
 });
 
 test("it should return a skip action", () => {

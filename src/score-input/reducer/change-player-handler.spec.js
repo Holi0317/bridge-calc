@@ -5,7 +5,7 @@ import {
   waitingBidState,
   waitingWinState,
 } from "../../../test-fixtures/current-game-states";
-import * as lolex from "lolex";
+import { vi } from "vitest";
 import { GameStage } from "../game-stage";
 
 test("it should no-op when new player map is identical to original one", () => {
@@ -147,7 +147,8 @@ test("it should assign 0 mark for ended rounds of new player", () => {
 });
 
 test("it should end game when given rounds is less than current round", () => {
-  const clock = lolex.install();
+  vi.useFakeTimers();
+  vi.setSystemTime(0);
 
   // Short hand for score
   const s = [0, 0];
@@ -164,5 +165,5 @@ test("it should end game when given rounds is less than current round", () => {
   expect(actual.stage).toEqual(GameStage.ended);
   expect(actual).toMatchSnapshot();
 
-  clock.uninstall();
+  vi.useRealTimers();
 });

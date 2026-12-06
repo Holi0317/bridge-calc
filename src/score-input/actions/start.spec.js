@@ -1,9 +1,10 @@
 import { startAction } from "./start";
-import * as lolex from "lolex";
+import { vi } from "vitest";
 
 test("it should returns start action", () => {
-  const clock = lolex.install();
+  vi.useFakeTimers();
+  vi.setSystemTime(0);
   const actual = startAction(13, ["John", "Mary", "Henry", "Joe"], 1);
   expect(actual).toMatchSnapshot();
-  clock.uninstall();
+  vi.useRealTimers();
 });

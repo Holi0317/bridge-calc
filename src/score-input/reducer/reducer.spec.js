@@ -6,7 +6,7 @@ import {
   genMap,
 } from "../../../test-fixtures/current-game-states";
 import { currentGameReducer as reducer } from "./reducer";
-import * as lolex from "lolex";
+import { vi } from "vitest";
 import { startAction } from "../actions/start";
 import { skipAction } from "../actions/skip";
 import { setBidAction } from "../actions/set-bid";
@@ -16,14 +16,12 @@ import { winAction } from "../actions/win";
 import { undoAction } from "../actions/undo";
 import { changePlayersAction } from "../actions/change-players";
 
-let clock = null;
 beforeEach(() => {
-  clock = lolex.install();
+  vi.useFakeTimers();
+  vi.setSystemTime(0);
 });
 afterEach(() => {
-  if (clock) {
-    clock.uninstall();
-  }
+  vi.useRealTimers();
 });
 
 test("Default state should be null", () => {

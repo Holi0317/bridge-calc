@@ -1,27 +1,27 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`it should end game when it is dispatched at last round 1`] = `
-Object {
+{
   "endTime": 0,
   "id": "testing",
-  "names": Object {
+  "names": {
     "a": "John",
     "b": "Mary",
     "c": "Henry",
     "d": "Joe",
   },
   "rounds": 1,
-  "scores": Object {
-    "a": Array [
+  "scores": {
+    "a": [
       -1,
     ],
-    "b": Array [
+    "b": [
       10,
     ],
-    "c": Array [
+    "c": [
       10,
     ],
-    "d": Array [
+    "d": [
       10,
     ],
   },
@@ -31,14 +31,14 @@ Object {
 `;
 
 exports[`it should use given win to calculate score 1`] = `
-Object {
-  "bid": Object {
+{
+  "bid": {
     "a": 0,
     "b": 0,
     "c": 0,
     "d": 0,
   },
-  "currentPlayerOrder": Array [
+  "currentPlayerOrder": [
     "b",
     "c",
     "d",
@@ -46,24 +46,24 @@ Object {
   ],
   "currentRound": 2,
   "id": "testing",
-  "names": Object {
+  "names": {
     "a": "John",
     "b": "Mary",
     "c": "Henry",
     "d": "Joe",
   },
   "rounds": 13,
-  "scores": Object {
-    "a": Array [
+  "scores": {
+    "a": [
       10,
     ],
-    "b": Array [
+    "b": [
       10,
     ],
-    "c": Array [
+    "c": [
       10,
     ],
-    "d": Array [
+    "d": [
       -1,
     ],
   },
@@ -73,14 +73,14 @@ Object {
 `;
 
 exports[`it should use win in state object to calculate score when win is not given in action 1`] = `
-Object {
-  "bid": Object {
+{
+  "bid": {
     "a": 0,
     "b": 0,
     "c": 0,
     "d": 0,
   },
-  "currentPlayerOrder": Array [
+  "currentPlayerOrder": [
     "b",
     "c",
     "d",
@@ -88,24 +88,24 @@ Object {
   ],
   "currentRound": 2,
   "id": "testing",
-  "names": Object {
+  "names": {
     "a": "John",
     "b": "Mary",
     "c": "Henry",
     "d": "Joe",
   },
   "rounds": 13,
-  "scores": Object {
-    "a": Array [
+  "scores": {
+    "a": [
       -1,
     ],
-    "b": Array [
+    "b": [
       10,
     ],
-    "c": Array [
+    "c": [
       10,
     ],
-    "d": Array [
+    "d": [
       10,
     ],
   },

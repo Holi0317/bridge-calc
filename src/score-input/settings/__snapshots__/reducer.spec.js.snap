@@ -1,11 +1,11 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`INIT_SETTINGS should work on running game state 1`] = `
-Object {
+{
   "expandedPanel": null,
   "maker": "a",
   "makerDirty": false,
-  "names": Object {
+  "names": {
     "a": "John",
     "b": "Mary",
     "c": "Henry",
