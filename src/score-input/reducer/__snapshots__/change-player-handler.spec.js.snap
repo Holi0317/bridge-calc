@@ -1,27 +1,27 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`it should end game when given rounds is less than current round 1`] = `
-Object {
+{
   "endTime": 0,
   "id": "testing",
-  "names": Object {
+  "names": {
     "a": "Mary",
     "b": "John",
     "c": "Henry",
     "d": "Joe",
   },
   "rounds": 1,
-  "scores": Object {
-    "a": Array [
+  "scores": {
+    "a": [
       0,
     ],
-    "b": Array [
+    "b": [
       0,
     ],
-    "c": Array [
+    "c": [
       0,
     ],
-    "d": Array [
+    "d": [
       0,
     ],
   },

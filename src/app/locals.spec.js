@@ -1,53 +1,33 @@
 import * as path from "path";
-import * as fs from "fs";
+import { promises as fs } from "fs";
 import { languages } from "./languages";
+import en from "./locals/en";
+import zh from "./locals/zh";
+import zhTw from "./locals/zh-tw";
 
-function readFile(file) {
-  return new Promise((resolve, reject) => {
-    fs.readFile(file, "utf8", (err, content) => {
-      if (err) {
-        reject(err);
-      } else {
-        resolve(content);
-      }
-    });
-  });
-}
+const locals = { en, zh, "zh-tw": zhTw };
+const localeDirectory = path.join(process.cwd(), "src", "app", "locals");
 
-test("All languages should have their local file", (done) => {
-  const files = languages.map((lang) => `${lang}.js`);
-  const dir = path.join(__dirname, "locals");
+test("All languages should have their local file", async () => {
+  const expected = languages.map((lang) => `${lang}.js`).sort();
+  const actual = (await fs.readdir(localeDirectory)).sort();
 
-  files.sort();
-
-  fs.readdir(dir, (err, result) => {
-    expect(err).toBeNull();
-    result.sort();
-    expect(files).toEqual(result);
-
-    done();
-  });
+  expect(actual).toEqual(expected);
 });
 
 test("All locals should export a default object", () => {
-  languages
-    .map((lang) => `./locals/${lang}`)
-    .map(require)
-    .forEach((module) => {
-      expect(typeof module.default).toBe("object");
-    });
+  Object.values(locals).forEach((local) => {
+    expect(typeof local).toBe("object");
+  });
 });
 
 test("All locals should have same entries", () => {
-  const en = require("./locals/en").default;
   const defaultKeys = Object.keys(en);
 
   languages
     .filter((lang) => lang !== "en")
-    .map((lang) => `./locals/${lang}`)
-    .map((mod) => require(mod))
-    .map((res) => res.default)
-    .map((lang) => Object.keys(lang))
+    .map((lang) => locals[lang])
+    .map((local) => Object.keys(local))
     .forEach((keys) => {
       // We are not sorting here because key order should be preserved
       expect(keys).toEqual(defaultKeys);
@@ -55,13 +35,16 @@ test("All locals should have same entries", () => {
 });
 
 test("Number of line should be same among all locals", async () => {
-  const defaultData = await readFile(path.join(__dirname, "locals", "en.js"));
+  const defaultData = await fs.readFile(
+    path.join(localeDirectory, "en.js"),
+    "utf8"
+  );
   const defaultLoc = defaultData.split("\n").length;
 
   const promises = languages
     .filter((lang) => lang !== "en")
-    .map((lang) => path.join(__dirname, "locals", `${lang}.js`))
-    .map((file) => readFile(file));
+    .map((lang) => path.join(localeDirectory, `${lang}.js`))
+    .map((file) => fs.readFile(file, "utf8"));
 
   const results = await Promise.all(promises);
 

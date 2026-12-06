@@ -1,5 +1,5 @@
-# The legacy TypeScript 3 and Jest toolchain assumes a yarn v1-style flat
-# layout with real directories, not pnpm's default isolated layout.
+# The legacy TypeScript 3 toolchain assumes a yarn v1-style flat layout with
+# real directories, not pnpm's default isolated layout.
 nodeLinker: hoisted
 
 # Wrangler pulls @types/yargs@17, whose type definitions use TS 4.1+ syntax.

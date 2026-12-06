@@ -1,14 +1,14 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`Starting in the middle of the game should work 1`] = `
-Object {
-  "bid": Object {
+{
+  "bid": {
     "5": 0,
     "6": 0,
     "7": 0,
     "8": 0,
   },
-  "currentPlayerOrder": Array [
+  "currentPlayerOrder": [
     "5",
     "6",
     "7",
@@ -16,33 +16,33 @@ Object {
   ],
   "currentRound": 5,
   "id": "9",
-  "names": Object {
+  "names": {
     "5": "John",
     "6": "Mary",
     "7": "Henry",
     "8": "Joe",
   },
   "rounds": 13,
-  "scores": Object {
-    "5": Array [
+  "scores": {
+    "5": [
       0,
       0,
       0,
       0,
     ],
-    "6": Array [
+    "6": [
       0,
       0,
       0,
       0,
     ],
-    "7": Array [
+    "7": [
       0,
       0,
       0,
       0,
     ],
-    "8": Array [
+    "8": [
       0,
       0,
       0,
@@ -55,14 +55,14 @@ Object {
 `;
 
 exports[`it should generate state according to action 1`] = `
-Object {
-  "bid": Object {
+{
+  "bid": {
     "0": 0,
     "1": 0,
     "2": 0,
     "3": 0,
   },
-  "currentPlayerOrder": Array [
+  "currentPlayerOrder": [
     "0",
     "1",
     "2",
@@ -70,18 +70,18 @@ Object {
   ],
   "currentRound": 1,
   "id": "4",
-  "names": Object {
+  "names": {
     "0": "John",
     "1": "Mary",
     "2": "Henry",
     "3": "Joe",
   },
   "rounds": 13,
-  "scores": Object {
-    "0": Array [],
-    "1": Array [],
-    "2": Array [],
-    "3": Array [],
+  "scores": {
+    "0": [],
+    "1": [],
+    "2": [],
+    "3": [],
   },
   "stage": "waitingBid",
   "startTime": 0,

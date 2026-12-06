@@ -1,15 +1,13 @@
-import * as lolex from "lolex";
+import { vi } from "vitest";
 import { migrateOldState } from "./converter";
 import { GameStage } from "../score-input/game-stage";
 
-let clock = null;
 beforeEach(() => {
-  clock = lolex.install();
+  vi.useFakeTimers();
+  vi.setSystemTime(0);
 });
 afterEach(() => {
-  if (clock) {
-    clock.uninstall();
-  }
+  vi.useRealTimers();
 });
 
 test("it should convert bid stage to waiting bid", () => {

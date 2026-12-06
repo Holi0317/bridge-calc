@@ -1,9 +1,9 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`it should returns start action 1`] = `
-Object {
+{
   "id": "4",
-  "playerNames": Object {
+  "playerNames": {
     "0": "John",
     "1": "Mary",
     "2": "Henry",

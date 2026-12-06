@@ -1,6 +1,6 @@
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
-import { defineConfig } from "vite";
+import { defineConfig } from "vitest/config";
 import { VitePWA } from "vite-plugin-pwa";
 
 const pkg = JSON.parse(readFileSync("package.json", "utf8"));
@@ -51,6 +51,16 @@ export default defineConfig(({ mode }) => ({
   },
   preview: {
     port: 8080,
+  },
+  test: {
+    environment: "jsdom",
+    globals: true,
+    include: ["src/**/*.spec.js"],
+    coverage: {
+      provider: "v8",
+      include: ["src/**/*.{js,jsx,ts,tsx}"],
+      reporter: ["text-summary", "html"],
+    },
   },
   plugins: [
     VitePWA({
