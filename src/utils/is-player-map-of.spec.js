@@ -1,3 +1,4 @@
+import { expect, test } from "vitest";
 import { isPlayerMapOf } from "./is-player-map-of";
 
 test("it should pass for empty object", () => {

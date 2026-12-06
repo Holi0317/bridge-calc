@@ -1,3 +1,4 @@
+import { expect, test } from "vitest";
 import { makerSourceSelector } from "./maker-source";
 import { genMap } from "../../../../test-fixtures/current-game-states";
 import { makeSettingsTree } from "../../../../test-fixtures/settings-state";

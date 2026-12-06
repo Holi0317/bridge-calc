@@ -1,3 +1,4 @@
+import { expect, test } from "vitest";
 import range from "lodash-es/range";
 import { genMap } from "../../../test-fixtures/current-game-states";
 import { isSettingsValid, settingsValidator } from "./settings-validator";

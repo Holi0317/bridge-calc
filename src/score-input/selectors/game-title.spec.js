@@ -1,3 +1,4 @@
+import { expect, test } from "vitest";
 import { gameTitleSelector } from "./game-title";
 import {
   endedState,

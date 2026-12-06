@@ -1,3 +1,4 @@
+import { expect, test } from "vitest";
 import { fillObj } from "./fill-obj";
 
 test("fill should not mutate passed in argument", () => {

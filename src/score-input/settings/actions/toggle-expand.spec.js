@@ -1,3 +1,4 @@
+import { expect, test } from "vitest";
 import { ActionTypes } from "../../../action-types";
 import { PANEL } from "../panel";
 import { toggleExpandAction } from "./toggle-expand";

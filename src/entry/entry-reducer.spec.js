@@ -1,3 +1,4 @@
+import { expect, test } from "vitest";
 import { entryReducer as reducer } from "./entry-reducer";
 import { defaultState } from "../../test-fixtures/entry-options";
 import {

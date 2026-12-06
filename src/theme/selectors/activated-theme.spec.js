@@ -1,3 +1,4 @@
+import { expect, test } from "vitest";
 import { activatedThemeSelector } from "./activated-theme";
 import { pinkTheme } from "../color-presets";
 import { createMuiTheme } from "@material-ui/core/styles";

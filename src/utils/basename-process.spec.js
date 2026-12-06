@@ -1,3 +1,4 @@
+import { expect, test } from "vitest";
 import { stripHostname, stripTrailingSlash } from "./basename-process";
 
 test("stripTrailingSlash should strip trailing slash for correct input", () => {

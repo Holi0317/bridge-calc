@@ -1,3 +1,4 @@
+import { expect, test } from "vitest";
 import { trans } from "../../utils/translate";
 import {
   stackInputValidator as validator,

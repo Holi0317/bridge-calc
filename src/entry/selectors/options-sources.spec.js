@@ -1,3 +1,4 @@
+import { expect, test } from "vitest";
 import { optionsSourcesSelector } from "./options-sources";
 import { makeEntryTree } from "../../../test-fixtures/entry-options";
 

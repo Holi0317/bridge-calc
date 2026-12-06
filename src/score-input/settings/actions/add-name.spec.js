@@ -1,3 +1,4 @@
+import { expect, test } from "vitest";
 import { ActionTypes } from "../../../action-types";
 import { addNameAction, addRandomNameAction } from "./add-name";
 

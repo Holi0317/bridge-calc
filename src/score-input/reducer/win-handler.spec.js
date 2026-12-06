@@ -5,7 +5,7 @@ import {
   waitingBidState,
   waitingWinState,
 } from "../../../test-fixtures/current-game-states";
-import { vi } from "vitest";
+import { expect, test, vi } from "vitest";
 
 test("it should do no-op when state is waitingBid", () => {
   const state = {

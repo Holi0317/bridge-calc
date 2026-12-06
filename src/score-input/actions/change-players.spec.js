@@ -1,7 +1,7 @@
 import { changePlayersAction } from "./change-players";
 import { ActionTypes } from "../../action-types";
 import { genMap } from "../../../test-fixtures/current-game-states";
-import { vi } from "vitest";
+import { expect, test, vi } from "vitest";
 
 test("it should return change players action", () => {
   vi.useFakeTimers();

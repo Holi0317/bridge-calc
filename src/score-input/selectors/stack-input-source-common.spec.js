@@ -1,3 +1,4 @@
+import { expect, test } from "vitest";
 import { stackInputSourceCommonSelector } from "./stack-input-source-common";
 import { endedState, genMap } from "../../../test-fixtures/current-game-states";
 

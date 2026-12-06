@@ -1,3 +1,4 @@
+import { expect, test } from "vitest";
 import { winSelector, strWinSelector } from "./win";
 import {
   genMap,

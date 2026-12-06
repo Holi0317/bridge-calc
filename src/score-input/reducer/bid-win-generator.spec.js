@@ -1,3 +1,4 @@
+import { expect, test } from "vitest";
 import { bidWinGenerator } from "./bid-win-generator";
 import { genMap } from "../../../test-fixtures/current-game-states";
 

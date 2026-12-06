@@ -1,3 +1,4 @@
+import { describe, expect, test } from "vitest";
 import { migrations } from "./migrations";
 
 describe("v1 to v2", () => {

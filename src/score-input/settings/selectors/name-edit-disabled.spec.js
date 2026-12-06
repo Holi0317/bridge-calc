@@ -1,3 +1,4 @@
+import { expect, test } from "vitest";
 import { nameEditDisabledSelector } from "./name-edit-disabled";
 import { makeSettingsTree } from "../../../../test-fixtures/settings-state";
 

@@ -1,3 +1,4 @@
+import { expect, test } from "vitest";
 import { showContinueSelector } from "./show-continue-selector";
 import {
   endedState,

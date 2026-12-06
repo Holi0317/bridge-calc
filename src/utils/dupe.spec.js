@@ -1,3 +1,4 @@
+import { expect, test } from "vitest";
 import { dupe } from "./dupe";
 
 test("dupe should return empty array for empty array input", () => {

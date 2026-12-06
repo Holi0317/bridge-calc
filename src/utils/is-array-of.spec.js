@@ -1,3 +1,4 @@
+import { expect, test } from "vitest";
 import { isArrayOf } from "./is-array-of";
 
 test("it should pass if all type of array is same", () => {

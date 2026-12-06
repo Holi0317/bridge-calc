@@ -1,4 +1,4 @@
-import { vi } from "vitest";
+import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { migrateOldState } from "./converter";
 import { GameStage } from "../score-input/game-stage";
 

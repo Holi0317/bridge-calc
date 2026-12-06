@@ -5,7 +5,7 @@ import {
   waitingBidState,
   waitingWinState,
 } from "../../../test-fixtures/current-game-states";
-import { vi } from "vitest";
+import { expect, test, vi } from "vitest";
 import { GameStage } from "../game-stage";
 
 test("it should no-op when new player map is identical to original one", () => {

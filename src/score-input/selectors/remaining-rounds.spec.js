@@ -1,3 +1,4 @@
+import { expect, test } from "vitest";
 import { remainingRoundsSelector } from "./remaining-rounds";
 import {
   endedState,

@@ -1,3 +1,4 @@
+import { expect, test } from "vitest";
 import { whitelistKeys } from "./whitelist-keys";
 
 test("it should pass for empty keys", () => {

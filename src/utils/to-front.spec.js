@@ -1,3 +1,4 @@
+import { expect, test } from "vitest";
 import { toFront } from "./to-front";
 
 test("toFront should do no-op when frontIndex is 0", () => {
