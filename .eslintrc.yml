@@ -11,6 +11,7 @@ env:
 
 extends:
  - eslint:recommended
+ - prettier
 
 rules:
   getter-return: error
@@ -40,41 +41,8 @@ rules:
    - never
    - exceptRange: true
 
-  array-bracket-spacing: error
-  block-spacing: error
-  brace-style: error
-  comma-dangle: error
-  comma-spacing: error
-  eol-last: error
-  linebreak-style: error
-  semi:
-   - error
-   - never
-  indent:
-   - error
-   - 2
-  keyword-spacing: error
-  arrow-spacing: error
-  quotes:
-   - error
-   - single
-   - allowTemplateLiterals: false
-     avoidEscape: true
   prefer-const: error
-  capitalized-comments:
-   - error
-   - always
-   - {ignorePattern: webpackChunkName}
-  line-comment-position: error
   no-throw-literal: error
   no-return-assign: error
   no-multi-str: error
-  no-multi-spaces: error
-  no-trailing-spaces: error
-  multiline-comment-style: error
-  space-infix-ops: error
-  space-unary-ops: error
-  spaced-comment: error
-  no-floating-decimal: error
-  object-curly-spacing: error
   no-console: off

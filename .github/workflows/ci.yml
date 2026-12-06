@@ -33,6 +33,7 @@ jobs:
       - name: Lint workflows (actionlint)
         run: actionlint
       - run: pnpm lint
+      - run: pnpm lint:fmt
       - run: pnpm type-check
       - run: pnpm test
 
