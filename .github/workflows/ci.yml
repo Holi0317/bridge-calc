@@ -32,9 +32,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: Lint workflows (actionlint)
         run: actionlint
-      - run: pnpm lint
-      - run: pnpm lint:fmt
-      - run: pnpm type-check
+      - run: hk check --all
       - run: pnpm test
 
   build:

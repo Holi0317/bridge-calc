@@ -1,0 +1,16 @@
+amends "package://github.com/jdx/hk/releases/download/v2.5.0/hk@2.5.0#/Config.pkl"
+import "package://github.com/jdx/hk/releases/download/v2.5.0/hk@2.5.0#/Builtins.pkl"
+
+// Tools resolve through pnpm so devDependencies in node_modules/.bin are used.
+// Run `hk install` to wire git hooks; `hk check --all` is the CI quality gate.
+steps {
+  ["eslint"] = (Builtins.eslint) {
+    prefix = List("pnpm", "exec")
+  }
+  ["prettier"] = (Builtins.prettier) {
+    prefix = List("pnpm", "exec")
+  }
+  ["tsc"] = (Builtins.tsc) {
+    prefix = "pnpm exec"
+  }
+}
