@@ -1,6 +1,5 @@
-# This pre-vite toolchain (webpack 4 + awesome-typescript-loader) assumes a
-# yarn v1-style flat layout with real directories; atl resolves symlinked
-# @types packages incorrectly under pnpm's default isolated layout.
+# The legacy TypeScript 3 and Jest toolchain assumes a yarn v1-style flat
+# layout with real directories, not pnpm's default isolated layout.
 nodeLinker: hoisted
 
 # Wrangler pulls @types/yargs@17, whose type definitions use TS 4.1+ syntax.

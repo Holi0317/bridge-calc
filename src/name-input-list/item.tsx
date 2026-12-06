@@ -8,7 +8,7 @@ import Tooltip from "@material-ui/core/Tooltip";
 import ActionDelete from "@material-ui/icons/Delete";
 import { DragHandle } from "./drag-handle";
 import { ITranslateMixin } from "../types";
-import classes from "./name-input-list.pcss";
+import classes from "./name-input-list.module.pcss";
 
 interface ISortableItemProps extends ITranslateMixin {
   value: string;

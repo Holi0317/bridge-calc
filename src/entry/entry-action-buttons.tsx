@@ -10,7 +10,7 @@ import GetApp from "@material-ui/icons/GetApp";
 import { addRandomPlayerAction } from "./actions/add-player";
 import { setImportOpenAction } from "./actions/set-entry-props";
 import { Dispatch, ITranslateMixin } from "../types";
-import classes from "./entry.pcss";
+import classes from "./entry.module.pcss";
 
 const mapDispatchToProps = (dispatch: Dispatch) =>
   bindActionCreators(

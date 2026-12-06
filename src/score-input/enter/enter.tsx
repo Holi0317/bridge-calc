@@ -7,7 +7,7 @@ import { StackInput } from "./stack-input";
 import { ActionButtons } from "./action-buttons";
 import { MiniScoreboard } from "./mini-scoreboard";
 import { ProtectedView } from "../protected-view";
-import classes from "./enter.pcss";
+import classes from "./enter.module.pcss";
 
 export function EnterImpl() {
   return (

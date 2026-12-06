@@ -1,8 +1,8 @@
 import * as React from "react";
 import { translate } from "react-i18next";
 import { TranslationFunction } from "i18next";
-import * as format from "date-fns/format";
-import * as distanceInWords from "date-fns/distance_in_words";
+import format from "date-fns/format";
+import distanceInWords from "date-fns/distance_in_words";
 import Table from "@material-ui/core/Table";
 import TableBody from "@material-ui/core/TableBody";
 import TableRow from "@material-ui/core/TableRow";

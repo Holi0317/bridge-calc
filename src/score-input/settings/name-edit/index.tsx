@@ -13,7 +13,7 @@ import { expandedPanelSelector } from "../selectors/expanded-panel";
 import { PANEL } from "../panel";
 import { NameEditor } from "./name-editor";
 import { Dispatch, IRootState, ITranslateMixin } from "../../../types";
-import classes from "../settings.pcss";
+import classes from "../settings.module.pcss";
 
 const mapStateToProps = (state: IRootState) => ({
   disabled: nameEditDisabledSelector(state),

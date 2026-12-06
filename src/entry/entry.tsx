@@ -9,7 +9,7 @@ import { CollapsedEntryOptions } from "./collapsed-entry-options";
 import { EntryStartButton } from "./entry-start-button";
 import { ImportNamesDialog } from "./import-names";
 import { ITranslateMixin } from "../types";
-import classes from "./entry.pcss";
+import classes from "./entry.module.pcss";
 
 type EntryProps = ITranslateMixin;
 

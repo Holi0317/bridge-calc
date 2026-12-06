@@ -1,4 +1,4 @@
-import * as Loadable from "react-loadable";
+import Loadable from "react-loadable";
 import { CurrentGameTitle } from "./current-game-title";
 import { Loading } from "../lazy-views/loading";
 import { IRoute } from "../app/routes";
@@ -10,10 +10,7 @@ export const routes: IRoute[] = [
     exact: true,
     name: "Input",
     component: Loadable({
-      loader: () =>
-        import("./enter" /* webpackChunkName: "score-input-enter-view" */).then(
-          (mod) => mod.Enter
-        ),
+      loader: () => import("./enter").then((mod) => mod.Enter),
       loading: Loading,
     }),
     title: CurrentGameTitle,
@@ -22,10 +19,7 @@ export const routes: IRoute[] = [
     path: "/score-input/scoreboard",
     name: "Scoreboard",
     component: Loadable({
-      loader: () =>
-        import(
-          "./scoreboard" /* webpackChunkName: "score-input-scoreboard-view" */
-        ).then((mod) => mod.Scoreboard),
+      loader: () => import("./scoreboard").then((mod) => mod.Scoreboard),
       loading: Loading,
     }),
     title: titleAugment("Scoreboard"),
@@ -34,10 +28,7 @@ export const routes: IRoute[] = [
     path: "/score-input/settings",
     name: "Settings",
     component: Loadable({
-      loader: () =>
-        import(
-          "./settings" /* webpackChunkName: "score-input-settings-view" */
-        ).then((mod) => mod.Settings),
+      loader: () => import("./settings").then((mod) => mod.Settings),
       loading: Loading,
     }),
     title: titleAugment("Settings"),

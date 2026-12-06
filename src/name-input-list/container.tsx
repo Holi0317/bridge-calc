@@ -2,7 +2,7 @@ import * as React from "react";
 import { SortableContainer } from "react-sortable-hoc";
 import { INameInputListProps, Setter } from "./types";
 import { SortableItem } from "./item";
-import classes from "./name-input-list.pcss";
+import classes from "./name-input-list.module.pcss";
 
 /**
  * Create a change handler for change in input.

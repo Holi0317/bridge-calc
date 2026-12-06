@@ -1,11 +1,9 @@
 import * as React from "react";
-import * as Loadable from "react-loadable";
+import Loadable from "react-loadable";
 import { hasOldData } from "./old-state-manager";
 
 const importer = () =>
-  import("./migration-exec" /* webpackChunkName: "migration-exec" */).then(
-    (mod) => mod.MigrationExec
-  );
+  import("./migration-exec").then((mod) => mod.MigrationExec);
 
 const LoadableDialog = Loadable({
   loader: importer,
