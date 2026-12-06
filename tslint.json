@@ -3,16 +3,8 @@
   "rules": {
     "comment-format": [true, "check-space", "check-uppercase"],
     "encoding": true,
-    "semicolon": [true, "never"],
-    "quotemark": [
-      true,
-      "single",
-      "avoid-escape",
-      "avoid-template",
-      "jsx-double"
-    ],
-    "trailing-comma": [true, "never"],
-    "arrow-parens": [true, "ban-single-arg-parens"],
+    "semicolon": false,
+    "trailing-comma": false,
     "no-console": false,
     "max-line-length": false,
     "ordered-imports": false,
@@ -20,7 +12,6 @@
     "prefer-template": [true, "allow-single-concat"],
     "prefer-object-spread": true,
     "prefer-method-signature": true,
-    "linebreak-style": [true, "LF"],
     "no-boolean-literal-compare": true,
     "no-submodule-imports": false,
     "no-duplicate-imports": true,

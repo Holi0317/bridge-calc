@@ -232,6 +232,9 @@ importers:
       stylelint:
         specifier: 9.4.0
         version: 9.4.0(supports-color@5.4.0)
+      stylelint-config-prettier:
+        specifier: ^1.0.2
+        version: 1.0.2(stylelint@9.4.0(supports-color@5.4.0))
       stylelint-config-standard:
         specifier: 18.2.0
         version: 18.2.0(stylelint@9.4.0(supports-color@5.4.0))
@@ -5558,6 +5561,11 @@ packages:
   stylehacks@4.0.0:
     resolution: {integrity: sha512-WpONWCv5lVoBgJ1Q/t0tFV1G2+KERFuzbz0/3HD6R+NDLQReA2TNlBz6WghIYib3T37b4b0i2m2hdvwSZKgnMQ==}
     engines: {node: '>=6.9.0'}
+
+  stylelint-config-prettier@1.0.2:
+    resolution: {integrity: sha512-ZfQVYn4dn9adOEDPIEnfd+E/r1/rSS9PW9Whnkf7AvQrJcGBRH5gbXzWbjsw72kujgvs5wC5/tnvZ1e6uE4DvQ==}
+    peerDependencies:
+      stylelint: '>=8.0.0'
 
   stylelint-config-recommended@2.1.0:
     resolution: {integrity: sha512-ajMbivOD7JxdsnlS5945KYhvt7L/HwN6YeYF2BH6kE4UCLJR0YvXMf+2j7nQpJyYLZx9uZzU5G1ZOSBiWAc6yA==}
@@ -12830,6 +12838,10 @@ snapshots:
       browserslist: 4.0.1
       postcss: 6.0.23
       postcss-selector-parser: 3.1.1
+
+  stylelint-config-prettier@1.0.2(stylelint@9.4.0(supports-color@5.4.0)):
+    dependencies:
+      stylelint: 9.4.0(supports-color@5.4.0)
 
   stylelint-config-recommended@2.1.0(stylelint@9.4.0(supports-color@5.4.0)):
     dependencies:
