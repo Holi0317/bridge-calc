@@ -8,3 +8,5 @@ stats.json
 .eslintcache
 /.tmp
 /coverage
+/test-results
+/playwright-report
