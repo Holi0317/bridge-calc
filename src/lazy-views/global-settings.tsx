@@ -1,10 +1,5 @@
-import Loadable from "react-loadable";
-import { Loading } from "./loading";
+import { lazy } from "react";
 
-const importer = () =>
-  import("../global-settings").then((mod) => mod.GlobalSettings);
-
-export const GlobalSettingsView = Loadable({
-  loader: importer,
-  loading: Loading,
-});
+export const GlobalSettingsView = lazy(() =>
+  import("../global-settings").then((mod) => ({ default: mod.GlobalSettings }))
+);

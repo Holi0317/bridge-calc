@@ -1,7 +1,7 @@
 import * as React from "react";
 import { flowRight } from "../utils";
 import { bindActionCreators } from "redux";
-import { Redirect, Route } from "react-router";
+import { Navigate } from "react-router-dom";
 import { connect } from "react-redux";
 import { withTranslation, WithTranslation } from "react-i18next";
 import { GameStage } from "./game-stage";
@@ -45,14 +45,9 @@ export class ProtectedViewImpl extends React.Component<ProtectedViewProps> {
   public render() {
     const { comp: Comp, ended } = this.props;
     return (
-      <Route
-        render={() => {
-          if (ended) {
-            return <Redirect to="/score-input/scoreboard" />;
-          }
-          return <Comp />;
-        }}
-      />
+      <>
+        {ended ? <Navigate to="/score-input/scoreboard" replace /> : <Comp />}
+      </>
     );
   }
 

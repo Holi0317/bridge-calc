@@ -1,24 +1,26 @@
 import * as React from "react";
-import { Location } from "history";
+import { Suspense } from "react";
+import { Route, Routes } from "react-router-dom";
 import { ErrorBoundary } from "../error-boundary";
-import { Route, Switch } from "react-router";
+import { RouteLoading } from "../lazy-views/loading";
 import { routes } from "../app/routes";
 
-interface IRoutesProps {
-  location: Location;
-}
-
-export function Routes({ location }: IRoutesProps) {
-  // FIXME Add transition
-  // Got some issue with transition in production build
-  // Ref: 314974f089de50901b6d6422c5b9edc682236104
+export function ShellRoutes() {
   return (
     <ErrorBoundary>
-      <Switch location={location}>
-        {routes.map(({ title, name, ...rest }) => (
-          <Route key={name} {...rest} />
+      <Routes>
+        {routes.map(({ name, component: Comp, path }) => (
+          <Route
+            key={name}
+            path={path ?? "*"}
+            element={
+              <Suspense fallback={<RouteLoading />}>
+                <Comp />
+              </Suspense>
+            }
+          />
         ))}
-      </Switch>
+      </Routes>
     </ErrorBoundary>
   );
 }

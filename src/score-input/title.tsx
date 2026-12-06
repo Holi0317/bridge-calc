@@ -1,18 +1,16 @@
 import * as React from "react";
-import { Route } from "react-router-dom";
+import { matchPath, useLocation } from "react-router-dom";
 import { routes } from "./routes";
 
 export function GameTitle() {
+  const { pathname } = useLocation();
+  const route =
+    routes.find((r) => r.path != null && matchPath(r.path, pathname) != null) ??
+    routes[routes.length - 1];
+  const Title = route.title;
   return (
     <span>
-      {routes.map((route) => (
-        <Route
-          key={route.name}
-          exact={route.exact}
-          path={route.path}
-          component={route.title}
-        />
-      ))}
+      <Title />
     </span>
   );
 }

@@ -1,36 +1,31 @@
-import Loadable from "react-loadable";
+import { lazy } from "react";
 import { CurrentGameTitle } from "./current-game-title";
-import { Loading } from "../lazy-views/loading";
 import { IRoute } from "../app/routes";
 import { titleAugment } from "../utils";
 
 export const routes: IRoute[] = [
   {
     path: "/score-input",
-    exact: true,
     name: "Input",
-    component: Loadable({
-      loader: () => import("./enter").then((mod) => mod.Enter),
-      loading: Loading,
-    }),
+    component: lazy(() =>
+      import("./enter").then((mod) => ({ default: mod.Enter }))
+    ),
     title: CurrentGameTitle,
   },
   {
     path: "/score-input/scoreboard",
     name: "Scoreboard",
-    component: Loadable({
-      loader: () => import("./scoreboard").then((mod) => mod.Scoreboard),
-      loading: Loading,
-    }),
+    component: lazy(() =>
+      import("./scoreboard").then((mod) => ({ default: mod.Scoreboard }))
+    ),
     title: titleAugment("Scoreboard"),
   },
   {
     path: "/score-input/settings",
     name: "Settings",
-    component: Loadable({
-      loader: () => import("./settings").then((mod) => mod.Settings),
-      loading: Loading,
-    }),
+    component: lazy(() =>
+      import("./settings").then((mod) => ({ default: mod.Settings }))
+    ),
     title: titleAugment("Settings"),
   },
 ];

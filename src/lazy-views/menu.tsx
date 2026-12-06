@@ -1,9 +1,5 @@
-import Loadable from "react-loadable";
-import { Loading } from "./loading";
+import { lazy } from "react";
 
-const importer = () => import("../main-menu").then((mod) => mod.Menu);
-
-export const MenuView = Loadable({
-  loader: importer,
-  loading: Loading,
-});
+export const MenuView = lazy(() =>
+  import("../main-menu").then((mod) => ({ default: mod.Menu }))
+);

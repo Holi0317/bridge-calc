@@ -1,20 +1,16 @@
 import * as React from "react";
-import { withRouter } from "react-router-dom";
-import { RouteComponentProps } from "react-router";
 import { ToastSingleton } from "../toast-singleton";
 import { SWReg } from "../sw-reg";
-import { Routes } from "./routes";
+import { ShellRoutes } from "./routes";
 import CssBaseline from "@mui/material/CssBaseline";
 import { Navbar } from "./navbar";
 
-type AppProps = RouteComponentProps<any>;
-
-export function ShellImpl({ location }: AppProps) {
+export function Shell() {
   return (
     <div>
       <Navbar />
       <main>
-        <Routes location={location} />
+        <ShellRoutes />
       </main>
 
       <CssBaseline />
@@ -23,5 +19,3 @@ export function ShellImpl({ location }: AppProps) {
     </div>
   );
 }
-
-export const Shell = withRouter(ShellImpl);

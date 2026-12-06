@@ -1,84 +1,59 @@
 import * as React from "react";
-import { Route, withRouter, matchPath } from "react-router-dom";
+import { Suspense } from "react";
+import { matchPath, useLocation, useNavigate } from "react-router-dom";
 import { flowRight } from "../utils";
 import { withTranslation, WithTranslation } from "react-i18next";
 import { routes } from "./routes";
-import { RouteComponentProps } from "react-router";
 import Tab from "@mui/material/Tab";
 import Tabs from "@mui/material/Tabs";
 import Paper from "@mui/material/Paper";
 import { ErrorBoundary } from "../error-boundary";
+import { RouteLoading } from "../lazy-views/loading";
 
 function getActive(pathname: string): number {
-  // Create a matches array.
-  // If match, it will be marked as 1 in the array. null otherwise
-  const index = routes.findIndex((route) => matchPath(pathname, route) != null);
+  const index = routes.findIndex(
+    (route) => route.path != null && matchPath(route.path, pathname) != null
+  );
   return index === -1 ? 0 : index;
 }
 
-type LayoutProps = RouteComponentProps<any> & WithTranslation;
+type LayoutProps = WithTranslation;
 
-export class LayoutImpl extends React.Component<
-  LayoutProps,
-  { active: number }
-> {
-  public state = { active: 0 };
+export function LayoutImpl({ t }: LayoutProps) {
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
+  const active = getActive(pathname);
+  const Comp = routes[active].component;
 
-  public componentDidMount() {
-    this.setActive(this.props.location.pathname);
-  }
-
-  public componentDidUpdate(prevProps: LayoutProps) {
-    if (prevProps.location !== this.props.location) {
-      this.setActive(this.props.location.pathname);
-    }
-  }
-
-  public render() {
-    const { t } = this.props;
-    const { active } = this.state;
-
-    return (
-      <div>
-        <Paper>
-          <Tabs
-            value={active}
-            onChange={this.tabChange}
-            indicatorColor="primary"
-            textColor="primary"
-            centered
-          >
-            {routes.map((route, index) => (
-              <Tab key={index} label={t(route.name)} value={index} />
-            ))}
-          </Tabs>
-        </Paper>
-        <ErrorBoundary>
-          {routes.map((route, index) => (
-            <Route
-              key={index}
-              path={route.path}
-              component={route.component}
-              exact={route.exact}
-            />
-          ))}
-        </ErrorBoundary>
-      </div>
-    );
-  }
-
-  private tabChange = (_event: any, routeIndex: number) => {
+  const tabChange = (_event: React.SyntheticEvent, routeIndex: number) => {
     const { path } = routes[routeIndex];
     if (path) {
-      this.props.history.push(path);
+      navigate(path);
     }
   };
 
-  private setActive(pathname: string) {
-    this.setState(() => ({
-      active: getActive(pathname),
-    }));
-  }
+  return (
+    <div>
+      <Paper>
+        <Tabs
+          value={active}
+          onChange={tabChange}
+          indicatorColor="primary"
+          textColor="primary"
+          centered
+        >
+          {routes.map((route, index) => (
+            <Tab key={index} label={t(route.name)} value={index} />
+          ))}
+        </Tabs>
+      </Paper>
+      <ErrorBoundary>
+        <Suspense fallback={<RouteLoading />}>
+          <Comp />
+        </Suspense>
+      </ErrorBoundary>
+    </div>
+  );
 }
 
-export const Layout = flowRight(withRouter, withTranslation())(LayoutImpl);
+export const Layout = flowRight(withTranslation())(LayoutImpl);

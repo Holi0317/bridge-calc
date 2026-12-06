@@ -1,6 +1,6 @@
 import * as React from "react";
 import { flowRight } from "../utils";
-import { RouteComponentProps, withRouter } from "react-router";
+import { useNavigate } from "react-router-dom";
 import { bindActionCreators } from "redux";
 import { connect } from "react-redux";
 import { withTranslation, WithTranslation } from "react-i18next";
@@ -42,83 +42,75 @@ const mapDispatchToProps = (dispatch: Dispatch) =>
 type stateType = ReturnType<typeof mapStateToProps>;
 type dispatchType = ReturnType<typeof mapDispatchToProps>;
 
-type GameModalProps = stateType &
-  dispatchType &
-  WithTranslation &
-  RouteComponentProps<any>;
+type GameModalProps = stateType & dispatchType & WithTranslation;
 
-export class GameModalImpl extends React.Component<
-  GameModalProps & { fullScreen: boolean }
-> {
-  public render() {
-    const { entry, fullScreen, close, t } = this.props;
+export function GameModalImpl(props: GameModalProps & { fullScreen: boolean }) {
+  const { entry, fullScreen, close, t, index, del, load } = props;
+  const navigate = useNavigate();
 
-    return (
-      <Dialog
-        fullScreen={fullScreen}
-        open={entry != null}
-        maxWidth="md"
-        onClose={close}
-        aria-labelledby="game-modal-title"
-      >
-        {fullScreen ? (
-          <AppBar className={classes.appBar}>
-            <Toolbar>
-              <IconButton color="inherit" onClick={close} aria-label="Close">
-                <CloseIcon />
-              </IconButton>
-              <Typography variant="h6" color="inherit" className={classes.flex}>
-                {t("Previous game details")}
-              </Typography>
-              <Button color="inherit" onClick={this.del}>
-                <Typography variant="subtitle1" color="inherit">
-                  {t("Load")}
-                </Typography>
-              </Button>
-            </Toolbar>
-          </AppBar>
-        ) : (
-          <DialogTitle id="game-modal-title">
-            {t("Previous game details")}
-          </DialogTitle>
-        )}
-
-        {entry != null && (
-          <DialogContent>
-            <EntryDetail entry={entry} />
-            <ScoreboardTable entry={entry} mini={false} />
-          </DialogContent>
-        )}
-
-        {!fullScreen && (
-          <DialogActions>
-            <Button onClick={this.del} color="primary">
-              {t("Delete")}
-            </Button>
-            <Button onClick={this.load} color="primary" autoFocus>
-              {t("Load")}
-            </Button>
-          </DialogActions>
-        )}
-      </Dialog>
-    );
-  }
-
-  private del = () => {
-    const { index, del, close } = this.props;
+  const delEntry = () => {
     if (index != null) {
       close();
       del(index);
     }
   };
 
-  private load = () => {
-    const { entry, load, history } = this.props;
+  const loadEntry = () => {
     if (entry != null) {
       load(entry);
-      history.push("/score-input");
+      navigate("/score-input");
     }
   };
+
+  return (
+    <Dialog
+      fullScreen={fullScreen}
+      open={entry != null}
+      maxWidth="md"
+      onClose={close}
+      aria-labelledby="game-modal-title"
+    >
+      {fullScreen ? (
+        <AppBar className={classes.appBar}>
+          <Toolbar>
+            <IconButton color="inherit" onClick={close} aria-label="Close">
+              <CloseIcon />
+            </IconButton>
+            <Typography variant="h6" color="inherit" className={classes.flex}>
+              {t("Previous game details")}
+            </Typography>
+            <Button color="inherit" onClick={delEntry}>
+              <Typography variant="subtitle1" color="inherit">
+                {t("Load")}
+              </Typography>
+            </Button>
+          </Toolbar>
+        </AppBar>
+      ) : (
+        <DialogTitle id="game-modal-title">
+          {t("Previous game details")}
+        </DialogTitle>
+      )}
+
+      {entry != null && (
+        <DialogContent>
+          <EntryDetail entry={entry} />
+          <ScoreboardTable entry={entry} mini={false} />
+        </DialogContent>
+      )}
+
+      {!fullScreen && (
+        <DialogActions>
+          <Button onClick={delEntry} color="primary">
+            {t("Delete")}
+          </Button>
+          <Button onClick={loadEntry} color="primary" autoFocus>
+            {t("Load")}
+          </Button>
+        </DialogActions>
+      )}
+    </Dialog>
+  );
 }
 
 /**
@@ -133,6 +125,5 @@ function WithFullScreen(props: GameModalProps) {
 
 export const GameModal = flowRight(
   withTranslation(),
-  withRouter,
   connect(mapStateToProps, mapDispatchToProps)
 )(WithFullScreen);

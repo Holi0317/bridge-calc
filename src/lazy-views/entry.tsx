@@ -1,9 +1,5 @@
-import Loadable from "react-loadable";
-import { Loading } from "./loading";
+import { lazy } from "react";
 
-const importer = () => import("../entry").then((mod) => mod.Entry);
-
-export const EntryView = Loadable({
-  loader: importer,
-  loading: Loading,
-});
+export const EntryView = lazy(() =>
+  import("../entry").then((mod) => ({ default: mod.Entry }))
+);

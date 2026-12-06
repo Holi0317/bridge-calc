@@ -2,7 +2,7 @@ import * as React from "react";
 import { bindActionCreators } from "redux";
 import { withTranslation, WithTranslation } from "react-i18next";
 import { connect } from "react-redux";
-import { RouteComponentProps, withRouter } from "react-router";
+import { useNavigate } from "react-router-dom";
 import Button from "@mui/material/Button";
 import { flowRight } from "../utils";
 import { entryOptionsValidator, isEntryOptionsValid } from "./entry-validator";
@@ -24,38 +24,34 @@ const mapDispatchToProps = (dispatch: Dispatch) =>
 type stateType = ReturnType<typeof mapStateToProps>;
 type dispatchType = ReturnType<typeof mapDispatchToProps>;
 
-type EntryStartButtonProps = stateType &
-  dispatchType &
-  RouteComponentProps<any> &
-  WithTranslation;
+type EntryStartButtonProps = stateType & dispatchType & WithTranslation;
 
-export class EntryStartButtonImpl extends React.PureComponent<EntryStartButtonProps> {
-  public render() {
-    const { valid, miscError, t } = this.props;
-    return (
-      <div className={classes.startBtnContainer}>
-        <Button
-          variant="contained"
-          color="primary"
-          disabled={!valid}
-          onClick={this.start}
-        >
-          {t("Start")}
-        </Button>
-        <span className={classes.errorMessage}>{miscError}</span>
-      </div>
-    );
-  }
+export function EntryStartButtonImpl(props: EntryStartButtonProps) {
+  const { rounds, playerNames, startingRound, valid, miscError, start, t } =
+    props;
+  const navigate = useNavigate();
 
-  private start = () => {
-    const { rounds, playerNames, startingRound, start, history } = this.props;
+  const startGame = () => {
     start(rounds, playerNames, startingRound);
-    history.push("/score-input");
+    navigate("/score-input");
   };
+
+  return (
+    <div className={classes.startBtnContainer}>
+      <Button
+        variant="contained"
+        color="primary"
+        disabled={!valid}
+        onClick={startGame}
+      >
+        {t("Start")}
+      </Button>
+      <span className={classes.errorMessage}>{miscError}</span>
+    </div>
+  );
 }
 
 export const EntryStartButton = flowRight(
-  withRouter,
   withTranslation(),
   connect(mapStateToProps, mapDispatchToProps)
 )(EntryStartButtonImpl);
