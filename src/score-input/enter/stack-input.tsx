@@ -3,7 +3,7 @@ import { flowRight } from "../../utils";
 import { bindActionCreators } from "redux";
 import { connect } from "react-redux";
 import { withTranslation, WithTranslation } from "react-i18next";
-import Typography, { TypographyProps } from "@material-ui/core/Typography";
+import Typography from "@mui/material/Typography";
 import { Dropdown } from "../../material/dropdown";
 import { GameStage } from "../game-stage";
 import { stageSelector } from "../selectors/stage";
@@ -18,13 +18,6 @@ import { setBidAction } from "../actions/set-bid";
 import { setWinAction } from "../actions/set-win";
 import { IRootState, Dispatch } from "../../types";
 import classes from "./stack-input.module.css";
-
-// MUI v1's TypographyProps.component rejects "th"/"td" under modern
-// @types/react: TypographyProps['align'] includes "inherit", which is not
-// assignable to ThHTMLAttributes, so TypographyProps fails the structural
-// check ElementType applies. Cast until MUI v1 is upgraded or replaced.
-const asTypographyTag = (tag: "th" | "td") =>
-  tag as unknown as NonNullable<TypographyProps["component"]>;
 
 const mapStateToProps = (state: IRootState, { t }: WithTranslation) => ({
   bidDisabled: stageSelector(state) !== GameStage.waitingBid,
@@ -68,7 +61,7 @@ export class StackInputImpl extends React.Component<StackInputProps> {
             <tr>
               <th />
               {playerOrder.map((playerID) => (
-                <Typography component={asTypographyTag("th")} key={playerID}>
+                <Typography component="th" key={playerID}>
                   {names[playerID]}
                 </Typography>
               ))}
@@ -76,9 +69,7 @@ export class StackInputImpl extends React.Component<StackInputProps> {
           </thead>
           <tbody className={classes.body}>
             <tr>
-              <Typography component={asTypographyTag("td")}>
-                {t("Bid")}
-              </Typography>
+              <Typography component="td">{t("Bid")}</Typography>
               {playerOrder.map((playerID) => (
                 <td key={playerID}>
                   <Dropdown
@@ -94,9 +85,7 @@ export class StackInputImpl extends React.Component<StackInputProps> {
             </tr>
 
             <tr>
-              <Typography component={asTypographyTag("td")}>
-                {t("Win")}
-              </Typography>
+              <Typography component="td">{t("Win")}</Typography>
               {playerOrder.map((playerID) => (
                 <td key={playerID}>
                   <Dropdown

@@ -4,7 +4,7 @@ import { RouteComponentProps } from "react-router";
 import { ToastSingleton } from "../toast-singleton";
 import { SWReg } from "../sw-reg";
 import { Routes } from "./routes";
-import CssBaseline from "@material-ui/core/CssBaseline";
+import CssBaseline from "@mui/material/CssBaseline";
 import { Navbar } from "./navbar";
 
 type AppProps = RouteComponentProps<any>;

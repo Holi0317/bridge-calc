@@ -1,5 +1,5 @@
 import * as React from "react";
-import * as ReactDOM from "react-dom";
+import { createRoot } from "react-dom/client";
 import { Provider } from "react-redux";
 import { BrowserRouter } from "react-router-dom";
 import { I18nextProvider } from "react-i18next";
@@ -34,4 +34,4 @@ function Root() {
   );
 }
 
-ReactDOM.render(<Root />, document.querySelector(".root"));
+createRoot(document.querySelector(".root")!).render(<Root />);

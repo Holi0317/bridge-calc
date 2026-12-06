@@ -2,7 +2,7 @@ import * as React from "react";
 import { flowRight } from "../../../utils";
 import { connect } from "react-redux";
 import { withTranslation, WithTranslation } from "react-i18next";
-import Button from "@material-ui/core/Button";
+import Button from "@mui/material/Button";
 import { allowNamesCommitSelector } from "../selectors/allow-names-commit";
 import { IRootState } from "../../../types";
 

@@ -2,10 +2,10 @@ import * as React from "react";
 import { flowRight } from "../utils";
 import { withTranslation, WithTranslation } from "react-i18next";
 import { SortableElement } from "react-sortable-hoc";
-import IconButton from "@material-ui/core/IconButton";
-import TextField from "@material-ui/core/TextField";
-import Tooltip from "@material-ui/core/Tooltip";
-import ActionDelete from "@material-ui/icons/Delete";
+import IconButton from "@mui/material/IconButton";
+import TextField from "@mui/material/TextField";
+import Tooltip from "@mui/material/Tooltip";
+import ActionDelete from "@mui/icons-material/Delete";
 import { DragHandle } from "./drag-handle";
 import classes from "./name-input-list.module.css";
 

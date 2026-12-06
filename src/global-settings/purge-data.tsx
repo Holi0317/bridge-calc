@@ -3,7 +3,7 @@ import { flowRight } from "../utils";
 import { bindActionCreators } from "redux";
 import { withTranslation, WithTranslation } from "react-i18next";
 import { connect } from "react-redux";
-import Button from "@material-ui/core/Button";
+import Button from "@mui/material/Button";
 import { replaceCurrentGameAction } from "../score-input/actions/replace-current-game";
 import { resetGamesAtion } from "../prev-games/actions/reset-games";
 import { showToastAction } from "../toast-singleton/actions/show-toast";

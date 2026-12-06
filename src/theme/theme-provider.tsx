@@ -1,6 +1,6 @@
 import * as React from "react";
 import { connect } from "react-redux";
-import { MuiThemeProvider } from "@material-ui/core/styles";
+import { ThemeProvider as MuiThemeProvider } from "@mui/material/styles";
 import { activatedThemeSelector } from "./selectors/activated-theme";
 import { cssPropsSelector } from "./selectors/css-props";
 import { IRootState } from "../types";

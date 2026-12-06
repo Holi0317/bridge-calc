@@ -3,13 +3,13 @@ import { flowRight } from "../../../utils";
 import { bindActionCreators } from "redux";
 import { connect } from "react-redux";
 import { withTranslation, WithTranslation } from "react-i18next";
-import IconButton from "@material-ui/core/IconButton";
-import Tooltip from "@material-ui/core/Tooltip";
-import ContentAdd from "@material-ui/icons/Add";
+import IconButton from "@mui/material/IconButton";
+import Tooltip from "@mui/material/Tooltip";
+import ContentAdd from "@mui/icons-material/Add";
 import { addRandomNameAction } from "../actions/add-name";
 import { Dispatch, IRootState } from "../../../types";
 import { settingsValidator } from "../settings-validator";
-import Typography from "@material-ui/core/Typography";
+import Typography from "@mui/material/Typography";
 
 const mapStateToProps = (state: IRootState, { t }: WithTranslation) => ({
   error: settingsValidator(state, t).misc,

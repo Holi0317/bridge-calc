@@ -1,6 +1,6 @@
 import * as React from "react";
-import ExpansionPanelDetails from "@material-ui/core/ExpansionPanelDetails";
-import ExpansionPanelActions from "@material-ui/core/ExpansionPanelActions";
+import AccordionDetails from "@mui/material/AccordionDetails";
+import AccordionActions from "@mui/material/AccordionActions";
 import { SettingsPlayerList } from "./settings-player-list";
 import { SettingsAddPlayer } from "./settings-add-player";
 import { ActionButtons } from "./action-buttons";
@@ -20,17 +20,17 @@ export class NameEditor extends React.Component {
 
     return (
       <>
-        <ExpansionPanelDetails>
+        <AccordionDetails>
           <SettingsPlayerList />
-        </ExpansionPanelDetails>
+        </AccordionDetails>
 
-        <ExpansionPanelDetails>
+        <AccordionDetails>
           <SettingsAddPlayer />
-        </ExpansionPanelDetails>
+        </AccordionDetails>
 
-        <ExpansionPanelActions>
+        <AccordionActions>
           <ActionButtons requestDialog={this.openDialog} />
-        </ExpansionPanelActions>
+        </AccordionActions>
 
         <MutateNameDialog open={dialogOpen} onRequestClose={this.closeDialog} />
       </>

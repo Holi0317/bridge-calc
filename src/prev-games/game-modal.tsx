@@ -4,17 +4,17 @@ import { RouteComponentProps, withRouter } from "react-router";
 import { bindActionCreators } from "redux";
 import { connect } from "react-redux";
 import { withTranslation, WithTranslation } from "react-i18next";
-import withMobileDialog from "@material-ui/core/withMobileDialog";
-import Dialog from "@material-ui/core/Dialog";
-import DialogTitle from "@material-ui/core/DialogTitle";
-import DialogContent from "@material-ui/core/DialogContent";
-import DialogActions from "@material-ui/core/DialogActions";
-import Button from "@material-ui/core/Button";
-import AppBar from "@material-ui/core/AppBar";
-import IconButton from "@material-ui/core/IconButton";
-import Toolbar from "@material-ui/core/Toolbar";
-import Typography from "@material-ui/core/Typography";
-import CloseIcon from "@material-ui/icons/Close";
+import { useMediaQuery, useTheme } from "@mui/material";
+import Dialog from "@mui/material/Dialog";
+import DialogTitle from "@mui/material/DialogTitle";
+import DialogContent from "@mui/material/DialogContent";
+import DialogActions from "@mui/material/DialogActions";
+import Button from "@mui/material/Button";
+import AppBar from "@mui/material/AppBar";
+import IconButton from "@mui/material/IconButton";
+import Toolbar from "@mui/material/Toolbar";
+import Typography from "@mui/material/Typography";
+import CloseIcon from "@mui/icons-material/Close";
 import { ScoreboardTable } from "../score-input/scoreboard/scoreboard-table";
 import { EntryDetail } from "./entry-detail";
 import { modalEntrySelector } from "./selectors/modal-entry";
@@ -42,10 +42,13 @@ const mapDispatchToProps = (dispatch: Dispatch) =>
 type stateType = ReturnType<typeof mapStateToProps>;
 type dispatchType = ReturnType<typeof mapDispatchToProps>;
 
+type GameModalProps = stateType &
+  dispatchType &
+  WithTranslation &
+  RouteComponentProps<any>;
+
 export class GameModalImpl extends React.Component<
-  stateType &
-    dispatchType & { fullScreen: boolean } & WithTranslation &
-    RouteComponentProps<any>
+  GameModalProps & { fullScreen: boolean }
 > {
   public render() {
     const { entry, fullScreen, close, t } = this.props;
@@ -64,15 +67,11 @@ export class GameModalImpl extends React.Component<
               <IconButton color="inherit" onClick={close} aria-label="Close">
                 <CloseIcon />
               </IconButton>
-              <Typography
-                variant="title"
-                color="inherit"
-                className={classes.flex}
-              >
+              <Typography variant="h6" color="inherit" className={classes.flex}>
                 {t("Previous game details")}
               </Typography>
               <Button color="inherit" onClick={this.del}>
-                <Typography variant="subheading" color="inherit">
+                <Typography variant="subtitle1" color="inherit">
                   {t("Load")}
                 </Typography>
               </Button>
@@ -122,9 +121,18 @@ export class GameModalImpl extends React.Component<
   };
 }
 
+/**
+ * MUI v1's `withMobileDialog` was removed; replicate its default behavior
+ * (fullscreen below the `sm` breakpoint) with `useMediaQuery`.
+ */
+function WithFullScreen(props: GameModalProps) {
+  const theme = useTheme();
+  const fullScreen = useMediaQuery(theme.breakpoints.down("sm"));
+  return <GameModalImpl {...props} fullScreen={fullScreen} />;
+}
+
 export const GameModal = flowRight(
   withTranslation(),
   withRouter,
-  withMobileDialog(),
   connect(mapStateToProps, mapDispatchToProps)
-)(GameModalImpl);
+)(WithFullScreen);

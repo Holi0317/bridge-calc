@@ -3,9 +3,9 @@ import { bindActionCreators } from "redux";
 import { flowRight } from "../../../utils";
 import { withTranslation, WithTranslation } from "react-i18next";
 import { connect } from "react-redux";
-import Button from "@material-ui/core/Button";
-import ExpansionPanelDetails from "@material-ui/core/ExpansionPanelDetails";
-import ExpansionPanelActions from "@material-ui/core/ExpansionPanelActions";
+import Button from "@mui/material/Button";
+import AccordionDetails from "@mui/material/AccordionDetails";
+import AccordionActions from "@mui/material/AccordionActions";
 import { Dropdown } from "../../../material/dropdown";
 import { namesSelector } from "../../selectors/names";
 import { roundsSelector } from "../../selectors/rounds";
@@ -49,7 +49,7 @@ export class MakerEditorImpl extends React.Component<
 
     return (
       <>
-        <ExpansionPanelDetails>
+        <AccordionDetails>
           <Dropdown
             label={t("Maker")}
             disabled={disabled}
@@ -57,9 +57,9 @@ export class MakerEditorImpl extends React.Component<
             value={disabled ? "" : maker || ""}
             onChange={setMaker}
           />
-        </ExpansionPanelDetails>
+        </AccordionDetails>
 
-        <ExpansionPanelActions>
+        <AccordionActions>
           <Button
             variant="contained"
             color="primary"
@@ -68,7 +68,7 @@ export class MakerEditorImpl extends React.Component<
           >
             {t("Change maker")}
           </Button>
-        </ExpansionPanelActions>
+        </AccordionActions>
       </>
     );
   }

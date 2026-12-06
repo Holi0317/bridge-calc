@@ -3,13 +3,13 @@ import { flowRight } from "../utils";
 import { RouteComponentProps } from "react-router";
 import { withRouter } from "react-router-dom";
 import { withTranslation, WithTranslation } from "react-i18next";
-import AppBar from "@material-ui/core/AppBar";
-import Toolbar from "@material-ui/core/Toolbar";
-import IconButton from "@material-ui/core/IconButton";
-import Typography from "@material-ui/core/Typography";
-import Tooltip from "@material-ui/core/Tooltip";
-import ActionHelp from "@material-ui/icons/Help";
-import NavigationArrowBack from "@material-ui/icons/ArrowBack";
+import AppBar from "@mui/material/AppBar";
+import Toolbar from "@mui/material/Toolbar";
+import IconButton from "@mui/material/IconButton";
+import Typography from "@mui/material/Typography";
+import Tooltip from "@mui/material/Tooltip";
+import ActionHelp from "@mui/icons-material/Help";
+import NavigationArrowBack from "@mui/icons-material/ArrowBack";
 import { Titles } from "./titles";
 import classes from "./navbar.module.css";
 
@@ -32,7 +32,7 @@ export function NavbarImpl({ t, history, location }: NavbarProps) {
           </Tooltip>
         )}
 
-        <Typography variant="title" color="inherit" className={classes.title}>
+        <Typography variant="h6" color="inherit" className={classes.title}>
           <Titles />
         </Typography>
 

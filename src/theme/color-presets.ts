@@ -4,12 +4,8 @@
  * The field would be filled in by state selector.
  */
 
-import { ThemeOptions } from "@material-ui/core/styles/createMuiTheme";
-import pink from "@material-ui/core/colors/pink";
-import teal from "@material-ui/core/colors/teal";
-import lightBlue from "@material-ui/core/colors/lightBlue";
-import blueGrey from "@material-ui/core/colors/blueGrey";
-import indigo from "@material-ui/core/colors/indigo";
+import { ThemeOptions } from "@mui/material/styles";
+import { pink, teal, lightBlue, blueGrey, indigo } from "@mui/material/colors";
 
 export const pinkTheme: ThemeOptions = {
   palette: {

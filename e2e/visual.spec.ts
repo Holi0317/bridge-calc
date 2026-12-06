@@ -31,8 +31,10 @@ test("new game with expanded options", async ({ page }) => {
   }
 
   await page.getByRole("button", { name: "Options" }).click();
+  // Select the floating <label>: plain text matching would also hit the
+  // outline notch's hidden <span> inside the Select.
   await expect(
-    page.getByText("Number of rounds", { exact: true })
+    page.locator("label", { hasText: "Number of rounds" })
   ).toBeVisible();
   await capture(page, "new-game-options-desktop.png");
 });
@@ -42,7 +44,10 @@ test("bid entry", async ({ page }) => {
     currentGame: waitingBidGame,
   });
   await expect(page.getByText("Time: 02:00:00", { exact: true })).toBeVisible();
-  await expect(page.getByText("Bid for Alice", { exact: true })).toBeVisible();
+  // See "new game with expanded options" for why the floating <label> is used.
+  await expect(
+    page.locator("label", { hasText: "Bid for Alice" })
+  ).toBeVisible();
   await capture(page, "bid-entry-desktop.png");
 });
 
@@ -50,7 +55,10 @@ test("win entry", async ({ page }) => {
   await openVisualPage(page, "/score-input", {
     currentGame: waitingWinGame,
   });
-  await expect(page.getByText("Win for Alice", { exact: true })).toBeVisible();
+  // See "new game with expanded options" for why the floating <label> is used.
+  await expect(
+    page.locator("label", { hasText: "Win for Alice" })
+  ).toBeVisible();
   await capture(page, "win-entry-desktop.png");
 });
 

@@ -4,7 +4,7 @@ import { connect } from "react-redux";
 import { withTranslation, WithTranslation } from "react-i18next";
 import { endTimeSelector, startTimeSelector } from "../selectors/time";
 import { IRootState } from "../../types";
-import Typography from "@material-ui/core/Typography/Typography";
+import Typography from "@mui/material/Typography";
 
 function msToTime(milliseconds: number) {
   // Get hours from milliseconds
@@ -41,7 +41,7 @@ export class UsedTimeDisplayImpl extends React.Component<
 
   private timerID: number | null;
 
-  public componentWillMount() {
+  public componentDidMount() {
     if (this.timerID) {
       window.clearInterval(this.timerID);
     }

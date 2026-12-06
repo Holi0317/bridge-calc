@@ -1,6 +1,6 @@
 import * as React from "react";
 import { withTranslation, WithTranslation } from "react-i18next";
-import Divider from "@material-ui/core/Divider";
+import Divider from "@mui/material/Divider";
 import { Container } from "../material/container";
 import { EntryPlayerList } from "./entry-player-list";
 import { InitEntryState } from "./init-entry-state";

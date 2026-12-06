@@ -3,7 +3,7 @@ import { bindActionCreators } from "redux";
 import { withTranslation, WithTranslation } from "react-i18next";
 import { connect } from "react-redux";
 import { RouteComponentProps, withRouter } from "react-router";
-import Button from "@material-ui/core/Button";
+import Button from "@mui/material/Button";
 import { flowRight } from "../utils";
 import { entryOptionsValidator, isEntryOptionsValid } from "./entry-validator";
 import { startAction } from "../score-input/actions/start";

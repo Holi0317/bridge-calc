@@ -2,7 +2,7 @@ import * as React from "react";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
 import { closeToastAction } from "./actions/close-toast";
-import Snackbar from "@material-ui/core/Snackbar";
+import Snackbar from "@mui/material/Snackbar";
 import { IRootState, Dispatch } from "../types";
 
 const mapStateToProps = (state: IRootState) => ({

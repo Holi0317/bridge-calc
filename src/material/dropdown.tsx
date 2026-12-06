@@ -1,9 +1,9 @@
 import * as React from "react";
-import Select from "@material-ui/core/Select";
-import MenuItem from "@material-ui/core/MenuItem";
-import FormControl from "@material-ui/core/FormControl";
-import InputLabel from "@material-ui/core/InputLabel";
-import FormHelperText from "@material-ui/core/FormHelperText";
+import Select from "@mui/material/Select";
+import MenuItem from "@mui/material/MenuItem";
+import FormControl from "@mui/material/FormControl";
+import InputLabel from "@mui/material/InputLabel";
+import FormHelperText from "@mui/material/FormHelperText";
 import { cuid } from "../utils";
 import classes from "./dropdown.module.css";
 
@@ -40,10 +40,13 @@ export class Dropdown<
         <InputLabel htmlFor={this._uid}>{label}</InputLabel>
         <Select
           {...rest}
+          // Required for the outlined notch: carves a gap in the border for
+          // the floating label (MUI v5+ removed the implicit context path).
+          label={label}
           inputProps={{ name: label, id: this._uid }}
           classes={{
             root: classes.dropdownRoot,
-            selectMenu: classes.dropdownSelectMenu,
+            select: classes.dropdownSelectMenu,
           }}
           onChange={this.handleChange}
         >

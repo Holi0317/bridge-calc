@@ -1,6 +1,6 @@
 import * as React from "react";
 import { withTranslation, WithTranslation } from "react-i18next";
-import Typography from "@material-ui/core/Typography";
+import Typography from "@mui/material/Typography";
 import classes from "./version-display.module.css";
 
 // Variables are injected by Vite
