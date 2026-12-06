@@ -1,13 +1,13 @@
-import { Action, MiddlewareAPI } from "redux";
+import { MiddlewareAPI } from "redux";
 import { saveGameAction } from "../prev-games/actions/save-game";
-import { Dispatch } from "../types";
+import { Dispatch, Actions } from "../types";
 
 /**
  * This middleware will trigger `PREV_GAMES/SAVE_GAME` action when `currentGame` in state is not equal (read: !==) to
  * previous one.
  */
 export function autoSave(store: MiddlewareAPI<Dispatch>) {
-  return (next: Dispatch) => (action: Action) => {
+  return (next: Dispatch) => (action: Actions) => {
     const prevState = store.getState();
     const res = next(action);
     const newState = store.getState();

@@ -1,4 +1,6 @@
-import { createStore } from "redux";
+// `legacy_createStore` is `createStore` without redux 5's runtime deprecation
+// warning; the RTK replacement is intentionally out of scope here.
+import { legacy_createStore as createStore } from "redux";
 import { persistStore } from "redux-persist";
 import { rootReducer } from "./root-reducer";
 import { devEnhancer, prodEnchancer } from "./enhancer";
