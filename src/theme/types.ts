@@ -1,4 +1,4 @@
-import { Theme } from "@material-ui/core/styles";
+import { Theme } from "@mui/material/styles";
 
 export interface ITheme {
   /** Theme object applied to Material-UI provider */

@@ -1,7 +1,7 @@
 import * as React from "react";
 import { Container } from "../../material/container";
-import Paper from "@material-ui/core/Paper";
-import Divider from "@material-ui/core/Divider";
+import Paper from "@mui/material/Paper";
+import Divider from "@mui/material/Divider";
 import { UsedTimeDisplay } from "./used-time-display";
 import { StackInput } from "./stack-input";
 import { ActionButtons } from "./action-buttons";

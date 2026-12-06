@@ -3,14 +3,14 @@ import { flowRight } from "../../../utils";
 import { withTranslation, WithTranslation } from "react-i18next";
 import { connect } from "react-redux";
 import { bindActionCreators } from "redux";
-import Button from "@material-ui/core/Button";
+import Button from "@mui/material/Button";
 import { skipAction } from "../../actions/skip";
 import { initSettingsAction } from "../actions/init-settings";
 import { showToastAction } from "../../../toast-singleton/actions/show-toast";
 import { remainingRoundsSelector } from "../../selectors/remaining-rounds";
 import { currentRoundSelector } from "../../selectors/current-round";
 import { IRootState, Dispatch } from "../../../types";
-import ExpansionPanelDetails from "@material-ui/core/ExpansionPanelDetails";
+import AccordionDetails from "@mui/material/AccordionDetails";
 import classes from "../settings.module.css";
 
 const mapStateToProps = (state: IRootState) => ({
@@ -38,7 +38,7 @@ export class SkipRoundsImpl extends React.Component<
   public render() {
     const { remainingRounds, t } = this.props;
     return (
-      <ExpansionPanelDetails>
+      <AccordionDetails>
         <Button
           variant="outlined"
           className={classes.skipRoundsBtn}
@@ -61,7 +61,7 @@ export class SkipRoundsImpl extends React.Component<
         >
           {t("End game")}
         </Button>
-      </ExpansionPanelDetails>
+      </AccordionDetails>
     );
   }
 

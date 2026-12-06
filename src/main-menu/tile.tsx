@@ -1,7 +1,7 @@
 import * as React from "react";
 import { TileLink } from "./tile-link";
-import Paper from "@material-ui/core/Paper";
-import Typography from "@material-ui/core/Typography";
+import Paper from "@mui/material/Paper";
+import Typography from "@mui/material/Typography";
 import classes from "./tile.module.css";
 
 export interface ITileProps {
@@ -29,7 +29,7 @@ export class Tile extends React.Component<ITileProps> {
       <TileLink to={to} external={external} target={target}>
         <Paper className={classes.tile} elevation={4}>
           <div className={classes.iconContainer}>{icon}</div>
-          <Typography className={classes.titleContainer} variant="title">
+          <Typography className={classes.titleContainer} variant="h6">
             {title}
           </Typography>
         </Paper>

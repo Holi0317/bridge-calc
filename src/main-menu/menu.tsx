@@ -2,14 +2,14 @@ import * as React from "react";
 import { flowRight } from "../utils";
 import { withTranslation, WithTranslation } from "react-i18next";
 import { connect } from "react-redux";
-import Grid from "@material-ui/core/Grid";
+import Grid from "@mui/material/Grid";
 import { Container } from "../material/container";
-import AvPlayArrow from "@material-ui/icons/PlayArrow";
-import AvFiberNew from "@material-ui/icons/FiberNew";
-import AvSkipPrevious from "@material-ui/icons/SkipPrevious";
-import ActionSettings from "@material-ui/icons/SettingsRounded";
-import ActionInfo from "@material-ui/icons/Info";
-import ActionBugReport from "@material-ui/icons/BugReport";
+import AvPlayArrow from "@mui/icons-material/PlayArrow";
+import AvFiberNew from "@mui/icons-material/FiberNew";
+import AvSkipPrevious from "@mui/icons-material/SkipPrevious";
+import ActionSettings from "@mui/icons-material/SettingsRounded";
+import ActionInfo from "@mui/icons-material/Info";
+import ActionBugReport from "@mui/icons-material/BugReport";
 import { Tile } from "./tile";
 import { showContinueSelector } from "./show-continue-selector";
 import { IRootState } from "../types";
@@ -26,24 +26,22 @@ export function MenuImpl({ showContinue, t }: MenuProps) {
   return (
     <Container>
       {showContinue ? (
-        <Grid>
-          <Tile
-            icon={<AvPlayArrow color="action" />}
-            title={t("Continue")}
-            to="/score-input"
-          />
-        </Grid>
+        <Tile
+          icon={<AvPlayArrow color="action" />}
+          title={t("Continue")}
+          to="/score-input"
+        />
       ) : null}
 
       <Grid container spacing={8}>
-        <Grid item md={6} xs={12}>
+        <Grid size={{ xs: 12, md: 6 }}>
           <Tile
             icon={<AvFiberNew color="action" />}
             title={t("New Game")}
             to="/entry"
           />
         </Grid>
-        <Grid item md={6} xs={12}>
+        <Grid size={{ xs: 12, md: 6 }}>
           <Tile
             icon={<AvSkipPrevious color="action" />}
             title={t("Previous games")}
@@ -53,14 +51,14 @@ export function MenuImpl({ showContinue, t }: MenuProps) {
       </Grid>
 
       <Grid container spacing={8}>
-        <Grid item md={4} xs={12}>
+        <Grid size={{ xs: 12, md: 4 }}>
           <Tile
             icon={<ActionSettings color="action" />}
             title={t("Settings")}
             to="/global-settings"
           />
         </Grid>
-        <Grid item md={4} xs={12}>
+        <Grid size={{ xs: 12, md: 4 }}>
           <Tile
             icon={<ActionInfo color="action" />}
             title={t("Information")}
@@ -69,7 +67,7 @@ export function MenuImpl({ showContinue, t }: MenuProps) {
             target="_blank"
           />
         </Grid>
-        <Grid item md={4} xs={12}>
+        <Grid size={{ xs: 12, md: 4 }}>
           <Tile
             icon={<ActionBugReport color="action" />}
             title={t("Support/bug")}

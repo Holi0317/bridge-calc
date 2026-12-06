@@ -3,10 +3,10 @@ import { bindActionCreators } from "redux";
 import { flowRight } from "../../../utils";
 import { withTranslation, WithTranslation } from "react-i18next";
 import { connect } from "react-redux";
-import ExpansionPanel from "@material-ui/core/ExpansionPanel";
-import ExpansionPanelSummary from "@material-ui/core/ExpansionPanelSummary";
-import Typography from "@material-ui/core/Typography";
-import ExpandMoreIcon from "@material-ui/icons/ExpandMore";
+import Accordion from "@mui/material/Accordion";
+import AccordionSummary from "@mui/material/AccordionSummary";
+import Typography from "@mui/material/Typography";
+import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import { toggleExpandAction } from "../actions/toggle-expand";
 import { nameEditDisabledSelector } from "../selectors/name-edit-disabled";
 import { expandedPanelSelector } from "../selectors/expanded-panel";
@@ -41,12 +41,12 @@ export class NameEditImpl extends React.Component<
       : t("Add, remove or change names of players");
 
     return (
-      <ExpansionPanel
+      <Accordion
         expanded={expanded && !disabled}
         disabled={disabled}
         onChange={() => toggleExpand(PANEL.NAME_EDIT)}
       >
-        <ExpansionPanelSummary expandIcon={<ExpandMoreIcon />}>
+        <AccordionSummary expandIcon={<ExpandMoreIcon />}>
           <div className={classes.panelHeading}>
             <Typography className={classes.heading}>
               {t("Edit players")}
@@ -60,10 +60,10 @@ export class NameEditImpl extends React.Component<
               {subHeading}
             </Typography>
           </div>
-        </ExpansionPanelSummary>
+        </AccordionSummary>
 
         <NameEditor />
-      </ExpansionPanel>
+      </Accordion>
     );
   }
 }

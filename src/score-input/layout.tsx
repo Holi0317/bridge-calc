@@ -4,9 +4,9 @@ import { flowRight } from "../utils";
 import { withTranslation, WithTranslation } from "react-i18next";
 import { routes } from "./routes";
 import { RouteComponentProps } from "react-router";
-import Tab from "@material-ui/core/Tab";
-import Tabs from "@material-ui/core/Tabs";
-import Paper from "@material-ui/core/Paper";
+import Tab from "@mui/material/Tab";
+import Tabs from "@mui/material/Tabs";
+import Paper from "@mui/material/Paper";
 import { ErrorBoundary } from "../error-boundary";
 
 function getActive(pathname: string): number {
@@ -22,13 +22,15 @@ export class LayoutImpl extends React.Component<
   LayoutProps,
   { active: number }
 > {
-  public componentWillMount() {
+  public state = { active: 0 };
+
+  public componentDidMount() {
     this.setActive(this.props.location.pathname);
   }
 
-  public componentWillReceiveProps(nextProps: LayoutProps) {
-    if (nextProps.location !== this.props.location) {
-      this.setActive(nextProps.location.pathname);
+  public componentDidUpdate(prevProps: LayoutProps) {
+    if (prevProps.location !== this.props.location) {
+      this.setActive(this.props.location.pathname);
     }
   }
 

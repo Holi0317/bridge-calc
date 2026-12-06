@@ -5,8 +5,8 @@ import { bindActionCreators } from "redux";
 import { connect } from "react-redux";
 import { RouteComponentProps, withRouter } from "react-router";
 import { Container } from "../material/container";
-import List from "@material-ui/core/List";
-import Typography from "@material-ui/core/Typography";
+import List from "@mui/material/List";
+import Typography from "@mui/material/Typography";
 import { NoPrevGamePlaceholder } from "./no-prev-game-placeholder";
 import { PrevGame } from "./prev-game";
 import { ResetModal } from "./reset-modal";
@@ -47,7 +47,7 @@ export class PrevGamesImpl extends React.Component<
       return (
         <Container>
           <div className={classes.prevGameContainer}>
-            <Typography variant="display1" gutterBottom>
+            <Typography variant="h4" gutterBottom>
               {t("Click on an entry for details")}
             </Typography>
             <List>

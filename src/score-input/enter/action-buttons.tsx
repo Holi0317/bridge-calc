@@ -3,7 +3,7 @@ import { flowRight } from "../../utils";
 import { bindActionCreators } from "redux";
 import { connect } from "react-redux";
 import { withTranslation, WithTranslation } from "react-i18next";
-import Button from "@material-ui/core/Button";
+import Button from "@mui/material/Button";
 import { GameStage } from "../game-stage";
 import { stageSelector } from "../selectors/stage";
 import { isStackInputValid } from "./stack-input-validator";

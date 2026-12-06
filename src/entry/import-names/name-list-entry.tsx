@@ -3,8 +3,9 @@ import { flowRight } from "../../utils";
 import { bindActionCreators } from "redux";
 import { connect } from "react-redux";
 import { withTranslation, WithTranslation } from "react-i18next";
-import ListItem from "@material-ui/core/ListItem";
-import ListItemText from "@material-ui/core/ListItemText";
+import ListItem from "@mui/material/ListItem";
+import ListItemButton from "@mui/material/ListItemButton";
+import ListItemText from "@mui/material/ListItemText";
 import {
   setImportOpenAction,
   setPlayerNamesAction,
@@ -33,8 +34,10 @@ export class NameListEntryImpl extends React.Component<
 > {
   public render() {
     return (
-      <ListItem button onClick={this.setNames}>
-        <ListItemText primary={this.props.name.join(", ")} />
+      <ListItem disablePadding>
+        <ListItemButton onClick={this.setNames}>
+          <ListItemText primary={this.props.name.join(", ")} />
+        </ListItemButton>
       </ListItem>
     );
   }

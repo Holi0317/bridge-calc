@@ -1,7 +1,7 @@
 import * as React from "react";
 import { withTranslation, WithTranslation } from "react-i18next";
-import Button from "@material-ui/core/Button";
-import Collapse from "@material-ui/core/Collapse";
+import Button from "@mui/material/Button";
+import Collapse from "@mui/material/Collapse";
 import { EntryOptions } from "./entry-options";
 import classes from "./entry.module.css";
 
