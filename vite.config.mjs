@@ -40,7 +40,6 @@ export default defineConfig(({ mode }) => ({
   },
   resolve: {
     alias: {
-      reselect: "reselect/src/index.js",
       "react-sortable-hoc": "react-sortable-hoc/dist/es6",
     },
   },
