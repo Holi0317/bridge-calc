@@ -20,7 +20,7 @@
     "clean": "del-cli dist .tmp",
     "build": "npm run build:prod",
     "prebuild:prod": "npm run clean",
-    "build:prod": "cross-env NODE_ENV=production npm run webpack -- --profile --mode production",
+    "build:prod": "cross-env NODE_ENV=production NODE_OPTIONS=--openssl-legacy-provider npm run webpack -- --profile --mode production",
     "postbuild:prod": "cp dist/index.html dist/404.html && cp dist/sw.js dist/service-worker.js",
     "build-splash-css": "postcss assets/splash.css --no-map -u cssnano postcss-cssnext",
     "start": "npm run server:dev",
@@ -28,7 +28,7 @@
     "server:dev": "cross-env NODE_ENV=development npm run webpack-dev-server -- --inline --profile --watch",
     "server:prod": "serve -s -p 8080 dist",
     "webpack": "webpack",
-    "webpack-dev-server": "webpack-dev-server --mode development",
+    "webpack-dev-server": "cross-env NODE_OPTIONS=--openssl-legacy-provider webpack-dev-server --mode development",
     "type-check": "tsc --noEmit",
     "ci": "npm run lint && npm test && npm run type-check"
   },
@@ -56,6 +56,7 @@
     "reselect": "3.0.1"
   },
   "devDependencies": {
+    "@types/history": "4.7.0",
     "@types/i18next": "8.4.4",
     "@types/i18next-browser-languagedetector": "2.0.1",
     "@types/i18next-xhr-backend": "1.4.1",
@@ -67,6 +68,7 @@
     "@types/react-i18next": "7.8.2",
     "@types/react-loadable": "5.4.1",
     "@types/react-redux": "6.0.6",
+    "@types/react-router": "4.0.30",
     "@types/react-router-dom": "4.3.0",
     "@types/react-sortable-hoc": "0.6.4",
     "@types/react-transition-group": "2.0.13",
