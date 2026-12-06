@@ -1,6 +1,4 @@
-import mapValues from "lodash-es/mapValues";
-import sum from "lodash-es/sum";
-import range from "lodash-es/range";
+import { mapValues, range } from "es-toolkit";
 import { GameState } from "../reducer";
 import { IPlayerMap } from "../../types";
 import { toOrdinal } from "../../utils";
@@ -61,7 +59,9 @@ export interface IScoreboardData {
 }
 
 export function computeData(entry: NonNullable<GameState>): IScoreboardData {
-  const totalScores = mapValues(entry.scores, sum);
+  const totalScores = mapValues(entry.scores, (score) =>
+    score.reduce((acc, value) => acc + value, 0)
+  );
   return {
     names: entry.names,
     scores: entry.scores,

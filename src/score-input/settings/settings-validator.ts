@@ -1,6 +1,6 @@
 import { createSelector } from "reselect";
 import { TranslationFunction } from "i18next";
-import mapValues from "lodash-es/mapValues";
+import { mapValues } from "es-toolkit";
 import { namesSelector } from "./selectors/names";
 import { dupe, isOk, removeUndef } from "../../utils";
 import { IPlayerMap, IRootState } from "../../types";

@@ -1,5 +1,4 @@
 /**
- * NOTE: This is NOT lodash.nth method.
  * Get an element from given array.
  * If index is in range of array length, this would be identical to array[i].
  * If index is out of range, reduce it until it is in range of array and get element.

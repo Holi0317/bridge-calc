@@ -1,8 +1,5 @@
 import { createSelector } from "reselect";
-import range from "lodash-es/range";
-import sum from "lodash-es/sum";
-import values from "lodash-es/values";
-import last from "lodash-es/last";
+import { range } from "es-toolkit";
 import {
   stackInputSourceCommonSelector,
   StackInputSourceCommon,
@@ -36,12 +33,15 @@ export const bidStackInputSourceSelector = createSelector(
     }
     const defaultSrc = createSource(range(currentRound + 1));
     const bid = fillObj({}, playerID, defaultSrc);
-    const bidSum: number = sum(values(bidMap));
+    const bidSum: number = Object.values(bidMap).reduce(
+      (acc, value) => acc + value,
+      0
+    );
 
     // Surgery on bid options
     // Rules for bridge game. Last player cannot select the one that will cause sum == currentRound
     if (bidSum <= currentRound) {
-      const lastPlayerID: string = last(playerOrder)!;
+      const lastPlayerID: string = playerOrder[playerOrder.length - 1];
       const delta = currentRound - bidSum;
       const option = { value: delta, label: `${delta}`, disabled: true };
 

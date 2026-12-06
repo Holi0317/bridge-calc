@@ -1,8 +1,5 @@
 import { createSelector } from "reselect";
-import range from "lodash-es/range";
-import sum from "lodash-es/sum";
-import values from "lodash-es/values";
-import fromPairs from "lodash-es/fromPairs";
+import { range } from "es-toolkit";
 import {
   StackInputSourceCommon,
   stackInputSourceCommonSelector,
@@ -36,7 +33,10 @@ export const winStackInputSourceSelector = createSelector(
       return common;
     }
     const defaultSrc = createSource(range(currentRound + 1));
-    const winSum: number = sum(values(winMap));
+    const winSum: number = Object.values(winMap).reduce(
+      (acc, value) => acc + value,
+      0
+    );
 
     // Short circuit.
     // No-op when there is excess win
@@ -56,13 +56,15 @@ export const winStackInputSourceSelector = createSelector(
     }));
     const restSrc = head.concat(tail);
 
-    const pairs = playerID.map((ID) => {
-      const selectedWin = winMap[ID];
-      const src =
-        selectedWin <= 0 || selectedWin == null ? restSrc : defaultSrc;
-      return [ID, src];
-    });
+    const pairs: Array<[string, IDropdownSource<number>[]]> = playerID.map(
+      (ID): [string, IDropdownSource<number>[]] => {
+        const selectedWin = winMap[ID];
+        const src =
+          selectedWin <= 0 || selectedWin == null ? restSrc : defaultSrc;
+        return [ID, src];
+      }
+    );
 
-    return fromPairs(pairs);
+    return Object.fromEntries(pairs);
   }
 );

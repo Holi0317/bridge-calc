@@ -1,5 +1,5 @@
 import { createSelector } from "reselect";
-import range from "lodash-es/range";
+import { range } from "es-toolkit";
 import { createSource } from "../../utils";
 import { IRootState } from "../../types";
 import { IDropdownSource } from "../../material/dropdown";

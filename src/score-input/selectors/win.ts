@@ -1,7 +1,7 @@
 import { GameStage } from "../game-stage";
 import { IPlayerMap, IRootState } from "../../types";
 import { createSelector } from "reselect";
-import mapValues from "lodash-es/mapValues";
+import { mapValues } from "es-toolkit";
 
 /**
  * Select win object from current game.

@@ -1,4 +1,4 @@
-import mapValues from "lodash-es/mapValues";
+import { mapValues } from "es-toolkit";
 import { calculateScore } from "./calculate-score";
 import { IPlayerMap } from "../../types";
 

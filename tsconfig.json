@@ -12,7 +12,7 @@
     "sourceMap": true,
     "target": "esnext",
     "jsx": "react",
-    "lib": ["DOM", "es2015", "es2016", "es2017", "DOM.Iterable"],
+    "lib": ["DOM", "es2015", "es2016", "es2017", "es2019", "DOM.Iterable"],
     "isolatedModules": true,
     "skipLibCheck": true,
     "types": []
