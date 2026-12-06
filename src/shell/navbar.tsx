@@ -2,7 +2,7 @@ import * as React from "react";
 import { flowRight } from "../utils";
 import { RouteComponentProps } from "react-router";
 import { withRouter } from "react-router-dom";
-import { translate } from "react-i18next";
+import { withTranslation, WithTranslation } from "react-i18next";
 import AppBar from "@material-ui/core/AppBar";
 import Toolbar from "@material-ui/core/Toolbar";
 import IconButton from "@material-ui/core/IconButton";
@@ -11,10 +11,9 @@ import Tooltip from "@material-ui/core/Tooltip";
 import ActionHelp from "@material-ui/icons/Help";
 import NavigationArrowBack from "@material-ui/icons/ArrowBack";
 import { Titles } from "./titles";
-import { ITranslateMixin } from "../types";
 import classes from "./navbar.module.css";
 
-type NavbarProps = RouteComponentProps<any> & ITranslateMixin;
+type NavbarProps = RouteComponentProps<any> & WithTranslation;
 
 export function NavbarImpl({ t, history, location }: NavbarProps) {
   const hasBackBtn = location.pathname !== "/";
@@ -51,4 +50,4 @@ export function NavbarImpl({ t, history, location }: NavbarProps) {
   );
 }
 
-export const Navbar = flowRight(withRouter, translate())(NavbarImpl);
+export const Navbar = flowRight(withRouter, withTranslation())(NavbarImpl);

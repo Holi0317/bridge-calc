@@ -2,14 +2,14 @@ import * as React from "react";
 import { bindActionCreators } from "redux";
 import { flowRight } from "../utils";
 import { connect } from "react-redux";
-import { translate } from "react-i18next";
+import { withTranslation, WithTranslation } from "react-i18next";
 import Tooltip from "@material-ui/core/Tooltip";
 import IconButton from "@material-ui/core/IconButton";
 import ContentAdd from "@material-ui/icons/Add";
 import GetApp from "@material-ui/icons/GetApp";
 import { addRandomPlayerAction } from "./actions/add-player";
 import { setImportOpenAction } from "./actions/set-entry-props";
-import { Dispatch, ITranslateMixin } from "../types";
+import { Dispatch } from "../types";
 import classes from "./entry.module.css";
 
 const mapDispatchToProps = (dispatch: Dispatch) =>
@@ -23,7 +23,7 @@ const mapDispatchToProps = (dispatch: Dispatch) =>
 
 type dispatchType = ReturnType<typeof mapDispatchToProps>;
 
-type EntryActionButtonsProps = dispatchType & ITranslateMixin;
+type EntryActionButtonsProps = dispatchType & WithTranslation;
 
 export function EntryActionButtonsImpl({
   addRandomPlayer,
@@ -48,6 +48,6 @@ export function EntryActionButtonsImpl({
 }
 
 export const EntryActionButtons = flowRight(
-  translate(),
+  withTranslation(),
   connect(null, mapDispatchToProps)
 )(EntryActionButtonsImpl);

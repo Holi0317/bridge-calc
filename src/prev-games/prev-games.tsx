@@ -1,6 +1,6 @@
 import * as React from "react";
 import { flowRight } from "../utils";
-import { translate } from "react-i18next";
+import { withTranslation, WithTranslation } from "react-i18next";
 import { bindActionCreators } from "redux";
 import { connect } from "react-redux";
 import { RouteComponentProps, withRouter } from "react-router";
@@ -16,7 +16,7 @@ import { deleteGameAction } from "./actions/delete-game";
 import { showGameModalAction } from "./actions/game-modal";
 import { havePrevGamesSelector } from "./selectors/have-prev-games";
 import { reversedPrevGamesSelector } from "./selectors/reversed-prev-games";
-import { IRootState, Dispatch, ITranslateMixin } from "../types";
+import { IRootState, Dispatch } from "../types";
 import classes from "./prev-games.module.css";
 
 const mapStateToProps = (state: IRootState) => ({
@@ -39,7 +39,7 @@ type stateType = ReturnType<typeof mapStateToProps>;
 type dispatchType = ReturnType<typeof mapDispatchToProps>;
 
 export class PrevGamesImpl extends React.Component<
-  stateType & dispatchType & RouteComponentProps<any> & ITranslateMixin
+  stateType & dispatchType & RouteComponentProps<any> & WithTranslation
 > {
   public render() {
     const { havePrevGame, prevGames, t } = this.props;
@@ -93,6 +93,6 @@ export class PrevGamesImpl extends React.Component<
 
 export const PrevGames = flowRight(
   withRouter,
-  translate(),
+  withTranslation(),
   connect(mapStateToProps, mapDispatchToProps)
 )(PrevGamesImpl);

@@ -1,11 +1,10 @@
 import * as React from "react";
-import { translate } from "react-i18next";
+import { withTranslation, WithTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import AlertError from "@material-ui/icons/Error";
-import { ITranslateMixin } from "../types";
 import classes from "./not-found.module.css";
 
-export function NotFoundImpl({ t }: ITranslateMixin) {
+export function NotFoundImpl({ t }: WithTranslation) {
   return (
     <div className={classes.container}>
       <AlertError className={classes.icon} />
@@ -17,4 +16,4 @@ export function NotFoundImpl({ t }: ITranslateMixin) {
   );
 }
 
-export const NotFound = translate()(NotFoundImpl);
+export const NotFound = withTranslation()(NotFoundImpl);

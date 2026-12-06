@@ -1,6 +1,6 @@
 import * as React from "react";
 import { format } from "date-fns";
-import { translate } from "react-i18next";
+import { withTranslation, WithTranslation } from "react-i18next";
 import ListItem from "@material-ui/core/ListItem";
 import ListItemText from "@material-ui/core/ListItemText";
 import IconButton from "@material-ui/core/IconButton";
@@ -8,10 +8,9 @@ import ListItemSecondaryAction from "@material-ui/core/ListItemSecondaryAction";
 import Tooltip from "@material-ui/core/Tooltip";
 import DeleteIcon from "@material-ui/icons/Delete";
 import { PrevGameEntry } from "./types";
-import { ITranslateMixin } from "../types";
 import { getDateLocale } from "../app/date-locale";
 
-export interface IPrevGameProps extends ITranslateMixin {
+export interface IPrevGameProps extends WithTranslation {
   game: PrevGameEntry;
   requestDelete(): void;
   requestDetail(): void;
@@ -45,4 +44,4 @@ export class PrevGameImpl extends React.Component<IPrevGameProps> {
   }
 }
 
-export const PrevGame = translate()(PrevGameImpl);
+export const PrevGame = withTranslation()(PrevGameImpl);

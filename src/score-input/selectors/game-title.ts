@@ -1,5 +1,5 @@
 import { createSelector } from "reselect";
-import { TranslationFunction } from "i18next";
+import type { TFunction } from "i18next";
 import { stageSelector } from "./stage";
 import { currentRoundSelector } from "./current-round";
 import { roundsSelector } from "./rounds";
@@ -14,12 +14,12 @@ export const gameTitleSelector = createSelector(
   stageSelector,
   currentRoundSelector,
   roundsSelector,
-  (_: IRootState, t: TranslationFunction) => t,
+  (_: IRootState, t: TFunction) => t,
   (
     stage: GameStage | null,
     currentRound: number | null,
     rounds: number | null,
-    t: TranslationFunction
+    t: TFunction
   ): string => {
     if (stage == null) {
       return "";

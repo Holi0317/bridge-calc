@@ -1,6 +1,5 @@
 import * as React from "react";
-import { translate } from "react-i18next";
-import { ITranslateMixin } from "../types";
+import { withTranslation, WithTranslation } from "react-i18next";
 import Typography from "@material-ui/core/Typography";
 import classes from "./version-display.module.css";
 
@@ -8,7 +7,7 @@ import classes from "./version-display.module.css";
 declare const VERSION: string;
 declare const HASH: string;
 
-export function VersionDisplayImpl({ t }: ITranslateMixin) {
+export function VersionDisplayImpl({ t }: WithTranslation) {
   return (
     <div className={classes.text}>
       <Typography variant="caption">
@@ -27,4 +26,4 @@ export function VersionDisplayImpl({ t }: ITranslateMixin) {
   );
 }
 
-export const VersionDisplay = translate()(VersionDisplayImpl);
+export const VersionDisplay = withTranslation()(VersionDisplayImpl);

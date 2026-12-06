@@ -10,7 +10,7 @@ const locals = { en, zh, "zh-tw": zhTw };
 const localeDirectory = path.join(process.cwd(), "src", "app", "locals");
 
 test("All languages should have their local file", async () => {
-  const expected = languages.map((lang) => `${lang}.js`).sort();
+  const expected = languages.map((lang) => `${lang}.ts`).sort();
   const actual = (await fs.readdir(localeDirectory)).sort();
 
   expect(actual).toEqual(expected);
@@ -37,14 +37,14 @@ test("All locals should have same entries", () => {
 
 test("Number of line should be same among all locals", async () => {
   const defaultData = await fs.readFile(
-    path.join(localeDirectory, "en.js"),
+    path.join(localeDirectory, "en.ts"),
     "utf8"
   );
   const defaultLoc = defaultData.split("\n").length;
 
   const promises = languages
     .filter((lang) => lang !== "en")
-    .map((lang) => path.join(localeDirectory, `${lang}.js`))
+    .map((lang) => path.join(localeDirectory, `${lang}.ts`))
     .map((file) => fs.readFile(file, "utf8"));
 
   const results = await Promise.all(promises);

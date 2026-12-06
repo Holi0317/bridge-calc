@@ -3,11 +3,11 @@ import { flowRight } from "../utils";
 import { bindActionCreators } from "redux";
 import { Redirect, Route } from "react-router";
 import { connect } from "react-redux";
-import { translate } from "react-i18next";
+import { withTranslation, WithTranslation } from "react-i18next";
 import { GameStage } from "./game-stage";
 import { stageSelector } from "./selectors/stage";
 import { showToastAction } from "../toast-singleton/actions/show-toast";
-import { IRootState, ITranslateMixin, Dispatch } from "../types";
+import { IRootState, Dispatch } from "../types";
 
 interface IProtectedViewProps {
   comp: React.ComponentType<any>;
@@ -31,7 +31,7 @@ type dispatchType = ReturnType<typeof mapDispatchToProps>;
 type ProtectedViewProps = IProtectedViewProps &
   stateType &
   dispatchType &
-  ITranslateMixin;
+  WithTranslation;
 
 export class ProtectedViewImpl extends React.Component<ProtectedViewProps> {
   public componentWillMount() {
@@ -64,6 +64,6 @@ export class ProtectedViewImpl extends React.Component<ProtectedViewProps> {
 }
 
 export const ProtectedView = flowRight(
-  translate(),
+  withTranslation(),
   connect(mapStateToProps, mapDispatchToProps)
 )(ProtectedViewImpl) as React.ComponentType<IProtectedViewProps>;

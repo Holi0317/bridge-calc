@@ -1,5 +1,5 @@
 import * as React from "react";
-import { translate } from "react-i18next";
+import { withTranslation, WithTranslation } from "react-i18next";
 import Divider from "@material-ui/core/Divider";
 import { Container } from "../material/container";
 import { EntryPlayerList } from "./entry-player-list";
@@ -8,10 +8,9 @@ import { EntryActionButtons } from "./entry-action-buttons";
 import { CollapsedEntryOptions } from "./collapsed-entry-options";
 import { EntryStartButton } from "./entry-start-button";
 import { ImportNamesDialog } from "./import-names";
-import { ITranslateMixin } from "../types";
 import classes from "./entry.module.css";
 
-type EntryProps = ITranslateMixin;
+type EntryProps = WithTranslation;
 
 export function EntryImpl({ t }: EntryProps) {
   return (
@@ -30,4 +29,4 @@ export function EntryImpl({ t }: EntryProps) {
   );
 }
 
-export const Entry = translate()(EntryImpl);
+export const Entry = withTranslation()(EntryImpl);

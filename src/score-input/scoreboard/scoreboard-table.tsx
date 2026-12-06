@@ -1,5 +1,5 @@
 import * as React from "react";
-import { translate } from "react-i18next";
+import { withTranslation, WithTranslation } from "react-i18next";
 import Paper from "@material-ui/core/Paper";
 import Table from "@material-ui/core/Table";
 import TableHead from "@material-ui/core/TableHead";
@@ -8,10 +8,9 @@ import TableCell from "@material-ui/core/TableCell";
 import TableBody from "@material-ui/core/TableBody";
 import { GameState } from "../reducer";
 import { computeData } from "./compute-data";
-import { ITranslateMixin } from "../../types";
 import classes from "./scoreboard.module.css";
 
-interface IScoreboardTableProps extends ITranslateMixin {
+interface IScoreboardTableProps extends WithTranslation {
   entry: NonNullable<GameState>;
   mini: boolean;
 }
@@ -93,4 +92,4 @@ export function ScoreboardTableImpl({ entry, mini, t }: IScoreboardTableProps) {
   );
 }
 
-export const ScoreboardTable = translate()(ScoreboardTableImpl);
+export const ScoreboardTable = withTranslation()(ScoreboardTableImpl);
