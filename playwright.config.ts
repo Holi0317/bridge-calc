@@ -30,7 +30,7 @@ export default defineConfig({
     viewport: { width: 1280, height: 900 },
   },
   webServer: {
-    command: "pnpm run server:prod --host 127.0.0.1",
+    command: "pnpm run preview --host 127.0.0.1",
     url: "http://127.0.0.1:8080",
     reuseExistingServer: !process.env.CI,
     timeout: 30_000,

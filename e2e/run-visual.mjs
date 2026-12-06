@@ -22,7 +22,7 @@ const command = [
   `npm install --global pnpm@${pnpmVersion}`,
   "pnpm config set store-dir /pnpm/store",
   "pnpm install --frozen-lockfile",
-  "pnpm run build:prod",
+  "pnpm run build",
   `pnpm exec playwright test${playwrightArgs ? ` ${playwrightArgs}` : ""}`,
 ].join(" && ");
 

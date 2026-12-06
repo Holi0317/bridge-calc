@@ -2,6 +2,7 @@
 node = "24"
 pnpm = "latest"
 actionlint = "latest"
+hk = "latest"
 
 [settings]
 lockfile = true
