@@ -51,7 +51,7 @@ export const winStackInputSourceSelector = createSelector(
     const head = createSource(range(delta + 1));
     const tail = range(delta + 1, currentRound + 1).map((i) => ({
       value: i,
-      label: `${i  }`,
+      label: `${i}`,
       disabled: true,
     }));
     const restSrc = head.concat(tail);

@@ -31,7 +31,7 @@ class SWRegImpl extends React.Component<SWRegProps> {
 
   private async install() {
     try {
-      const scriptURL = `${document.baseURI || "/"  }sw.js`;
+      const scriptURL = `${document.baseURI || "/"}sw.js`;
       const registration = await navigator.serviceWorker.register(scriptURL);
       if (!registration) {
         // WTF no registration????

@@ -35,7 +35,7 @@ function safeCounter() {
 export function cuid(): string {
   // Make cuid behave a simple counter in testing environment for easier snapshot testing.
   if (import.meta.env.MODE === "test") {
-    return `${  c++}`;
+    return `${c++}`;
   }
 
   // Starting with a lowercase letter makes it HTML element ID friendly.
