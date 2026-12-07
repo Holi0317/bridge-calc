@@ -1,12 +1,9 @@
 import * as React from "react";
-import { bindActionCreators } from "redux";
-import { flowRight } from "../utils";
-import { connect } from "react-redux";
-import { withTranslation, WithTranslation } from "react-i18next";
+import { useTranslation } from "react-i18next";
 import { NameInputList } from "../name-input-list";
 import { entryOptionsValidator } from "./entry-validator";
 import { setPlayerNamesAction } from "./actions/set-entry-props";
-import { Dispatch, IRootState } from "../types";
+import { useAppDispatch, useAppSelector } from "../hooks";
 
 // Getters and setters for name input list element
 export const getter = (val: string) => val;
@@ -16,24 +13,17 @@ export const setter = (newVal: string) => newVal;
 export const errorGetter = (error: string[], _: string, index: number) =>
   error[index];
 
-const mapStateToProps = (state: IRootState, { t }: WithTranslation) => ({
-  playerNames: state.entry.playerNames,
-  playerNamesError: entryOptionsValidator(state, t).playerNames,
-});
+export function EntryPlayerList() {
+  const { t } = useTranslation();
+  const dispatch = useAppDispatch();
 
-const mapDispatchToProps = (dispatch: Dispatch) =>
-  bindActionCreators({ setPlayerNames: setPlayerNamesAction }, dispatch);
+  const playerNames = useAppSelector((state) => state.entry.playerNames);
+  const playerNamesError = useAppSelector(
+    (state) => entryOptionsValidator(state, t).playerNames
+  );
+  const setPlayerNames = (newNames: string[]) =>
+    dispatch(setPlayerNamesAction(newNames));
 
-type stateType = ReturnType<typeof mapStateToProps>;
-type dispatchType = ReturnType<typeof mapDispatchToProps>;
-
-type EntryPlayerListProps = stateType & dispatchType;
-
-export function EntryPlayerListImpl({
-  playerNames,
-  playerNamesError,
-  setPlayerNames,
-}: EntryPlayerListProps) {
   return (
     <NameInputList
       values={playerNames}
@@ -45,8 +35,3 @@ export function EntryPlayerListImpl({
     />
   );
 }
-
-export const EntryPlayerList = flowRight(
-  withTranslation(),
-  connect(mapStateToProps, mapDispatchToProps)
-)(EntryPlayerListImpl);

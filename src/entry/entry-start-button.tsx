@@ -1,38 +1,27 @@
 import * as React from "react";
-import { bindActionCreators } from "redux";
-import { withTranslation, WithTranslation } from "react-i18next";
-import { connect } from "react-redux";
+import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import Button from "@mui/material/Button";
-import { flowRight } from "../utils";
 import { entryOptionsValidator, isEntryOptionsValid } from "./entry-validator";
 import { startAction } from "../score-input/actions/start";
-import { IRootState, Dispatch } from "../types";
+import { useAppDispatch, useAppSelector } from "../hooks";
 import classes from "./entry.module.css";
 
-const mapStateToProps = (state: IRootState, { t }: WithTranslation) => ({
-  rounds: state.entry.rounds,
-  playerNames: state.entry.playerNames,
-  startingRound: state.entry.startingRound,
-  valid: isEntryOptionsValid(state, t),
-  miscError: entryOptionsValidator(state, t).misc,
-});
-
-const mapDispatchToProps = (dispatch: Dispatch) =>
-  bindActionCreators({ start: startAction }, dispatch);
-
-type stateType = ReturnType<typeof mapStateToProps>;
-type dispatchType = ReturnType<typeof mapDispatchToProps>;
-
-type EntryStartButtonProps = stateType & dispatchType & WithTranslation;
-
-export function EntryStartButtonImpl(props: EntryStartButtonProps) {
-  const { rounds, playerNames, startingRound, valid, miscError, start, t } =
-    props;
+export function EntryStartButton() {
+  const { t } = useTranslation();
+  const dispatch = useAppDispatch();
   const navigate = useNavigate();
 
+  const rounds = useAppSelector((state) => state.entry.rounds);
+  const playerNames = useAppSelector((state) => state.entry.playerNames);
+  const startingRound = useAppSelector((state) => state.entry.startingRound);
+  const valid = useAppSelector((state) => isEntryOptionsValid(state, t));
+  const miscError = useAppSelector(
+    (state) => entryOptionsValidator(state, t).misc
+  );
+
   const startGame = () => {
-    start(rounds, playerNames, startingRound);
+    dispatch(startAction(rounds, playerNames, startingRound));
     navigate("/score-input");
   };
 
@@ -50,8 +39,3 @@ export function EntryStartButtonImpl(props: EntryStartButtonProps) {
     </div>
   );
 }
-
-export const EntryStartButton = flowRight(
-  withTranslation(),
-  connect(mapStateToProps, mapDispatchToProps)
-)(EntryStartButtonImpl);

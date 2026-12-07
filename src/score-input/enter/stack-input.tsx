@@ -1,8 +1,5 @@
 import * as React from "react";
-import { flowRight } from "../../utils";
-import { bindActionCreators } from "redux";
-import { connect } from "react-redux";
-import { withTranslation, WithTranslation } from "react-i18next";
+import { useTranslation } from "react-i18next";
 import Typography from "@mui/material/Typography";
 import { Dropdown } from "../../material/dropdown";
 import { GameStage } from "../game-stage";
@@ -16,117 +13,98 @@ import { bidStackInputSourceSelector } from "../selectors/bid-stack-input-source
 import { winStackInputSourceSelector } from "../selectors/win-stack-input-source";
 import { setBidAction } from "../actions/set-bid";
 import { setWinAction } from "../actions/set-win";
-import { IRootState, Dispatch } from "../../types";
+import { useAppSelector, useAppDispatch } from "../../hooks";
 import classes from "./stack-input.module.css";
 
-const mapStateToProps = (state: IRootState, { t }: WithTranslation) => ({
-  bidDisabled: stageSelector(state) !== GameStage.waitingBid,
-  winDisabled: stageSelector(state) !== GameStage.waitingWin,
-  playerOrder: playerOrderSelector(state),
-  bid: bidSelector(state),
-  win: winSelector(state),
-  names: namesSelector(state),
-  error: stackInputValidatorWithProps(state, t),
-  bidStackInput: bidStackInputSourceSelector(state),
-  winStackInput: winStackInputSourceSelector(state),
-});
+export function StackInput() {
+  const { t } = useTranslation();
+  const dispatch = useAppDispatch();
 
-const mapDispatchToProps = (dispatch: Dispatch) =>
-  bindActionCreators({ setBid: setBidAction, setWin: setWinAction }, dispatch);
+  const bidDisabled = useAppSelector(
+    (state) => stageSelector(state) !== GameStage.waitingBid
+  );
+  const winDisabled = useAppSelector(
+    (state) => stageSelector(state) !== GameStage.waitingWin
+  );
+  const playerOrder = useAppSelector(playerOrderSelector);
+  const bid = useAppSelector(bidSelector);
+  const win = useAppSelector(winSelector);
+  const names = useAppSelector(namesSelector);
+  const error = useAppSelector((state) =>
+    stackInputValidatorWithProps(state, t)
+  );
+  const bidStackInput = useAppSelector(bidStackInputSourceSelector);
+  const winStackInput = useAppSelector(winStackInputSourceSelector);
 
-type stateType = ReturnType<typeof mapStateToProps>;
-type dispatchType = ReturnType<typeof mapDispatchToProps>;
-
-type StackInputProps = stateType & dispatchType & WithTranslation;
-
-export class StackInputImpl extends React.Component<StackInputProps> {
-  public render() {
-    const {
-      t,
-      bidDisabled,
-      winDisabled,
-      playerOrder,
-      names,
-      bid,
-      win,
-      error,
-      bidStackInput,
-      winStackInput,
-    } = this.props;
-
-    return (
-      <div className={classes.tableContainer}>
-        <table className={classes.table}>
-          <thead className={classes.head}>
-            <tr>
-              <th />
-              {playerOrder.map((playerID) => (
-                <Typography component="th" key={playerID}>
-                  {names[playerID]}
-                </Typography>
-              ))}
-            </tr>
-          </thead>
-          <tbody className={classes.body}>
-            <tr>
-              <Typography component="td">{t("Bid")}</Typography>
-              {playerOrder.map((playerID) => (
-                <td key={playerID}>
-                  <Dropdown
-                    value={bid[playerID]}
-                    source={bidStackInput[playerID]}
-                    label={t("Bid for {{name}}", { name: names[playerID] })}
-                    disabled={bidDisabled}
-                    error={error.bid[playerID]}
-                    onChange={this.setBid(playerID)}
-                  />
-                </td>
-              ))}
-            </tr>
-
-            <tr>
-              <Typography component="td">{t("Win")}</Typography>
-              {playerOrder.map((playerID) => (
-                <td key={playerID}>
-                  <Dropdown
-                    value={win[playerID] == null ? "" : win[playerID]}
-                    source={winStackInput[playerID]}
-                    label={t("Win for {{name}}", { name: names[playerID] })}
-                    disabled={winDisabled}
-                    error={error.win[playerID]}
-                    onChange={this.setWin(playerID)}
-                  />
-                </td>
-              ))}
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    );
-  }
-
-  private setBid = (playerID: string) => {
+  const setBid = (playerID: string) => {
     return (value: number) => {
-      const { bid, setBid } = this.props;
-      setBid({
-        ...bid,
-        [playerID]: value,
-      });
+      dispatch(
+        setBidAction({
+          ...bid,
+          [playerID]: value,
+        })
+      );
     };
   };
 
-  private setWin = (playerID: string) => {
+  const setWin = (playerID: string) => {
     return (value: number) => {
-      const { win, setWin } = this.props;
-      setWin({
-        ...win,
-        [playerID]: value,
-      });
+      dispatch(
+        setWinAction({
+          ...win,
+          [playerID]: value,
+        })
+      );
     };
   };
+
+  return (
+    <div className={classes.tableContainer}>
+      <table className={classes.table}>
+        <thead className={classes.head}>
+          <tr>
+            <th />
+            {playerOrder.map((playerID) => (
+              <Typography component="th" key={playerID}>
+                {names[playerID]}
+              </Typography>
+            ))}
+          </tr>
+        </thead>
+        <tbody className={classes.body}>
+          <tr>
+            <Typography component="td">{t("Bid")}</Typography>
+            {playerOrder.map((playerID) => (
+              <td key={playerID}>
+                <Dropdown
+                  value={bid[playerID]}
+                  source={bidStackInput[playerID]}
+                  label={t("Bid for {{name}}", { name: names[playerID] })}
+                  disabled={bidDisabled}
+                  error={error.bid[playerID]}
+                  onChange={setBid(playerID)}
+                />
+              </td>
+            ))}
+          </tr>
+
+          <tr>
+            <Typography component="td">{t("Win")}</Typography>
+            {playerOrder.map((playerID) => (
+              <td key={playerID}>
+                <Dropdown
+                  value={win[playerID] == null ? "" : win[playerID]}
+                  source={winStackInput[playerID]}
+                  label={t("Win for {{name}}", { name: names[playerID] })}
+                  disabled={winDisabled}
+                  error={error.win[playerID]}
+                  onChange={setWin(playerID)}
+                />
+              </td>
+            ))}
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  );
 }
-
-export const StackInput = flowRight(
-  withTranslation(),
-  connect(mapStateToProps, mapDispatchToProps)
-)(StackInputImpl);

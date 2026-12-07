@@ -1,86 +1,38 @@
 import * as React from "react";
-import { flowRight } from "../../../utils";
-import { withTranslation, WithTranslation } from "react-i18next";
-import { connect } from "react-redux";
-import { bindActionCreators } from "redux";
+import { useTranslation } from "react-i18next";
 import Button from "@mui/material/Button";
 import { skipAction } from "../../actions/skip";
 import { initSettingsAction } from "../actions/init-settings";
 import { showToastAction } from "../../../toast-singleton/actions/show-toast";
 import { remainingRoundsSelector } from "../../selectors/remaining-rounds";
 import { currentRoundSelector } from "../../selectors/current-round";
-import { IRootState, Dispatch } from "../../../types";
+import { useAppDispatch, useAppSelector } from "../../../hooks";
 import AccordionDetails from "@mui/material/AccordionDetails";
 import classes from "../settings.module.css";
 
-const mapStateToProps = (state: IRootState) => ({
-  currentGame: state.currentGame,
-  currentRound: currentRoundSelector(state),
-  remainingRounds: remainingRoundsSelector(state),
-});
+export function SkipRounds() {
+  const { t } = useTranslation();
+  const currentGame = useAppSelector((state) => state.currentGame);
+  const currentRound = useAppSelector(currentRoundSelector);
+  const remainingRounds = useAppSelector(remainingRoundsSelector);
+  const dispatch = useAppDispatch();
+  const skip = (times: number) => dispatch(skipAction(times));
+  const init = () => dispatch(initSettingsAction(currentGame));
+  const showToast = (message: string) => dispatch(showToastAction(message));
 
-const mapDispatchToProps = (dispatch: Dispatch) =>
-  bindActionCreators(
-    {
-      skip: skipAction,
-      init: initSettingsAction,
-      showToast: showToastAction,
-    },
-    dispatch
-  );
-
-type stateType = ReturnType<typeof mapStateToProps>;
-type dispatchType = ReturnType<typeof mapDispatchToProps>;
-
-export class SkipRoundsImpl extends React.Component<
-  stateType & dispatchType & WithTranslation
-> {
-  public render() {
-    const { remainingRounds, t } = this.props;
-    return (
-      <AccordionDetails>
-        <Button
-          variant="outlined"
-          className={classes.skipRoundsBtn}
-          onClick={this.skip(1)}
-        >
-          {t("Skip this round")}
-        </Button>
-        <Button
-          variant="outlined"
-          className={classes.skipRoundsBtn}
-          disabled={remainingRounds <= 1}
-          onClick={this.skip(remainingRounds - 1)}
-        >
-          {t("Skip to last round")}
-        </Button>
-        <Button
-          variant="outlined"
-          className={classes.skipRoundsBtn}
-          onClick={this.skip(remainingRounds)}
-        >
-          {t("End game")}
-        </Button>
-      </AccordionDetails>
-    );
-  }
-
-  private skip = (n: number) => {
+  const skipRounds = (n: number) => {
     return () => {
       if (n <= 0) {
-        const { showToast, t } = this.props;
         showToast(t("Already at the last round. Cannot skip."));
         return;
       }
 
-      const { remainingRounds, skip } = this.props;
       const isEndGame = remainingRounds <= n;
       skip(n);
 
       if (!isEndGame) {
         window.setTimeout(() => {
-          const { init, currentGame, currentRound, showToast, t } = this.props;
-          init(currentGame);
+          init();
 
           if (currentRound !== null) {
             const msg = t(
@@ -93,9 +45,31 @@ export class SkipRoundsImpl extends React.Component<
       }
     };
   };
-}
 
-export const SkipRounds = flowRight(
-  withTranslation(),
-  connect(mapStateToProps, mapDispatchToProps)
-)(SkipRoundsImpl);
+  return (
+    <AccordionDetails>
+      <Button
+        variant="outlined"
+        className={classes.skipRoundsBtn}
+        onClick={skipRounds(1)}
+      >
+        {t("Skip this round")}
+      </Button>
+      <Button
+        variant="outlined"
+        className={classes.skipRoundsBtn}
+        disabled={remainingRounds <= 1}
+        onClick={skipRounds(remainingRounds - 1)}
+      >
+        {t("Skip to last round")}
+      </Button>
+      <Button
+        variant="outlined"
+        className={classes.skipRoundsBtn}
+        onClick={skipRounds(remainingRounds)}
+      >
+        {t("End game")}
+      </Button>
+    </AccordionDetails>
+  );
+}

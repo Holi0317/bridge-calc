@@ -1,10 +1,12 @@
 import * as React from "react";
-import { withTranslation, WithTranslation } from "react-i18next";
+import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { JokerIcon } from "./joker-icon";
 import classes from "./no-prev-game-placeholder.module.css";
 
-export function NoPrevGamePlaceholderImpl({ t }: WithTranslation) {
+export function NoPrevGamePlaceholder() {
+  const { t } = useTranslation();
+
   return (
     <div className={classes.container}>
       <JokerIcon className={classes.jokerIcon} />
@@ -15,7 +17,3 @@ export function NoPrevGamePlaceholderImpl({ t }: WithTranslation) {
     </div>
   );
 }
-
-export const NoPrevGamePlaceholder = withTranslation()(
-  NoPrevGamePlaceholderImpl
-);

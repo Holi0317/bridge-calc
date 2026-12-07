@@ -1,8 +1,6 @@
 import * as React from "react";
-import { flowRight } from "../utils";
-import { bindActionCreators } from "redux";
-import { connect } from "react-redux";
-import { withTranslation, WithTranslation } from "react-i18next";
+import { useTranslation } from "react-i18next";
+import { useAppDispatch, useAppSelector } from "../hooks";
 import FormControlLabel from "@mui/material/FormControlLabel";
 import Switch from "@mui/material/Switch";
 import FormGroup from "@mui/material/FormGroup";
@@ -12,34 +10,17 @@ import { selectedThemeSelector } from "../theme/selectors/selected-theme";
 import { isDarkThemeSelector } from "../theme/selectors/is-dark-theme";
 import { setThemeAction } from "../theme/actions/set-theme";
 import { toggleDarkAction } from "../theme/actions/toggle-dark";
-import { IRootState, Dispatch } from "../types";
 
-const mapStateToProps = (state: IRootState) => ({
-  selectedTheme: selectedThemeSelector(state),
-  dark: isDarkThemeSelector(state),
-});
+export function ThemeSelection() {
+  const dispatch = useAppDispatch();
+  const { t } = useTranslation();
 
-const mapDispatchToProps = (dispatch: Dispatch) =>
-  bindActionCreators(
-    {
-      setTheme: setThemeAction,
-      toggleDark: toggleDarkAction,
-    },
-    dispatch
-  );
+  const selectedTheme = useAppSelector(selectedThemeSelector);
+  const dark = useAppSelector(isDarkThemeSelector);
 
-type stateType = ReturnType<typeof mapStateToProps>;
-type dispatchType = ReturnType<typeof mapDispatchToProps>;
+  const setTheme = (theme: string) => dispatch(setThemeAction(theme));
+  const toggleDark = () => dispatch(toggleDarkAction());
 
-type ThemeSelectionProps = stateType & dispatchType & WithTranslation;
-
-export function ThemeSelectionImpl({
-  selectedTheme,
-  dark,
-  setTheme,
-  toggleDark,
-  t,
-}: ThemeSelectionProps) {
   return (
     <>
       <Dropdown
@@ -59,8 +40,3 @@ export function ThemeSelectionImpl({
     </>
   );
 }
-
-export const ThemeSelection = flowRight(
-  withTranslation(),
-  connect(mapStateToProps, mapDispatchToProps)
-)(ThemeSelectionImpl);

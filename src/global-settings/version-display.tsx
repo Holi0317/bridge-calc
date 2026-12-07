@@ -1,5 +1,5 @@
 import * as React from "react";
-import { withTranslation, WithTranslation } from "react-i18next";
+import { useTranslation } from "react-i18next";
 import Typography from "@mui/material/Typography";
 import classes from "./version-display.module.css";
 
@@ -7,7 +7,9 @@ import classes from "./version-display.module.css";
 declare const VERSION: string;
 declare const HASH: string;
 
-export function VersionDisplayImpl({ t }: WithTranslation) {
+export function VersionDisplay() {
+  const { t } = useTranslation();
+
   return (
     <div className={classes.text}>
       <Typography variant="caption">
@@ -25,5 +27,3 @@ export function VersionDisplayImpl({ t }: WithTranslation) {
     </div>
   );
 }
-
-export const VersionDisplay = withTranslation()(VersionDisplayImpl);

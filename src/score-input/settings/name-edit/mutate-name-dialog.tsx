@@ -1,8 +1,6 @@
 import * as React from "react";
-import { flowRight } from "../../../utils";
-import { bindActionCreators } from "redux";
-import { connect } from "react-redux";
-import { withTranslation, WithTranslation } from "react-i18next";
+import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import Dialog from "@mui/material/Dialog";
 import Button from "@mui/material/Button";
 import DialogActions from "@mui/material/DialogActions";
@@ -15,104 +13,71 @@ import { expectedRoundsSelector } from "../selectors/expected-rounds";
 import { changePlayersAction } from "../../actions/change-players";
 import { showToastAction } from "../../../toast-singleton/actions/show-toast";
 import { initSettingsAction } from "../actions/init-settings";
-import { IRootState, Dispatch } from "../../../types";
-
-const mapStateToProps = (state: IRootState) => ({
-  currentGame: state.currentGame,
-  names: namesSelector(state),
-  rounds: expectedRoundsSelector(state),
-  makers: makerSourceSelector(state),
-});
-
-const mapDispatchToProps = (dispatch: Dispatch) =>
-  bindActionCreators(
-    {
-      changePlayers: changePlayersAction,
-      init: initSettingsAction,
-      showToast: showToastAction,
-    },
-    dispatch
-  );
-
-type stateType = ReturnType<typeof mapStateToProps>;
-type dispatchType = ReturnType<typeof mapDispatchToProps>;
+import { useAppDispatch, useAppSelector } from "../../../hooks";
+import { IPlayerMap } from "../../../types";
 
 interface IMutateNameDialogProps {
   open: boolean;
   onRequestClose(): void;
 }
 
-interface IMutateNameDialogState {
-  chosenMaker: string;
-}
+export function MutateNameDialog({
+  open,
+  onRequestClose,
+}: IMutateNameDialogProps) {
+  const { t } = useTranslation();
+  const names = useAppSelector(namesSelector);
+  const rounds = useAppSelector(expectedRoundsSelector);
+  const makers = useAppSelector(makerSourceSelector);
+  const currentGame = useAppSelector((state) => state.currentGame);
+  const dispatch = useAppDispatch();
+  const changePlayers = (
+    names: IPlayerMap<string>,
+    maker: string,
+    rounds: number
+  ) => dispatch(changePlayersAction(names, maker, rounds));
+  const init = () => dispatch(initSettingsAction(currentGame));
+  const showToast = (message: string) => dispatch(showToastAction(message));
 
-export class MutateNameDialogImpl extends React.Component<
-  IMutateNameDialogProps & stateType & dispatchType & WithTranslation
-> {
-  public state: IMutateNameDialogState = {
-    chosenMaker: "",
+  const [chosenMaker, setChosenMaker] = useState("");
+
+  const makerChanged = (ID: string) => {
+    setChosenMaker(ID);
   };
 
-  public render() {
-    const { makers, open, rounds, t } = this.props;
-    const { chosenMaker } = this.state;
-
-    return (
-      <Dialog onClose={this.reject} open={open}>
-        <DialogTitle>{t("Choose the maker for this round")}</DialogTitle>
-
-        <DialogContent>
-          <Dropdown
-            label={t("Maker")}
-            value={chosenMaker}
-            source={makers}
-            onChange={this.makerChanged}
-          />
-          <div>{t("Expected rounds: {{rounds}}", { rounds })}</div>
-        </DialogContent>
-
-        <DialogActions>
-          <Button color="primary" onClick={this.reject}>
-            {t("Cancel")}
-          </Button>
-          <Button
-            disabled={chosenMaker === ""}
-            color="primary"
-            onClick={this.confirm}
-          >
-            {t("Submit")}
-          </Button>
-        </DialogActions>
-      </Dialog>
-    );
-  }
-
-  private makerChanged = (ID: string) => {
-    this.setState(() => ({
-      chosenMaker: ID,
-    }));
-  };
-
-  private confirm = () => {
-    const maker = this.state.chosenMaker;
-    const { names, rounds, changePlayers } = this.props;
-    changePlayers(names, maker, rounds);
+  const confirm = () => {
+    changePlayers(names, chosenMaker, rounds);
 
     // Reset setting state after a tick
     window.setTimeout(() => {
-      const { init, currentGame, showToast, onRequestClose, t } = this.props;
-      init(currentGame);
+      init();
       onRequestClose();
       showToast(t("Player name changed!"));
     }, 0);
   };
 
-  private reject = () => {
-    this.props.onRequestClose();
-  };
-}
+  return (
+    <Dialog onClose={onRequestClose} open={open}>
+      <DialogTitle>{t("Choose the maker for this round")}</DialogTitle>
 
-export const MutateNameDialog = flowRight(
-  withTranslation(),
-  connect(mapStateToProps, mapDispatchToProps)
-)(MutateNameDialogImpl) as React.ComponentType<IMutateNameDialogProps>;
+      <DialogContent>
+        <Dropdown
+          label={t("Maker")}
+          value={chosenMaker}
+          source={makers}
+          onChange={makerChanged}
+        />
+        <div>{t("Expected rounds: {{rounds}}", { rounds })}</div>
+      </DialogContent>
+
+      <DialogActions>
+        <Button color="primary" onClick={onRequestClose}>
+          {t("Cancel")}
+        </Button>
+        <Button disabled={chosenMaker === ""} color="primary" onClick={confirm}>
+          {t("Submit")}
+        </Button>
+      </DialogActions>
+    </Dialog>
+  );
+}

@@ -1,8 +1,5 @@
 import * as React from "react";
-import { bindActionCreators } from "redux";
-import { flowRight } from "../../../utils";
-import { withTranslation, WithTranslation } from "react-i18next";
-import { connect } from "react-redux";
+import { useTranslation } from "react-i18next";
 import Button from "@mui/material/Button";
 import AccordionDetails from "@mui/material/AccordionDetails";
 import AccordionActions from "@mui/material/AccordionActions";
@@ -16,77 +13,59 @@ import { changePlayersAction } from "../../actions/change-players";
 import { initSettingsAction } from "../actions/init-settings";
 import { setMakerAction } from "../actions/set-maker";
 import { showToastAction } from "../../../toast-singleton/actions/show-toast";
-import { IRootState, Dispatch } from "../../../types";
+import { useAppDispatch, useAppSelector } from "../../../hooks";
+import { IPlayerMap } from "../../../types";
 
-const mapStateToProps = (state: IRootState) => ({
-  names: namesSelector(state),
-  namesSource: makerSourceSelector(state),
-  rounds: roundsSelector(state),
-  maker: makerSelector(state),
-  disabled: namesChangedSelector(state),
-  currentGame: state.currentGame,
-});
+export function MakerEditor() {
+  const { t } = useTranslation();
+  const maker = useAppSelector(makerSelector);
+  const namesSource = useAppSelector(makerSourceSelector);
+  const rounds = useAppSelector(roundsSelector);
+  const names = useAppSelector(namesSelector);
+  const disabled = useAppSelector(namesChangedSelector);
+  const currentGame = useAppSelector((state) => state.currentGame);
+  const dispatch = useAppDispatch();
+  const setMaker = (maker: string) => dispatch(setMakerAction(maker));
+  const changePlayers = (
+    names: IPlayerMap<string>,
+    maker: string,
+    rounds: number
+  ) => dispatch(changePlayersAction(names, maker, rounds));
+  const init = () => dispatch(initSettingsAction(currentGame));
+  const showToast = (message: string) => dispatch(showToastAction(message));
 
-const mapDispatchToProps = (dispatch: Dispatch) =>
-  bindActionCreators(
-    {
-      changePlayers: changePlayersAction,
-      init: initSettingsAction,
-      setMaker: setMakerAction,
-      showToast: showToastAction,
-    },
-    dispatch
-  );
-
-type stateType = ReturnType<typeof mapStateToProps>;
-type dispatchType = ReturnType<typeof mapDispatchToProps>;
-
-export class MakerEditorImpl extends React.Component<
-  stateType & dispatchType & WithTranslation
-> {
-  public render() {
-    const { maker, namesSource, disabled, setMaker, t } = this.props;
-
-    return (
-      <>
-        <AccordionDetails>
-          <Dropdown
-            label={t("Maker")}
-            disabled={disabled}
-            source={disabled ? [] : namesSource}
-            value={disabled ? "" : maker || ""}
-            onChange={setMaker}
-          />
-        </AccordionDetails>
-
-        <AccordionActions>
-          <Button
-            variant="contained"
-            color="primary"
-            disabled={disabled}
-            onClick={this.commit}
-          >
-            {t("Change maker")}
-          </Button>
-        </AccordionActions>
-      </>
-    );
-  }
-
-  private commit = () => {
-    const { names, rounds, maker, changePlayers, showToast, t } = this.props;
+  const commit = () => {
     changePlayers(names, maker!, rounds!);
     showToast(t("Maker changed!"));
 
     // Reset game settings in next tick
     window.setTimeout(() => {
-      const { currentGame, init } = this.props;
-      init(currentGame);
+      init();
     }, 0);
   };
-}
 
-export const MakerEditor = flowRight(
-  withTranslation(),
-  connect(mapStateToProps, mapDispatchToProps)
-)(MakerEditorImpl);
+  return (
+    <>
+      <AccordionDetails>
+        <Dropdown
+          label={t("Maker")}
+          disabled={disabled}
+          source={disabled ? [] : namesSource}
+          value={disabled ? "" : maker || ""}
+          onChange={setMaker}
+        />
+      </AccordionDetails>
+
+      <AccordionActions>
+        <Button
+          variant="contained"
+          color="primary"
+          disabled={disabled}
+          onClick={commit}
+        >
+          {t("Change maker")}
+        </Button>
+      </AccordionActions>
+    </>
+  );
+}

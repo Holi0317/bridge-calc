@@ -1,17 +1,12 @@
 import * as React from "react";
-import { connect } from "react-redux";
+import { useAppSelector } from "../../hooks";
 import { Container } from "../../material/container";
 import { ScoreboardTable } from "./scoreboard-table";
-import { IRootState } from "../../types";
 import classes from "./scoreboard.module.css";
 
-const mapStateToProps = (state: IRootState) => ({
-  entry: state.currentGame,
-});
+export function Scoreboard() {
+  const entry = useAppSelector((state) => state.currentGame);
 
-type stateType = ReturnType<typeof mapStateToProps>;
-
-export function ScoreboardImpl({ entry }: stateType) {
   return (
     <Container>
       {entry && (
@@ -22,5 +17,3 @@ export function ScoreboardImpl({ entry }: stateType) {
     </Container>
   );
 }
-
-export const Scoreboard = connect(mapStateToProps)(ScoreboardImpl);

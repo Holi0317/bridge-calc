@@ -3,6 +3,7 @@ import css from "@eslint/css";
 import tseslint from "typescript-eslint";
 import prettier from "eslint-config-prettier";
 import globals from "globals";
+import reactHooks from "eslint-plugin-react-hooks";
 
 export default tseslint.config(
   {
@@ -76,6 +77,16 @@ export default tseslint.config(
       "no-console": "off",
     },
   },
+  // Hooks migration (br-c5i.23): enforce hooks rules on TS sources.
+  {
+    files: ["**/*.{ts,tsx}"],
+    plugins: { "react-hooks": reactHooks },
+    rules: {
+      "react-hooks/rules-of-hooks": "error",
+      "react-hooks/exhaustive-deps": "warn",
+    },
+  },
+
   // Declaration files: ambient declarations are intentionally unused.
   {
     files: ["**/*.d.ts"],

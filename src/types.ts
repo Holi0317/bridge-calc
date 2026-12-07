@@ -9,6 +9,8 @@ import { IPrevGamesState } from "./prev-games/prev-games-reducer";
 import { PrevGamesActions } from "./prev-games/actions";
 import { IToastSingletonState } from "./toast-singleton/toast-singleton-reducer";
 import { IThemeState } from "./theme/theme-reducer";
+import { ToastSingletonActions } from "./toast-singleton/actions";
+import { ThemeActions } from "./theme/actions";
 
 export interface IPlayerMap<T> {
   [playerID: string]: T;
@@ -27,6 +29,8 @@ export type Actions =
   | CurrentGameActions
   | EntryActions
   | GameSettingsActions
-  | PrevGamesActions;
+  | PrevGamesActions
+  | ToastSingletonActions
+  | ThemeActions;
 
 export type Dispatch = ReduxDispatch<Actions>;

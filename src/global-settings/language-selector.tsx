@@ -1,13 +1,10 @@
 import * as React from "react";
-import { flowRight } from "../utils";
-import { bindActionCreators } from "redux";
+import { useTranslation } from "react-i18next";
 import type { TFunction } from "i18next";
-import { connect } from "react-redux";
-import { withTranslation, WithTranslation } from "react-i18next";
 import { Dropdown, IDropdownSource } from "../material/dropdown";
 import { showToastAction } from "../toast-singleton/actions/show-toast";
 import { languages } from "../app/languages";
-import { Dispatch } from "../types";
+import { useAppDispatch } from "../hooks";
 
 function transformLanguageArray(t: TFunction): IDropdownSource<string>[] {
   return languages
@@ -18,49 +15,29 @@ function transformLanguageArray(t: TFunction): IDropdownSource<string>[] {
     }));
 }
 
-const mapDispatchToProps = (dispatch: Dispatch) =>
-  bindActionCreators(
-    {
-      showToast: showToastAction,
-    },
-    dispatch
-  );
+export function LanguageSelector() {
+  const dispatch = useAppDispatch();
+  const { i18n, t } = useTranslation();
 
-type dispatchType = ReturnType<typeof mapDispatchToProps>;
-
-export class LanguageSelectorImpl extends React.Component<
-  dispatchType & WithTranslation
-> {
-  public render() {
-    const { i18n, t } = this.props;
-
-    return (
-      <div>
-        <Dropdown
-          label={t("Change language")}
-          value={i18n.language}
-          source={transformLanguageArray(t)}
-          onChange={this.changeLanguage}
-        />
-      </div>
-    );
-  }
-
-  private changeLanguage = (lang: string) => {
-    const { i18n } = this.props;
+  const changeLanguage = (lang: string) => {
     i18n.changeLanguage(lang, (err) => {
-      const { showToast, t } = this.props;
       const message = err
         ? t("Error when changing language. Error: {{err}}", {
             err: err.message,
           })
         : t("Changed language successfully");
-      showToast(message);
+      dispatch(showToastAction(message));
     });
   };
-}
 
-export const LanguageSelector = flowRight(
-  withTranslation(),
-  connect(null, mapDispatchToProps)
-)(LanguageSelectorImpl);
+  return (
+    <div>
+      <Dropdown
+        label={t("Change language")}
+        value={i18n.language}
+        source={transformLanguageArray(t)}
+        onChange={changeLanguage}
+      />
+    </div>
+  );
+}

@@ -1,48 +1,26 @@
 import * as React from "react";
-import { flowRight } from "../utils";
-import { bindActionCreators } from "redux";
-import { withTranslation, WithTranslation } from "react-i18next";
-import { connect } from "react-redux";
+import { useTranslation } from "react-i18next";
 import { Dropdown } from "../material/dropdown";
 import {
   setRoundsAction,
   setStartingRoundAction,
 } from "./actions/set-entry-props";
 import { optionsSourcesSelector } from "./selectors/options-sources";
-import { Dispatch, IRootState } from "../types";
+import { useAppDispatch, useAppSelector } from "../hooks";
 import classes from "./entry.module.css";
 
-const mapStateToProps = (state: IRootState) => {
-  const { entry } = state;
-  return {
-    sources: optionsSourcesSelector(state),
-    rounds: entry.rounds,
-    startingRound: entry.startingRound,
-  };
-};
+export function EntryOptions() {
+  const { t } = useTranslation();
+  const dispatch = useAppDispatch();
 
-const mapDispatchToProps = (dispatch: Dispatch) =>
-  bindActionCreators(
-    {
-      setRounds: setRoundsAction,
-      setStartingRound: setStartingRoundAction,
-    },
-    dispatch
-  );
+  const sources = useAppSelector(optionsSourcesSelector);
+  const rounds = useAppSelector((state) => state.entry.rounds);
+  const startingRound = useAppSelector((state) => state.entry.startingRound);
 
-type stateType = ReturnType<typeof mapStateToProps>;
-type dispatchType = ReturnType<typeof mapDispatchToProps>;
+  const setRounds = (value: number) => dispatch(setRoundsAction(value));
+  const setStartingRound = (value: number) =>
+    dispatch(setStartingRoundAction(value));
 
-type EntryOptionsProps = stateType & dispatchType & WithTranslation;
-
-export function EntryOptionsImpl({
-  t,
-  sources,
-  rounds,
-  startingRound,
-  setRounds,
-  setStartingRound,
-}: EntryOptionsProps) {
   return (
     <div className={classes.optionsRootContainer}>
       <Dropdown
@@ -63,8 +41,3 @@ export function EntryOptionsImpl({
     </div>
   );
 }
-
-export const EntryOptions = flowRight(
-  withTranslation(),
-  connect(mapStateToProps, mapDispatchToProps)
-)(EntryOptionsImpl);
