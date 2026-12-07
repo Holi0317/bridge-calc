@@ -38,11 +38,6 @@ export default defineConfig(({ mode }) => ({
       },
     },
   },
-  resolve: {
-    alias: {
-      "react-sortable-hoc": "react-sortable-hoc/dist/es6",
-    },
-  },
   server: {
     port: 9000,
   },
