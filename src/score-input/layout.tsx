@@ -1,8 +1,7 @@
 import * as React from "react";
 import { Suspense } from "react";
 import { matchPath, useLocation, useNavigate } from "react-router-dom";
-import { flowRight } from "../utils";
-import { withTranslation, WithTranslation } from "react-i18next";
+import { useTranslation } from "react-i18next";
 import { routes } from "./routes";
 import Tab from "@mui/material/Tab";
 import Tabs from "@mui/material/Tabs";
@@ -17,9 +16,8 @@ function getActive(pathname: string): number {
   return index === -1 ? 0 : index;
 }
 
-type LayoutProps = WithTranslation;
-
-export function LayoutImpl({ t }: LayoutProps) {
+export function Layout() {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const active = getActive(pathname);
@@ -55,5 +53,3 @@ export function LayoutImpl({ t }: LayoutProps) {
     </div>
   );
 }
-
-export const Layout = flowRight(withTranslation())(LayoutImpl);

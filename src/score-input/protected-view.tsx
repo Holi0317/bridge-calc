@@ -1,64 +1,30 @@
 import * as React from "react";
-import { flowRight } from "../utils";
-import { bindActionCreators } from "redux";
+import { useEffect } from "react";
 import { Navigate } from "react-router-dom";
-import { connect } from "react-redux";
-import { withTranslation, WithTranslation } from "react-i18next";
+import { useTranslation } from "react-i18next";
 import { GameStage } from "./game-stage";
 import { stageSelector } from "./selectors/stage";
 import { showToastAction } from "../toast-singleton/actions/show-toast";
-import { IRootState, Dispatch } from "../types";
+import { useAppSelector, useAppDispatch } from "../hooks";
 
 interface IProtectedViewProps {
   comp: React.ComponentType<any>;
 }
 
-const mapStateToProps = (state: IRootState) => ({
-  ended: stageSelector(state) === GameStage.ended,
-});
-
-const mapDispatchToProps = (dispatch: Dispatch) =>
-  bindActionCreators(
-    {
-      showToast: showToastAction,
-    },
-    dispatch
+export function ProtectedView({ comp: Comp }: IProtectedViewProps) {
+  const { t } = useTranslation();
+  const dispatch = useAppDispatch();
+  const ended = useAppSelector(
+    (state) => stageSelector(state) === GameStage.ended
   );
 
-type stateType = ReturnType<typeof mapStateToProps>;
-type dispatchType = ReturnType<typeof mapDispatchToProps>;
-
-type ProtectedViewProps = IProtectedViewProps &
-  stateType &
-  dispatchType &
-  WithTranslation;
-
-export class ProtectedViewImpl extends React.Component<ProtectedViewProps> {
-  public componentWillMount() {
-    this.attemptShowToast(this.props);
-  }
-
-  public componentWillReceiveProps(props: ProtectedViewProps) {
-    this.attemptShowToast(props);
-  }
-
-  public render() {
-    const { comp: Comp, ended } = this.props;
-    return (
-      <>
-        {ended ? <Navigate to="/score-input/scoreboard" replace /> : <Comp />}
-      </>
-    );
-  }
-
-  private attemptShowToast({ ended, showToast, t }: ProtectedViewProps) {
+  useEffect(() => {
     if (ended) {
-      showToast(t("Game has ended"));
+      dispatch(showToastAction(t("Game has ended")));
     }
-  }
-}
+  }, [ended, dispatch, t]);
 
-export const ProtectedView = flowRight(
-  withTranslation(),
-  connect(mapStateToProps, mapDispatchToProps)
-)(ProtectedViewImpl) as React.ComponentType<IProtectedViewProps>;
+  return (
+    <>{ended ? <Navigate to="/score-input/scoreboard" replace /> : <Comp />}</>
+  );
+}

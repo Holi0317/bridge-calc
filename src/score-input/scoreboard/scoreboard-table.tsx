@@ -1,21 +1,22 @@
 import * as React from "react";
-import { withTranslation, WithTranslation } from "react-i18next";
+import { useTranslation } from "react-i18next";
 import Paper from "@mui/material/Paper";
 import Table from "@mui/material/Table";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import TableCell from "@mui/material/TableCell";
 import TableBody from "@mui/material/TableBody";
-import { GameState } from "../reducer";
 import { computeData } from "./compute-data";
+import type { GameState } from "../reducer";
 import classes from "./scoreboard.module.css";
 
-interface IScoreboardTableProps extends WithTranslation {
+interface IScoreboardTableProps {
   entry: NonNullable<GameState>;
   mini: boolean;
 }
 
-export function ScoreboardTableImpl({ entry, mini, t }: IScoreboardTableProps) {
+export function ScoreboardTable({ entry, mini }: IScoreboardTableProps) {
+  const { t } = useTranslation();
   const { names, scores, prevScores, totalScores, ranks, endedRounds } =
     computeData(entry);
 
@@ -91,5 +92,3 @@ export function ScoreboardTableImpl({ entry, mini, t }: IScoreboardTableProps) {
     </Paper>
   );
 }
-
-export const ScoreboardTable = withTranslation()(ScoreboardTableImpl);

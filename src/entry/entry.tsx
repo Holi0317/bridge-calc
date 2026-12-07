@@ -1,5 +1,5 @@
 import * as React from "react";
-import { withTranslation, WithTranslation } from "react-i18next";
+import { useTranslation } from "react-i18next";
 import Divider from "@mui/material/Divider";
 import { Container } from "../material/container";
 import { EntryPlayerList } from "./entry-player-list";
@@ -10,9 +10,9 @@ import { EntryStartButton } from "./entry-start-button";
 import { ImportNamesDialog } from "./import-names";
 import classes from "./entry.module.css";
 
-type EntryProps = WithTranslation;
+export function Entry() {
+  const { t } = useTranslation();
 
-export function EntryImpl({ t }: EntryProps) {
   return (
     <Container>
       <h3 className={classes.text}>{t("Player Names")}</h3>
@@ -28,5 +28,3 @@ export function EntryImpl({ t }: EntryProps) {
     </Container>
   );
 }
-
-export const Entry = withTranslation()(EntryImpl);

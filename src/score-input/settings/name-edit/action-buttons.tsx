@@ -1,43 +1,27 @@
 import * as React from "react";
-import { flowRight } from "../../../utils";
-import { connect } from "react-redux";
-import { withTranslation, WithTranslation } from "react-i18next";
+import { useTranslation } from "react-i18next";
 import Button from "@mui/material/Button";
 import { allowNamesCommitSelector } from "../selectors/allow-names-commit";
-import { IRootState } from "../../../types";
-
-const mapStateToProps = (state: IRootState, { t }: WithTranslation) => ({
-  changeDisabled: !allowNamesCommitSelector(state, t),
-});
-
-type stateType = ReturnType<typeof mapStateToProps>;
+import { useAppSelector } from "../../../hooks";
 
 interface IActionButtonProps {
   requestDialog(): void;
 }
 
-export class ActionButtonsImpl extends React.Component<
-  IActionButtonProps & stateType & WithTranslation
-> {
-  public render() {
-    const { changeDisabled, requestDialog, t } = this.props;
+export function ActionButtons({ requestDialog }: IActionButtonProps) {
+  const { t } = useTranslation();
+  const changeDisabled = useAppSelector((state) =>
+    allowNamesCommitSelector(state, t)
+  );
 
-    return (
-      <>
-        <Button
-          variant="contained"
-          color="primary"
-          disabled={changeDisabled}
-          onClick={requestDialog}
-        >
-          {t("Change names")}
-        </Button>
-      </>
-    );
-  }
+  return (
+    <Button
+      variant="contained"
+      color="primary"
+      disabled={changeDisabled}
+      onClick={requestDialog}
+    >
+      {t("Change names")}
+    </Button>
+  );
 }
-
-export const ActionButtons = flowRight(
-  withTranslation(),
-  connect(mapStateToProps)
-)(ActionButtonsImpl) as React.ComponentType<IActionButtonProps>;

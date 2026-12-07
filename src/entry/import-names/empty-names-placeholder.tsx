@@ -1,10 +1,8 @@
 import * as React from "react";
-import { withTranslation, WithTranslation } from "react-i18next";
+import { useTranslation } from "react-i18next";
 
-export function EmptyNamesPlaceholderImpl({ t }: WithTranslation) {
+export function EmptyNamesPlaceholder() {
+  const { t } = useTranslation();
+
   return <div>{t("You have not played any game yet")}</div>;
 }
-
-export const EmptyNamesPlaceholder = withTranslation()(
-  EmptyNamesPlaceholderImpl
-);

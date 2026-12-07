@@ -1,12 +1,10 @@
 import * as React from "react";
-import { flowRight } from "../utils";
-import { withTranslation, WithTranslation } from "react-i18next";
-import { bindActionCreators } from "redux";
-import { connect } from "react-redux";
+import { useTranslation } from "react-i18next";
 
 import { Container } from "../material/container";
 import List from "@mui/material/List";
 import Typography from "@mui/material/Typography";
+import { useAppDispatch, useAppSelector } from "../hooks";
 import { NoPrevGamePlaceholder } from "./no-prev-game-placeholder";
 import { PrevGame } from "./prev-game";
 import { ResetModal } from "./reset-modal";
@@ -16,63 +14,22 @@ import { deleteGameAction } from "./actions/delete-game";
 import { showGameModalAction } from "./actions/game-modal";
 import { havePrevGamesSelector } from "./selectors/have-prev-games";
 import { reversedPrevGamesSelector } from "./selectors/reversed-prev-games";
-import { IRootState, Dispatch } from "../types";
+import { PrevGameEntry } from "./types";
 import classes from "./prev-games.module.css";
 
-const mapStateToProps = (state: IRootState) => ({
-  currentGame: state.currentGame,
-  havePrevGame: havePrevGamesSelector(state),
-  prevGames: reversedPrevGamesSelector(state),
-});
+export function PrevGames() {
+  const { t } = useTranslation();
+  const currentGame = useAppSelector((state) => state.currentGame);
+  const havePrevGame = useAppSelector(havePrevGamesSelector);
+  const prevGames = useAppSelector(reversedPrevGamesSelector);
+  const dispatch = useAppDispatch();
+  const del = (index: number) => dispatch(deleteGameAction(index));
+  const show = (index: number) => dispatch(showGameModalAction(index));
+  const load = (entry: PrevGameEntry | null) =>
+    dispatch(replaceCurrentGameAction(entry));
 
-const mapDispatchToProps = (dispatch: Dispatch) =>
-  bindActionCreators(
-    {
-      del: deleteGameAction,
-      show: showGameModalAction,
-      load: replaceCurrentGameAction,
-    },
-    dispatch
-  );
-
-type stateType = ReturnType<typeof mapStateToProps>;
-type dispatchType = ReturnType<typeof mapDispatchToProps>;
-
-export class PrevGamesImpl extends React.Component<
-  stateType & dispatchType & WithTranslation
-> {
-  public render() {
-    const { havePrevGame, prevGames, t } = this.props;
-    if (havePrevGame) {
-      return (
-        <Container>
-          <div className={classes.prevGameContainer}>
-            <Typography variant="h4" gutterBottom>
-              {t("Click on an entry for details")}
-            </Typography>
-            <List>
-              {prevGames.map((prevGame, index) => (
-                <PrevGame
-                  key={`prev-game-${index}`}
-                  game={prevGame}
-                  requestDetail={this.makeDetails(index)}
-                  requestDelete={this.makeDel(index)}
-                />
-              ))}
-            </List>
-          </div>
-          <GameModal />
-          <ResetModal />
-        </Container>
-      );
-    }
-
-    return <NoPrevGamePlaceholder />;
-  }
-
-  private makeDel(reversedIndex: number) {
+  const makeDel = (reversedIndex: number) => {
     return () => {
-      const { prevGames, del, currentGame, load } = this.props;
       const index = prevGames.length - reversedIndex - 1;
       const entry = prevGames[reversedIndex];
       if (currentGame && currentGame.id === entry.id) {
@@ -80,18 +37,38 @@ export class PrevGamesImpl extends React.Component<
       }
       del(index);
     };
-  }
+  };
 
-  private makeDetails(reversedIndex: number) {
+  const makeDetails = (reversedIndex: number) => {
     return () => {
-      const { prevGames, show } = this.props;
       const index = prevGames.length - reversedIndex - 1;
       show(index);
     };
-  }
-}
+  };
 
-export const PrevGames = flowRight(
-  withTranslation(),
-  connect(mapStateToProps, mapDispatchToProps)
-)(PrevGamesImpl);
+  if (havePrevGame) {
+    return (
+      <Container>
+        <div className={classes.prevGameContainer}>
+          <Typography variant="h4" gutterBottom>
+            {t("Click on an entry for details")}
+          </Typography>
+          <List>
+            {prevGames.map((prevGame, index) => (
+              <PrevGame
+                key={`prev-game-${index}`}
+                game={prevGame}
+                requestDetail={makeDetails(index)}
+                requestDelete={makeDel(index)}
+              />
+            ))}
+          </List>
+        </div>
+        <GameModal />
+        <ResetModal />
+      </Container>
+    );
+  }
+
+  return <NoPrevGamePlaceholder />;
+}

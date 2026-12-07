@@ -1,30 +1,16 @@
-import * as React from "react";
-import { bindActionCreators } from "redux";
-import { connect } from "react-redux";
+import { useEffect } from "react";
+import { useAppDispatch } from "../hooks";
 import { closeGameModalAction } from "./actions/game-modal";
-import { Dispatch } from "../types";
-
-const mapDispatchToProps = (dispatch: Dispatch) =>
-  bindActionCreators(
-    {
-      closeModal: closeGameModalAction,
-    },
-    dispatch
-  );
-
-type dispatchType = ReturnType<typeof mapDispatchToProps>;
 
 /**
  * Reset dialog when this component mounts
  */
-export class ResetModalImpl extends React.Component<dispatchType> {
-  public componentDidMount() {
-    this.props.closeModal();
-  }
+export function ResetModal() {
+  const dispatch = useAppDispatch();
 
-  public render() {
-    return null;
-  }
+  useEffect(() => {
+    dispatch(closeGameModalAction());
+  }, [dispatch]);
+
+  return null;
 }
-
-export const ResetModal = connect(null, mapDispatchToProps)(ResetModalImpl);

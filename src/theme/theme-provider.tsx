@@ -1,29 +1,20 @@
 import * as React from "react";
-import { connect } from "react-redux";
 import { ThemeProvider as MuiThemeProvider } from "@mui/material/styles";
 import { activatedThemeSelector } from "./selectors/activated-theme";
 import { cssPropsSelector } from "./selectors/css-props";
-import { IRootState } from "../types";
+import { useAppSelector } from "../hooks";
 
-const mapStateToProps = (state: IRootState) => ({
-  theme: activatedThemeSelector(state),
-  cssProps: cssPropsSelector(state),
-});
+interface ThemeProviderProps {
+  children: React.ReactNode;
+}
 
-type stateType = ReturnType<typeof mapStateToProps>;
+export function ThemeProvider({ children }: ThemeProviderProps) {
+  const theme = useAppSelector(activatedThemeSelector);
+  const cssProps = useAppSelector(cssPropsSelector);
 
-type ThemeProviderProps = stateType & { children: React.ReactNode };
-
-export function ThemeProviderImpl({
-  theme,
-  cssProps,
-  children,
-}: ThemeProviderProps) {
   cssProps.forEach((value, key) => {
     document.body.style.setProperty(key, value);
   });
 
   return <MuiThemeProvider theme={theme}>{children}</MuiThemeProvider>;
 }
-
-export const ThemeProvider = connect(mapStateToProps)(ThemeProviderImpl);

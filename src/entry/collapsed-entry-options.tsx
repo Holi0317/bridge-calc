@@ -1,49 +1,29 @@
 import * as React from "react";
-import { withTranslation, WithTranslation } from "react-i18next";
+import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import Button from "@mui/material/Button";
 import Collapse from "@mui/material/Collapse";
 import { EntryOptions } from "./entry-options";
 import classes from "./entry.module.css";
 
-interface ICollapsedEntryOptionsState {
-  expanded: boolean;
+export function CollapsedEntryOptions() {
+  const { t } = useTranslation();
+  const [expanded, setExpanded] = useState(false);
+
+  const toggleOptionOpen = () => setExpanded((prev) => !prev);
+
+  return (
+    <div className={classes.optionsSection}>
+      <Button
+        variant="contained"
+        onClick={toggleOptionOpen}
+        className={classes.optionsBtn}
+      >
+        {t("Options")}
+      </Button>
+      <Collapse in={expanded}>
+        <EntryOptions />
+      </Collapse>
+    </div>
+  );
 }
-
-export class CollapsedEntryOptionsImpl extends React.Component<
-  WithTranslation,
-  ICollapsedEntryOptionsState
-> {
-  public state = {
-    expanded: false,
-  };
-
-  public render() {
-    const { t } = this.props;
-    const { expanded } = this.state;
-
-    return (
-      <div className={classes.optionsSection}>
-        <Button
-          variant="contained"
-          onClick={this._toggleOptionOpen}
-          className={classes.optionsBtn}
-        >
-          {t("Options")}
-        </Button>
-        <Collapse in={expanded}>
-          <EntryOptions />
-        </Collapse>
-      </div>
-    );
-  }
-
-  private _toggleOptionOpen = () => {
-    this.setState((state) => ({
-      expanded: !state.expanded,
-    }));
-  };
-}
-
-export const CollapsedEntryOptions = withTranslation()(
-  CollapsedEntryOptionsImpl
-);

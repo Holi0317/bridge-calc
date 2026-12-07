@@ -1,5 +1,5 @@
 import * as React from "react";
-import { withTranslation, WithTranslation } from "react-i18next";
+import { useTranslation } from "react-i18next";
 import classes from "./ouch.module.css";
 
 function reload() {
@@ -10,7 +10,9 @@ interface IOuchProps {
   error: Error;
 }
 
-export function OuchImpl({ error, t }: IOuchProps & WithTranslation) {
+export function Ouch({ error }: IOuchProps) {
+  const { t } = useTranslation();
+
   return (
     <div className={classes.centerContainer}>
       <div className={classes.sadFace}>:-(</div>
@@ -24,5 +26,3 @@ export function OuchImpl({ error, t }: IOuchProps & WithTranslation) {
     </div>
   );
 }
-
-export const Ouch = withTranslation()(OuchImpl);

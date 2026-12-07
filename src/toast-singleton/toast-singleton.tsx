@@ -1,38 +1,17 @@
 import * as React from "react";
-import { connect } from "react-redux";
-import { bindActionCreators } from "redux";
 import { closeToastAction } from "./actions/close-toast";
 import Snackbar from "@mui/material/Snackbar";
-import { IRootState, Dispatch } from "../types";
+import { useAppDispatch, useAppSelector } from "../hooks";
 
-const mapStateToProps = (state: IRootState) => ({
-  param: state.toastSingleton,
-});
+export function ToastSingleton() {
+  const param = useAppSelector((state) => state.toastSingleton);
+  const dispatch = useAppDispatch();
 
-const mapDispatchToProps = (dispatch: Dispatch) =>
-  bindActionCreators(
-    {
-      close: closeToastAction,
-    },
-    dispatch
-  );
-
-type stateType = ReturnType<typeof mapStateToProps>;
-type dispatchType = ReturnType<typeof mapDispatchToProps>;
-
-type ToastSingletonProps = stateType & dispatchType;
-
-export function ToastSingletonImpl({ param, close }: ToastSingletonProps) {
   return (
     <Snackbar
       {...param}
       message={<span>{param.message}</span>}
-      onClose={close}
+      onClose={() => dispatch(closeToastAction())}
     />
   );
 }
-
-export const ToastSingleton = connect(
-  mapStateToProps,
-  mapDispatchToProps
-)(ToastSingletonImpl);

@@ -1,35 +1,21 @@
 import * as React from "react";
-import { bindActionCreators } from "redux";
-import { flowRight } from "../utils";
-import { connect } from "react-redux";
-import { withTranslation, WithTranslation } from "react-i18next";
+import { useTranslation } from "react-i18next";
 import Tooltip from "@mui/material/Tooltip";
 import IconButton from "@mui/material/IconButton";
 import ContentAdd from "@mui/icons-material/Add";
 import GetApp from "@mui/icons-material/GetApp";
 import { addRandomPlayerAction } from "./actions/add-player";
 import { setImportOpenAction } from "./actions/set-entry-props";
-import { Dispatch } from "../types";
+import { useAppDispatch } from "../hooks";
 import classes from "./entry.module.css";
 
-const mapDispatchToProps = (dispatch: Dispatch) =>
-  bindActionCreators(
-    {
-      addRandomPlayer: addRandomPlayerAction,
-      setImportOpen: setImportOpenAction,
-    },
-    dispatch
-  );
+export function EntryActionButtons() {
+  const { t } = useTranslation();
+  const dispatch = useAppDispatch();
 
-type dispatchType = ReturnType<typeof mapDispatchToProps>;
+  const addRandomPlayer = () => dispatch(addRandomPlayerAction());
+  const setImportOpen = (open: boolean) => dispatch(setImportOpenAction(open));
 
-type EntryActionButtonsProps = dispatchType & WithTranslation;
-
-export function EntryActionButtonsImpl({
-  addRandomPlayer,
-  setImportOpen,
-  t,
-}: EntryActionButtonsProps) {
   return (
     <div className={classes.actionButtonContainer}>
       <Tooltip title={t("Add player")}>
@@ -46,8 +32,3 @@ export function EntryActionButtonsImpl({
     </div>
   );
 }
-
-export const EntryActionButtons = flowRight(
-  withTranslation(),
-  connect(null, mapDispatchToProps)
-)(EntryActionButtonsImpl);

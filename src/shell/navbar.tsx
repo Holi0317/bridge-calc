@@ -1,7 +1,6 @@
 import * as React from "react";
-import { flowRight } from "../utils";
 import { useLocation, useNavigate } from "react-router-dom";
-import { withTranslation, WithTranslation } from "react-i18next";
+import { useTranslation } from "react-i18next";
 import AppBar from "@mui/material/AppBar";
 import Toolbar from "@mui/material/Toolbar";
 import IconButton from "@mui/material/IconButton";
@@ -12,9 +11,8 @@ import NavigationArrowBack from "@mui/icons-material/ArrowBack";
 import { Titles } from "./titles";
 import classes from "./navbar.module.css";
 
-type NavbarProps = WithTranslation;
-
-export function NavbarImpl({ t }: NavbarProps) {
+export function Navbar() {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const hasBackBtn = pathname !== "/";
@@ -50,5 +48,3 @@ export function NavbarImpl({ t }: NavbarProps) {
     </AppBar>
   );
 }
-
-export const Navbar = flowRight(withTranslation())(NavbarImpl);

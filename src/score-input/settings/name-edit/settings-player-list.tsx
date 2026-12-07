@@ -1,8 +1,5 @@
 import * as React from "react";
-import { flowRight } from "../../../utils";
-import { bindActionCreators } from "redux";
-import { connect } from "react-redux";
-import { withTranslation, WithTranslation } from "react-i18next";
+import { useTranslation } from "react-i18next";
 import { NameInputList } from "../../../name-input-list";
 import {
   nameInputListSourceSelector,
@@ -10,7 +7,8 @@ import {
 } from "../selectors/name-input-list-source";
 import { setNamesFromArrayAction } from "../actions/set-names";
 import { settingsValidator } from "../settings-validator";
-import { IPlayerMap, IRootState, Dispatch } from "../../../types";
+import { IPlayerMap, IRootState } from "../../../types";
+import { useAppDispatch, useAppSelector } from "../../../hooks";
 
 /**
  * Get player name from PlayerName type.
@@ -29,29 +27,16 @@ const setter = (newVal: string, [ID]: PlayerName): PlayerName => [ID, newVal];
  */
 const errorGetter = (error: IPlayerMap<string>, [ID]: PlayerName) => error[ID];
 
-const mapStateToProps = (state: IRootState, { t }: WithTranslation) => ({
-  names: nameInputListSourceSelector(state),
-  errors: settingsValidator(state, t).names,
-});
-
-const mapDispatchToProps = (dispatch: Dispatch) =>
-  bindActionCreators(
-    {
-      changeNames: setNamesFromArrayAction,
-    },
-    dispatch
+export function SettingsPlayerList() {
+  const { t } = useTranslation();
+  const names = useAppSelector(nameInputListSourceSelector);
+  const errors = useAppSelector(
+    (state: IRootState) => settingsValidator(state, t).names
   );
+  const dispatch = useAppDispatch();
+  const changeNames = (names: PlayerName[]) =>
+    dispatch(setNamesFromArrayAction(names));
 
-type stateType = ReturnType<typeof mapStateToProps>;
-type dispatchType = ReturnType<typeof mapDispatchToProps>;
-
-type SettingsPlayerListProps = stateType & dispatchType & WithTranslation;
-
-export function SettingsPlayerListImpl({
-  names,
-  errors,
-  changeNames,
-}: SettingsPlayerListProps) {
   return (
     <NameInputList
       values={names}
@@ -63,8 +48,3 @@ export function SettingsPlayerListImpl({
     />
   );
 }
-
-export const SettingsPlayerList = flowRight(
-  withTranslation(),
-  connect(mapStateToProps, mapDispatchToProps)
-)(SettingsPlayerListImpl);

@@ -1,8 +1,5 @@
 import * as React from "react";
-import { flowRight } from "../../utils";
-import { bindActionCreators } from "redux";
-import { connect } from "react-redux";
-import { withTranslation, WithTranslation } from "react-i18next";
+import { useTranslation } from "react-i18next";
 import Button from "@mui/material/Button";
 import { GameStage } from "../game-stage";
 import { stageSelector } from "../selectors/stage";
@@ -10,69 +7,47 @@ import { isStackInputValid } from "./stack-input-validator";
 import { bidAction } from "../actions/bid";
 import { winAction } from "../actions/win";
 import { undoAction } from "../actions/undo";
-import { IRootState, Dispatch } from "../../types";
+import { useAppSelector, useAppDispatch } from "../../hooks";
 import classes from "./action-buttons.module.css";
 
-const mapStateToProps = (state: IRootState, { t }: WithTranslation) => ({
-  undoDisabled: stageSelector(state) !== GameStage.waitingWin,
-  nextDisabled: !isStackInputValid(state, t),
-  currentGame: state.currentGame,
-});
-
-const mapDispatchToProps = (dispatch: Dispatch) =>
-  bindActionCreators(
-    { bid: bidAction, win: winAction, undo: undoAction },
-    dispatch
+export function ActionButtons() {
+  const { t } = useTranslation();
+  const dispatch = useAppDispatch();
+  const undoDisabled = useAppSelector(
+    (state) => stageSelector(state) !== GameStage.waitingWin
   );
+  const nextDisabled = useAppSelector((state) => !isStackInputValid(state, t));
+  const currentGame = useAppSelector((state) => state.currentGame);
 
-type stateType = ReturnType<typeof mapStateToProps>;
-type dispatchType = ReturnType<typeof mapDispatchToProps>;
+  const undo =
+    currentGame == null
+      ? undefined // Material-ui needs this to be undefined instead of null
+      : () => dispatch(undoAction());
 
-type ActionButtonsProps = stateType & dispatchType & WithTranslation;
-
-export class ActionButtonsImpl extends React.Component<ActionButtonsProps> {
-  public render() {
-    const { currentGame, undo, nextDisabled, t, undoDisabled } = this.props;
-    const undoHandler =
-      currentGame == null
-        ? undefined // Material-ui needs this to be undefined instead of null
-        : undo;
-
-    return (
-      <div className={classes.btnContainer}>
-        <Button
-          variant="contained"
-          color="primary"
-          disabled={nextDisabled}
-          onClick={this.next}
-        >
-          {t("Next")}
-        </Button>
-        <div className={classes.stretch} />
-        <Button
-          variant="contained"
-          disabled={undoDisabled}
-          onClick={undoHandler}
-        >
-          {t("Undo")}
-        </Button>
-      </div>
-    );
-  }
-
-  private next = () => {
-    const { currentGame, bid, win } = this.props;
+  const next = () => {
     if (!currentGame) {
       // Just to eliminate state is null case
     } else if (currentGame.stage === GameStage.waitingBid) {
-      bid(currentGame.bid);
+      dispatch(bidAction(currentGame.bid));
     } else if (currentGame.stage === GameStage.waitingWin) {
-      win(currentGame.win);
+      dispatch(winAction(currentGame.win));
     }
   };
-}
 
-export const ActionButtons = flowRight(
-  withTranslation(),
-  connect(mapStateToProps, mapDispatchToProps)
-)(ActionButtonsImpl);
+  return (
+    <div className={classes.btnContainer}>
+      <Button
+        variant="contained"
+        color="primary"
+        disabled={nextDisabled}
+        onClick={next}
+      >
+        {t("Next")}
+      </Button>
+      <div className={classes.stretch} />
+      <Button variant="contained" disabled={undoDisabled} onClick={undo}>
+        {t("Undo")}
+      </Button>
+    </div>
+  );
+}

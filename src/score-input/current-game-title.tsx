@@ -1,24 +1,11 @@
 import * as React from "react";
-import { flowRight } from "../utils";
-import { connect } from "react-redux";
-import { withTranslation, WithTranslation } from "react-i18next";
+import { useTranslation } from "react-i18next";
+import { useAppSelector } from "../hooks";
 import { gameTitleSelector } from "./selectors/game-title";
-import { IRootState } from "../types";
 
-const mapStateToProps = (state: IRootState, { t }: WithTranslation) => ({
-  title: gameTitleSelector(state, t),
-});
+export function CurrentGameTitle() {
+  const { t } = useTranslation();
+  const title = useAppSelector((state) => gameTitleSelector(state, t));
 
-export class CurrentGameTitleImpl extends React.Component<
-  ReturnType<typeof mapStateToProps>
-> {
-  public render() {
-    const { title } = this.props;
-    return <span>{title}</span>;
-  }
+  return <span>{title}</span>;
 }
-
-export const CurrentGameTitle = flowRight(
-  withTranslation(),
-  connect(mapStateToProps)
-)(CurrentGameTitleImpl);

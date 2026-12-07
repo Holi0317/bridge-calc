@@ -1,7 +1,6 @@
 import * as React from "react";
-import { flowRight } from "../utils";
-import { withTranslation, WithTranslation } from "react-i18next";
-import { connect } from "react-redux";
+import { useTranslation } from "react-i18next";
+import { useAppSelector } from "../hooks";
 import Grid from "@mui/material/Grid";
 import { Container } from "../material/container";
 import AvPlayArrow from "@mui/icons-material/PlayArrow";
@@ -12,17 +11,11 @@ import ActionInfo from "@mui/icons-material/Info";
 import ActionBugReport from "@mui/icons-material/BugReport";
 import { Tile } from "./tile";
 import { showContinueSelector } from "./show-continue-selector";
-import { IRootState } from "../types";
 
-const mapStateToProps = (state: IRootState) => ({
-  showContinue: showContinueSelector(state),
-});
+export function Menu() {
+  const { t } = useTranslation();
+  const showContinue = useAppSelector(showContinueSelector);
 
-type stateType = ReturnType<typeof mapStateToProps>;
-
-type MenuProps = stateType & WithTranslation;
-
-export function MenuImpl({ showContinue, t }: MenuProps) {
   return (
     <Container>
       {showContinue ? (
@@ -80,8 +73,3 @@ export function MenuImpl({ showContinue, t }: MenuProps) {
     </Container>
   );
 }
-
-export const Menu = flowRight(
-  withTranslation(),
-  connect(mapStateToProps)
-)(MenuImpl);

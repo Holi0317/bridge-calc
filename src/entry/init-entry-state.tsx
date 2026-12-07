@@ -1,33 +1,16 @@
 import * as React from "react";
-import { bindActionCreators } from "redux";
-import { connect } from "react-redux";
 import { genRandomNames } from "../example-names";
 import { setPlayerNamesAction } from "./actions/set-entry-props";
 import { resetAction } from "./actions/reset";
-import { Dispatch } from "../types";
+import { useAppDispatch } from "../hooks";
 
-const mapDispatchToProps = (dispatch: Dispatch) =>
-  bindActionCreators(
-    { reset: resetAction, setPlayerNames: setPlayerNamesAction },
-    dispatch
-  );
+export function InitEntryState() {
+  const dispatch = useAppDispatch();
 
-type dispatchType = ReturnType<typeof mapDispatchToProps>;
+  React.useEffect(() => {
+    dispatch(resetAction());
+    dispatch(setPlayerNamesAction(genRandomNames()));
+  }, [dispatch]);
 
-type InitEntryStateProps = dispatchType;
-
-export class InitEntryStateImpl extends React.PureComponent<InitEntryStateProps> {
-  public componentWillMount() {
-    this.props.reset();
-    this.props.setPlayerNames(genRandomNames());
-  }
-
-  public render() {
-    return null;
-  }
+  return null;
 }
-
-export const InitEntryState = connect(
-  null,
-  mapDispatchToProps
-)(InitEntryStateImpl);

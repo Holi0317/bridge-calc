@@ -1,5 +1,5 @@
 import * as React from "react";
-import { withTranslation, WithTranslation } from "react-i18next";
+import { useTranslation } from "react-i18next";
 import type { TFunction } from "i18next";
 import { format, formatDistance } from "date-fns";
 import Table from "@mui/material/Table";
@@ -21,71 +21,67 @@ function gameStage(stage: GameStage, t: TFunction): string {
   }
 }
 
-interface IEntryDetailProps extends WithTranslation {
+interface IEntryDetailProps {
   entry: PrevGameEntry;
 }
 
-export class EntryDetailImpl extends React.Component<IEntryDetailProps> {
-  public render() {
-    const { entry, t } = this.props;
+export function EntryDetail({ entry }: IEntryDetailProps) {
+  const { t } = useTranslation();
 
-    return (
-      <Table>
-        <TableBody>
+  return (
+    <Table>
+      <TableBody>
+        <TableRow>
+          <TableCell>{t("Starting time")}</TableCell>
+          <TableCell>
+            {format(entry.startTime, "dd MMM yyyy HH:mm:ss", {
+              locale: getDateLocale(),
+            })}
+          </TableCell>
+        </TableRow>
+
+        <TableRow>
+          <TableCell>{t("ID")}</TableCell>
+          <TableCell>{entry.id}</TableCell>
+        </TableRow>
+
+        <TableRow>
+          <TableCell>{t("Current Stage")}</TableCell>
+          <TableCell>{gameStage(entry.stage, t)}</TableCell>
+        </TableRow>
+
+        <TableRow>
+          <TableCell>{t("Total rounds")}</TableCell>
+          <TableCell>{entry.rounds}</TableCell>
+        </TableRow>
+
+        {entry.stage === GameStage.ended ? (
           <TableRow>
-            <TableCell>{t("Starting time")}</TableCell>
+            <TableCell>{t("Ending time")}</TableCell>
             <TableCell>
-              {format(entry.startTime, "dd MMM yyyy HH:mm:ss", {
+              {format(entry.endTime, "dd MMM yyyy HH:mm:ss", {
                 locale: getDateLocale(),
               })}
             </TableCell>
           </TableRow>
-
+        ) : (
           <TableRow>
-            <TableCell>{t("ID")}</TableCell>
-            <TableCell>{entry.id}</TableCell>
+            <TableCell>{t("Current round")}</TableCell>
+            <TableCell>{entry.currentRound}</TableCell>
           </TableRow>
+        )}
 
+        {entry.stage === GameStage.ended && (
           <TableRow>
-            <TableCell>{t("Current Stage")}</TableCell>
-            <TableCell>{gameStage(entry.stage, t)}</TableCell>
+            <TableCell>{t("Time used")}</TableCell>
+            <TableCell>
+              {formatDistance(entry.startTime, entry.endTime, {
+                locale: getDateLocale(),
+              })}
+            </TableCell>
           </TableRow>
-
-          <TableRow>
-            <TableCell>{t("Total rounds")}</TableCell>
-            <TableCell>{entry.rounds}</TableCell>
-          </TableRow>
-
-          {entry.stage === GameStage.ended ? (
-            <TableRow>
-              <TableCell>{t("Ending time")}</TableCell>
-              <TableCell>
-                {format(entry.endTime, "dd MMM yyyy HH:mm:ss", {
-                  locale: getDateLocale(),
-                })}
-              </TableCell>
-            </TableRow>
-          ) : (
-            <TableRow>
-              <TableCell>{t("Current round")}</TableCell>
-              <TableCell>{entry.currentRound}</TableCell>
-            </TableRow>
-          )}
-
-          {entry.stage === GameStage.ended && (
-            <TableRow>
-              <TableCell>{t("Time used")}</TableCell>
-              <TableCell>
-                {formatDistance(entry.startTime, entry.endTime, {
-                  locale: getDateLocale(),
-                })}
-              </TableCell>
-            </TableRow>
-          )}
-        </TableBody>
-      </Table>
-    );
-  }
+        )}
+      </TableBody>
+    </Table>
+  );
 }
-
-export const EntryDetail = withTranslation()(EntryDetailImpl);
