@@ -76,10 +76,15 @@ export const stackInputValidator = createSelector(
     playerOrder: string[],
     bid: IPlayerMap<number>,
     win: IPlayerMap<number>,
-    currentRound: number,
+    currentRound: number | null,
     t: TFunction
   ) => {
     if (!stage || stage === GameStage.ended) {
+      return {};
+    }
+    // currentRound is null exactly when there is no game or the game ended,
+    // both handled by the early return above, so this is unreachable.
+    if (currentRound === null) {
       return {};
     }
     const lastPlayerID = playerOrder[playerOrder.length - 1];

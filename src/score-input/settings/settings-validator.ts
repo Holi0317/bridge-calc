@@ -65,12 +65,14 @@ export const settingsValidator = createSelector(
   (_: IRootState, t: TFunction) => t,
   (
     names: IPlayerMap<string>,
-    currentRound: number,
+    currentRound: number | null,
     expectedRounds: number,
     t: TFunction
   ): ISettingsError => ({
     names: validateNames(names, t),
-    misc: validateMisc(names, currentRound, expectedRounds, t),
+    // currentRound is null when no game is running or it has ended; comparing
+    // null already yielded false before, so coalescing to 0 preserves that.
+    misc: validateMisc(names, currentRound ?? 0, expectedRounds, t),
   })
 );
 

@@ -26,11 +26,16 @@ export const winStackInputSourceSelector = createSelector(
     common: StackInputSourceCommon,
     stage: GameStage | null,
     playerID: string[],
-    currentRound: number,
+    currentRound: number | null,
     winMap: IPlayerMap<number>
   ): IPlayerMap<IDropdownSource<number>[]> => {
     if (common) {
       return common;
+    }
+    // currentRound is null exactly when the common short-circuit above returns
+    // (no game or ended stage), so this is unreachable at runtime.
+    if (currentRound === null) {
+      return fillObj({}, playerID, []);
     }
     const defaultSrc = createSource(range(currentRound + 1));
     const winSum: number = Object.values(winMap).reduce(

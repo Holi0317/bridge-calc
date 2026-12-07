@@ -21,12 +21,13 @@ export function toWaitingBidState(
 export function toWaitingWinState(
   state: IWaitingBidState | IWaitingWinState
 ): IWaitingWinState {
-  const newState = toWaitingBidState(state) as any; // Just to remove some whitelist boilerplate
-  newState.stage = GameStage.waitingWin;
-  newState.win =
-    (state as IWaitingWinState).win ||
-    bidWinGenerator(Object.keys(state.names));
-  return newState;
+  return {
+    ...toWaitingBidState(state),
+    stage: GameStage.waitingWin,
+    win:
+      (state as IWaitingWinState).win ||
+      bidWinGenerator(Object.keys(state.names)),
+  };
 }
 
 export function toEndedState(
