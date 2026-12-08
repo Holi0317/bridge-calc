@@ -1,18 +1,14 @@
 {
   "compilerOptions": {
     "module": "esnext",
-    "moduleResolution": "node",
-    "esModuleInterop": true,
-    "allowSyntheticDefaultImports": true,
-    "noImplicitAny": true,
-    "noImplicitThis": true,
-    "strictNullChecks": true,
+    "moduleResolution": "bundler",
+    "strict": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "sourceMap": true,
     "target": "esnext",
     "jsx": "react",
-    "lib": ["DOM", "es2015", "es2016", "es2017", "es2019", "DOM.Iterable"],
+    "lib": ["DOM", "ESNext", "DOM.Iterable"],
     "isolatedModules": true,
     "skipLibCheck": true,
     "types": []

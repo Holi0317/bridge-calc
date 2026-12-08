@@ -44,7 +44,7 @@ test("validator should fail when there is only 1 player", () => {
 });
 
 test("validator should fail when there is too many players", () => {
-  const options = makeTree(range(53).map((i) => i + ""));
+  const options = makeTree(range(53).map((i) => `${i}`));
   const actual = validator(options, trans);
   const expected = {
     misc: "Too many players. Upper limit is 52 players.",

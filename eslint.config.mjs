@@ -1,3 +1,4 @@
+import { defineConfig } from "eslint/config";
 import js from "@eslint/js";
 import css from "@eslint/css";
 import tseslint from "typescript-eslint";
@@ -5,7 +6,7 @@ import prettier from "eslint-config-prettier";
 import globals from "globals";
 import reactHooks from "eslint-plugin-react-hooks";
 
-export default tseslint.config(
+export default defineConfig(
   {
     ignores: [
       "dist/",
@@ -18,9 +19,9 @@ export default tseslint.config(
     ],
   },
 
-  // Plain JavaScript: CommonJS/ESM config files and stray JS sources.
+  // Shared base for plain JavaScript and TypeScript sources.
   {
-    files: ["**/*.{js,cjs,mjs}"],
+    files: ["**/*.{js,cjs,mjs,ts,tsx}"],
     languageOptions: {
       ecmaVersion: "latest",
       sourceType: "module",
@@ -28,7 +29,10 @@ export default tseslint.config(
     },
     rules: {
       ...js.configs.recommended.rules,
-      // Ported from the old .eslintrc.yml.
+      // Superseded by @typescript-eslint/no-unused-vars, which the
+      // recommended set below applies to every file here.
+      "no-unused-vars": "off",
+      // Ported from the old .eslintrc.yml and tslint.json.
       "array-callback-return": "error",
       "dot-location": ["warn", "property"],
       "dot-notation": "error",
@@ -46,24 +50,21 @@ export default tseslint.config(
       "prefer-const": "error",
       "prefer-object-spread": "error",
       "prefer-promise-reject-errors": "error",
+      "prefer-template": "warn",
+      "no-return-await": "warn",
       yoda: ["error", "never", { exceptRange: true }],
       "no-console": "off",
     },
   },
 
-  // TypeScript: sources, typings, and typed config files (e2e, playwright).
   ...tseslint.configs.recommended,
+
+  // TypeScript-specific deltas.
   {
     files: ["**/*.{ts,tsx}"],
-    languageOptions: {
-      ecmaVersion: "latest",
-      sourceType: "module",
-      globals: { ...globals.browser, ...globals.node },
-    },
+    plugins: { "react-hooks": reactHooks },
     rules: {
-      // Ported from the old tslint.json.
       "no-duplicate-imports": "error",
-      "prefer-object-spread": "error",
       // Deliberately weaker than the full recommended set: TSLint never
       // enforced `any` bans, and this pre-strict codebase leans on them.
       "@typescript-eslint/no-explicit-any": "off",
@@ -72,16 +73,7 @@ export default tseslint.config(
         "error",
         { ignoreRestSiblings: true },
       ],
-      "prefer-template": "warn", // tslint: prefer-template (allow-single-concat not portable)
-      "no-return-await": "warn",
-      "no-console": "off",
-    },
-  },
-  // Hooks migration (br-c5i.23): enforce hooks rules on TS sources.
-  {
-    files: ["**/*.{ts,tsx}"],
-    plugins: { "react-hooks": reactHooks },
-    rules: {
+      // Hooks migration (br-c5i.23): enforce hooks rules on TS sources.
       "react-hooks/rules-of-hooks": "error",
       "react-hooks/exhaustive-deps": "warn",
     },
@@ -95,11 +87,10 @@ export default tseslint.config(
     },
   },
 
-  // Late overrides so they win over the recommended set above.
+  // CommonJS configs legitimately use require().
   {
     files: ["**/*.{js,cjs,mjs}"],
     rules: {
-      // CommonJS configs legitimately use require().
       "@typescript-eslint/no-require-imports": "off",
     },
   },

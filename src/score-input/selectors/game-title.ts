@@ -23,18 +23,16 @@ export const gameTitleSelector = createSelector(
   ): string => {
     if (stage == null) {
       return "";
-    } else if (
-      stage === GameStage.waitingBid ||
-      stage === GameStage.waitingWin
-    ) {
+    }
+    if (stage === GameStage.waitingBid || stage === GameStage.waitingWin) {
       return t("Round {{currentRound}} of {{rounds}}", {
         currentRound,
         rounds,
       });
-    } else if (stage === GameStage.ended) {
-      return t("Game over");
-    } else {
-      return "";
     }
+    if (stage === GameStage.ended) {
+      return t("Game over");
+    }
+    return "";
   }
 );

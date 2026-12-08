@@ -1,4 +1,6 @@
 import { persistCombineReducers, createMigrate } from "redux-persist";
+import { ReducersMapObject } from "redux";
+import { Actions, IRootState } from "../../types";
 import storage from "redux-persist/es/storage";
 import { migrations } from "./migrations";
 import { currentGameReducer } from "../../score-input/reducer";
@@ -19,11 +21,18 @@ const presistConfig = {
   }),
 };
 
-export const rootReducer = persistCombineReducers(presistConfig, {
-  entry: entryReducer,
-  gameSettings: settingsReducer,
-  currentGame: currentGameReducer,
-  prevGames: prevGamesReducer,
-  toastSingleton: toastSingletonReducer,
-  theme: themeReducer,
-});
+// Each slice reducer is typed against its own action union only; Redux only
+// dispatches a slice's actions to that slice, so the map is widened once here
+// at the persistCombineReducers boundary, where the app-wide Actions union is
+// required.
+export const rootReducer = persistCombineReducers<IRootState, Actions>(
+  presistConfig,
+  {
+    entry: entryReducer,
+    gameSettings: settingsReducer,
+    currentGame: currentGameReducer,
+    prevGames: prevGamesReducer,
+    toastSingleton: toastSingletonReducer,
+    theme: themeReducer,
+  } as ReducersMapObject<IRootState, Actions>
+);

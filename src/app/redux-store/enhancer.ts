@@ -5,11 +5,17 @@ import { autoSave } from "../../redux-middlewares/auto-save";
  * Default set of middlewares would be applied to both
  * production and development environment
  */
-const middlewares: any[] = [autoSave];
+declare global {
+  interface Window {
+    __REDUX_DEVTOOLS_EXTENSION_COMPOSE__?: typeof compose;
+  }
+}
+
+const middlewares = [autoSave];
 
 export function devEnhancer() {
   const composeEnhancers =
-    (window as any).__REDUX_DEVTOOLS_EXTENSION_COMPOSE__ || compose;
+    window.__REDUX_DEVTOOLS_EXTENSION_COMPOSE__ || compose;
   return composeEnhancers(applyMiddleware(...middlewares));
 }
 
