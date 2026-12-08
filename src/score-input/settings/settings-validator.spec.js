@@ -79,7 +79,7 @@ test("it should fail if there is only 1 player", () => {
 
 test("it should fail if there are too many players", () => {
   const names = range(53)
-    .map((i) => i + "")
+    .map((i) => `${i}`)
     .reduce((acc, val) => ({ ...acc, [val]: val }), {});
   const tree = makeTree(names);
   const expected = {
@@ -92,7 +92,7 @@ test("it should fail if there are too many players", () => {
 
 test("it should fail if current round has passed through maximum round", () => {
   const names = range(10)
-    .map((i) => i + "")
+    .map((i) => `${i}`)
     .reduce((acc, val) => ({ ...acc, [val]: val }), {});
   const tree = makeTree(names, 7);
   const expected = {

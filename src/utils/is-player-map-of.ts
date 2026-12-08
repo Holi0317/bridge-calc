@@ -18,7 +18,7 @@ export function isPlayerMapOf(obj: any, of: string): boolean {
     : (val: any) => typeof val === of;
 
   for (const key in obj) {
-    if (obj.hasOwnProperty(key) && !cmp(obj[key])) {
+    if (Object.prototype.hasOwnProperty.call(obj, key) && !cmp(obj[key])) {
       return false;
     }
   }

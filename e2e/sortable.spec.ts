@@ -100,6 +100,8 @@ test("touch reorder", async ({ page }) => {
     touchPoints: [{ x: cx, y: fromY }],
   });
   for (let i = 1; i <= 12; i++) {
+    // Touch moves must be sent in order to simulate a drag gesture.
+    // eslint-disable-next-line no-await-in-loop
     await cdp.send("Input.dispatchTouchEvent", {
       type: "touchMove",
       touchPoints: [{ x: cx, y: fromY + ((targetY - fromY) * i) / 12 }],

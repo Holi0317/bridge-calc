@@ -27,6 +27,8 @@ test("new game with expanded options", async ({ page }) => {
   const playerInputs = page.locator("main").getByRole("textbox");
   await expect(playerInputs).toHaveCount(4);
   for (const [index, name] of ["Alice", "Bob", "Carol", "Dave"].entries()) {
+    // Fills must be serial: each field is filled in order before the screenshot.
+    // eslint-disable-next-line no-await-in-loop
     await playerInputs.nth(index).fill(name);
   }
 

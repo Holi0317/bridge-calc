@@ -24,13 +24,12 @@ export function winHandler(
       ...newState,
       scores: computeScores(state.bid, win, state.scores),
     };
-  } else {
-    // Proceed to next round
-    const newState = toWaitingBidState(state);
-    newState.bid = bidWinGenerator(Object.keys(state.names));
-    newState.currentRound = state.currentRound + 1;
-    newState.currentPlayerOrder = toFront(state.currentPlayerOrder, 1);
-    newState.scores = computeScores(state.bid, win, state.scores);
-    return newState;
   }
+  // Proceed to next round
+  const newState = toWaitingBidState(state);
+  newState.bid = bidWinGenerator(Object.keys(state.names));
+  newState.currentRound = state.currentRound + 1;
+  newState.currentPlayerOrder = toFront(state.currentPlayerOrder, 1);
+  newState.scores = computeScores(state.bid, win, state.scores);
+  return newState;
 }
