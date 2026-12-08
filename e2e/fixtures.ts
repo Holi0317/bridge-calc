@@ -64,7 +64,7 @@ interface VisualOptions {
 export async function openVisualPage(
   page: Page,
   path: string,
-  options: VisualOptions = {}
+  options: VisualOptions = {},
 ) {
   const {
     currentGame = null,
@@ -94,11 +94,11 @@ export async function openVisualPage(
           }),
           theme: JSON.stringify({ theme: "Pink", dark }),
           _persist: JSON.stringify({ version: 2, rehydrated: true }),
-        })
+        }),
       );
       localStorage.setItem("i18nextLng", language);
     },
-    { currentGame, dark, language, previousGames }
+    { currentGame, dark, language, previousGames },
   );
 
   await page.goto(path);

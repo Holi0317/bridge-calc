@@ -14,5 +14,5 @@ export const expectedRoundsSelector = createSelector(
       return 0;
     }
     return Math.floor(52 / length);
-  }
+  },
 );

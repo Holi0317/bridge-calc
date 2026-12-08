@@ -18,5 +18,5 @@ export const allowNamesCommitSelector = createSelector(
   isSettingsValid,
   isMakerCleanSelector,
   (namesChanged: boolean, isValid: boolean, isMakerClean: boolean) =>
-    namesChanged && isValid && isMakerClean
+    namesChanged && isValid && isMakerClean,
 );

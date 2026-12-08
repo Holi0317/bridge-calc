@@ -9,7 +9,7 @@ import { PrevGameEntry } from "./types";
 export function gameStateToPrevGame(gameState: GameState): PrevGameEntry {
   if (gameState == null) {
     throw new TypeError(
-      "[Prev games converter] game state must not be null for storage"
+      "[Prev games converter] game state must not be null for storage",
     );
   }
   return gameState;

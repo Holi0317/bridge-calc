@@ -34,5 +34,5 @@ export const rootReducer = persistCombineReducers<IRootState, Actions>(
     prevGames: prevGamesReducer,
     toastSingleton: toastSingletonReducer,
     theme: themeReducer,
-  } as ReducersMapObject<IRootState, Actions>
+  } as ReducersMapObject<IRootState, Actions>,
 );

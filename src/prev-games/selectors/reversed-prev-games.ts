@@ -8,5 +8,5 @@ export const reversedPrevGamesSelector = createSelector(
     const res = prevGames.slice();
     res.reverse();
     return res;
-  }
+  },
 );

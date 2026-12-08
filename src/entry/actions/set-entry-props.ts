@@ -26,7 +26,7 @@ export function setRoundsAction(rounds: number): ISetEntryPropsAction {
  * @param startingRound - The starting round to be set
  */
 export function setStartingRoundAction(
-  startingRound: number
+  startingRound: number,
 ): ISetEntryPropsAction {
   return { type: ActionTypes.SET_ENTRY_PROPS, startingRound };
 }
@@ -36,7 +36,7 @@ export function setStartingRoundAction(
  * @param importOpened - The state to be set
  */
 export function setImportOpenAction(
-  importOpened: boolean
+  importOpened: boolean,
 ): ISetEntryPropsAction {
   return { type: ActionTypes.SET_ENTRY_PROPS, importOpened };
 }
@@ -49,7 +49,7 @@ export function setImportOpenAction(
  * @param playerNames - The array of player names to be replaced
  */
 export function setPlayerNamesAction(
-  playerNames: string[]
+  playerNames: string[],
 ): ISetEntryPropsAction {
   return { type: ActionTypes.SET_ENTRY_PROPS, playerNames };
 }

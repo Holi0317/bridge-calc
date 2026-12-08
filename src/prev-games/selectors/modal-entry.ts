@@ -8,11 +8,11 @@ export const modalEntrySelector = createSelector(
   (state: IRootState) => state.prevGames.modalEntry,
   (
     prevGames: PrevGameEntry[],
-    modalEntry: number | null
+    modalEntry: number | null,
   ): PrevGameEntry | null => {
     if (modalEntry == null) {
       return null;
     }
     return prevGames[modalEntry] || null;
-  }
+  },
 );

@@ -14,7 +14,7 @@ import classes from "../settings.module.css";
 export function RoundManagement() {
   const { t } = useTranslation();
   const expanded = useAppSelector(
-    (state) => expandedPanelSelector(state) === PANEL.ROUND_MANAGEMENT
+    (state) => expandedPanelSelector(state) === PANEL.ROUND_MANAGEMENT,
   );
   const dispatch = useAppDispatch();
   const toggleExpand = (panel: PANEL) => dispatch(toggleExpandAction(panel));

@@ -11,7 +11,7 @@ import { RouteLoading } from "../lazy-views/loading";
 
 function getActive(pathname: string): number {
   const index = routes.findIndex(
-    (route) => route.path != null && matchPath(route.path, pathname) != null
+    (route) => route.path != null && matchPath(route.path, pathname) != null,
   );
   return index === -1 ? 0 : index;
 }

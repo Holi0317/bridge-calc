@@ -16,7 +16,7 @@ export function NameEdit() {
   const { t } = useTranslation();
   const disabled = useAppSelector(nameEditDisabledSelector);
   const expanded = useAppSelector(
-    (state) => expandedPanelSelector(state) === PANEL.NAME_EDIT
+    (state) => expandedPanelSelector(state) === PANEL.NAME_EDIT,
   );
   const dispatch = useAppDispatch();
   const toggleExpand = (panel: PANEL) => dispatch(toggleExpandAction(panel));

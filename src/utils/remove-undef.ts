@@ -5,7 +5,7 @@
 export function removeUndef(obj: any): any {
   const cloned = { ...obj };
   Object.entries(cloned).forEach(
-    ([key, value]) => (value == null || value === "") && delete cloned[key]
+    ([key, value]) => (value == null || value === "") && delete cloned[key],
   );
   return cloned;
 }

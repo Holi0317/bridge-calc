@@ -21,7 +21,7 @@ const defaultState: IPrevGamesState = {
 
 export function prevGamesReducer(
   state = defaultState,
-  action: PrevGamesActions
+  action: PrevGamesActions,
 ) {
   switch (action.type) {
     case ActionTypes.ADD_GAME:

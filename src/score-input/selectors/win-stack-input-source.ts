@@ -27,7 +27,7 @@ export const winStackInputSourceSelector = createSelector(
     stage: GameStage | null,
     playerID: string[],
     currentRound: number | null,
-    winMap: IPlayerMap<number>
+    winMap: IPlayerMap<number>,
   ): IPlayerMap<IDropdownSource<number>[]> => {
     if (common) {
       return common;
@@ -40,7 +40,7 @@ export const winStackInputSourceSelector = createSelector(
     const defaultSrc = createSource(range(currentRound + 1));
     const winSum: number = Object.values(winMap).reduce(
       (acc, value) => acc + value,
-      0
+      0,
     );
 
     // Short circuit.
@@ -67,9 +67,9 @@ export const winStackInputSourceSelector = createSelector(
         const src =
           selectedWin <= 0 || selectedWin == null ? restSrc : defaultSrc;
         return [ID, src];
-      }
+      },
     );
 
     return Object.fromEntries(pairs);
-  }
+  },
 );

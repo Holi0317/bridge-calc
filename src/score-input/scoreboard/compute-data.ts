@@ -60,14 +60,14 @@ export interface IScoreboardData {
 
 export function computeData(entry: NonNullable<GameState>): IScoreboardData {
   const totalScores = mapValues(entry.scores, (score) =>
-    score.reduce((acc, value) => acc + value, 0)
+    score.reduce((acc, value) => acc + value, 0),
   );
   return {
     names: entry.names,
     scores: entry.scores,
     prevScores: mapValues(
       entry.scores,
-      (score) => score[score.length - 1] || 0
+      (score) => score[score.length - 1] || 0,
     ),
     totalScores,
     ranks: getRank(totalScores),

@@ -38,7 +38,7 @@ test("All locals should have same entries", () => {
 test("Number of line should be same among all locals", async () => {
   const defaultData = await fs.readFile(
     path.join(localeDirectory, "en.ts"),
-    "utf8"
+    "utf8",
   );
   const defaultLoc = defaultData.split("\n").length;
 

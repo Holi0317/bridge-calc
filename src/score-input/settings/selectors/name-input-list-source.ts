@@ -14,5 +14,5 @@ export type PlayerName = [string, string];
  */
 export const nameInputListSourceSelector = createSelector(
   namesSelector,
-  (names: IPlayerMap<string>): PlayerName[] => Object.entries(names)
+  (names: IPlayerMap<string>): PlayerName[] => Object.entries(names),
 );

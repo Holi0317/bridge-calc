@@ -8,5 +8,5 @@ import { namesSelector } from "./names";
  */
 export const playerIDSelector = createSelector(
   namesSelector,
-  (names: IPlayerMap<string>): string[] => Object.keys(names)
+  (names: IPlayerMap<string>): string[] => Object.keys(names),
 );

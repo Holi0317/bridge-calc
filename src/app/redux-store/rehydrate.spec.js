@@ -31,7 +31,7 @@ function buildCaptureStore() {
       prevGames: prevGamesReducer,
       toastSingleton: toastSingletonReducer,
       theme: themeReducer,
-    })
+    }),
   );
 }
 
@@ -80,7 +80,7 @@ function rehydrateStore() {
   const store = createStore(rootReducer);
   return new Promise((resolve) => {
     const persistor = persistStore(store, {}, () =>
-      resolve({ store, persistor })
+      resolve({ store, persistor }),
     );
   });
 }
@@ -93,7 +93,7 @@ describe("redux-persist rehydration", () => {
   test("Existing v2 production data rehydrates without loss", async () => {
     const state = await buildProductionState();
     seedStorage(
-      serializePersistedState(state, { version: 2, rehydrated: true })
+      serializePersistedState(state, { version: 2, rehydrated: true }),
     );
     const before = window.localStorage.getItem(PERSIST_KEY);
 
@@ -110,7 +110,7 @@ describe("redux-persist rehydration", () => {
     // Non-persisted slices fall back to their defaults
     expect(actual.entry).toEqual(entryReducer(undefined, { type: "@@INIT" }));
     expect(actual.gameSettings).toEqual(
-      settingsReducer(undefined, { type: "@@INIT" })
+      settingsReducer(undefined, { type: "@@INIT" }),
     );
 
     // Persisted data round-trips: flushing writes back identical substates
@@ -129,7 +129,7 @@ describe("redux-persist rehydration", () => {
       theme: { theme: "default" },
     };
     seedStorage(
-      serializePersistedState(v1State, { version: 1, rehydrated: true })
+      serializePersistedState(v1State, { version: 1, rehydrated: true }),
     );
 
     const { store } = await rehydrateStore();

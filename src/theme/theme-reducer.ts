@@ -15,7 +15,7 @@ const defaultState: IThemeState = {
 
 export function themeReducer(
   state = defaultState,
-  action: ThemeActions
+  action: ThemeActions,
 ): IThemeState {
   switch (action.type) {
     case ActionTypes.SET_THEME:

@@ -14,5 +14,5 @@ export const remainingRoundsSelector = createSelector(
       return 0;
     }
     return rounds - currentRound + 1;
-  }
+  },
 );

@@ -19,5 +19,5 @@ export const cssPropsSelector = createSelector(
         palette.getContrastText(palette.background.default),
       ],
     ]);
-  }
+  },
 );

@@ -10,7 +10,7 @@ import { IEndedState, IWaitingBidState, IWaitingWinState } from "./types";
 export function skip(
   state: IWaitingBidState | IWaitingWinState,
   n: number,
-  time: number
+  time: number,
 ): IWaitingBidState | IEndedState {
   if (state.currentRound > state.rounds) {
     // Last round. Return regardless of content of n.

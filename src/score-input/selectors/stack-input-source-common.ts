@@ -24,9 +24,8 @@ export const stackInputSourceCommonSelector = createSelector(
       const source = [{ value: 0, label: "0", disabled: true }];
       return fillObj({}, playerID, source);
     }
-  }
+  },
 );
 
 export type StackInputSourceCommon =
-  | IPlayerMap<IDropdownSource<number>[]>
-  | undefined;
+  IPlayerMap<IDropdownSource<number>[]> | undefined;

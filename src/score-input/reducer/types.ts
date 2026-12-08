@@ -48,7 +48,4 @@ export interface IEndedState extends IBaseGameState {
 }
 
 export type GameState =
-  | null
-  | IWaitingBidState
-  | IWaitingWinState
-  | IEndedState;
+  null | IWaitingBidState | IWaitingWinState | IEndedState;

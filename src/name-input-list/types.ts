@@ -3,7 +3,7 @@ export type Getter<DataType> = (data: DataType) => string;
 export type ErrorGetter<DataType, ErrorType> = (
   error: ErrorType,
   value: DataType,
-  index: number
+  index: number,
 ) => string | null;
 
 export interface INameInputListProps<DataType, ErrorType> {

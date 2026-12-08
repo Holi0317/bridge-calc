@@ -36,5 +36,5 @@ export const activatedThemeSelector = createSelector(
       },
       components: themeComponents,
     });
-  }
+  },
 );

@@ -10,5 +10,5 @@ export const namesChangedSelector = createSelector(
   settingsNamesSelector,
   namesSelector,
   (settingsName: IPlayerMap<string>, names: IPlayerMap<string>): boolean =>
-    settingsName !== names
+    settingsName !== names,
 );

@@ -13,7 +13,7 @@ const defaultState: GameState = null;
 
 export function currentGameReducer(
   state: GameState = defaultState,
-  action: CurrentGameActions
+  action: CurrentGameActions,
 ): GameState {
   if (action.type === ActionTypes.START) {
     // START action will always return a new state, ignoring the original state

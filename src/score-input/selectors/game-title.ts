@@ -19,7 +19,7 @@ export const gameTitleSelector = createSelector(
     stage: GameStage | null,
     currentRound: number | null,
     rounds: number | null,
-    t: TFunction
+    t: TFunction,
   ): string => {
     if (stage == null) {
       return "";
@@ -34,5 +34,5 @@ export const gameTitleSelector = createSelector(
       return t("Game over");
     }
     return "";
-  }
+  },
 );

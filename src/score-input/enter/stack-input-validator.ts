@@ -24,14 +24,14 @@ export interface IStackInputError {
 
 function validateBid(
   opts: IStackInput,
-  t: TFunction
+  t: TFunction,
 ): IPlayerMap<string> | null {
   if (!opts.bid) {
     return null;
   }
   const sum: number = Object.values(opts.bid).reduce(
     (acc, value) => acc + value,
-    0
+    0,
   );
   return sum === opts.currentRound
     ? { [opts.lastPlayerID]: t("Cannot choose that") }
@@ -40,14 +40,14 @@ function validateBid(
 
 function validateWin(
   opts: IStackInput,
-  t: TFunction
+  t: TFunction,
 ): IPlayerMap<string> | null {
   if (!opts.win || /* Is empty? */ isOk(opts.win)) {
     return null;
   }
   const sum: number = Object.values(opts.win).reduce(
     (acc, value) => acc + value,
-    0
+    0,
   );
   if (sum === opts.currentRound) {
     return null;
@@ -77,7 +77,7 @@ export const stackInputValidator = createSelector(
     bid: IPlayerMap<number>,
     win: IPlayerMap<number>,
     currentRound: number | null,
-    t: TFunction
+    t: TFunction,
   ) => {
     if (!stage || stage === GameStage.ended) {
       return {};
@@ -100,7 +100,7 @@ export const stackInputValidator = createSelector(
       win: validateWin(opts, t),
     };
     return removeUndef(res);
-  }
+  },
 );
 
 /**
@@ -127,5 +127,5 @@ export const stackInputValidatorWithProps = createSelector(
       win,
       ...error,
     };
-  }
+  },
 );
