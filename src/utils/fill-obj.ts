@@ -13,7 +13,7 @@
 export function fillObj<T>(
   obj: { [key: string]: T },
   keys: string[],
-  value: T
+  value: T,
 ): { [key: string]: T } {
   const cloned = { ...obj };
   for (const key of keys) {

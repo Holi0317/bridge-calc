@@ -8,7 +8,7 @@ export interface IShowToastAction {
 
 export function showToastAction(
   message: string,
-  autoHideDuration = 3000
+  autoHideDuration = 3000,
 ): IShowToastAction {
   return { type: ActionTypes.SHOW_TOAST, message, autoHideDuration };
 }

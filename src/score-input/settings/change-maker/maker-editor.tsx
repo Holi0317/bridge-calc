@@ -29,7 +29,7 @@ export function MakerEditor() {
   const changePlayers = (
     names: IPlayerMap<string>,
     maker: string,
-    rounds: number
+    rounds: number,
   ) => dispatch(changePlayersAction(names, maker, rounds));
   const init = () => dispatch(initSettingsAction(currentGame));
   const showToast = (message: string) => dispatch(showToastAction(message));

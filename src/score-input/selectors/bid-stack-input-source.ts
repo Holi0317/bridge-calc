@@ -26,7 +26,7 @@ export const bidStackInputSourceSelector = createSelector(
     playerID: string[],
     currentRound: number | null,
     bidMap: IPlayerMap<number>,
-    playerOrder: string[]
+    playerOrder: string[],
   ): IPlayerMap<IDropdownSource<number>[]> => {
     if (common) {
       return common;
@@ -40,7 +40,7 @@ export const bidStackInputSourceSelector = createSelector(
     const bid = fillObj({}, playerID, defaultSrc);
     const bidSum: number = Object.values(bidMap).reduce(
       (acc, value) => acc + value,
-      0
+      0,
     );
 
     // Surgery on bid options
@@ -56,5 +56,5 @@ export const bidStackInputSourceSelector = createSelector(
       bid[lastPlayerID] = clonedOptions;
     }
     return bid;
-  }
+  },
 );

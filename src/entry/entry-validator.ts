@@ -27,8 +27,8 @@ function validatePlayerName(rawNames: string[], t: TFunction): string[] | null {
     p == null || p === ""
       ? t("Name cannot be empty")
       : duplicates.includes(p)
-      ? t("Name cannot be repeated")
-      : ""
+        ? t("Name cannot be repeated")
+        : "",
   );
   const isEmpty = playerNames.filter((p) => p !== "").length === 0;
   return isEmpty ? null : playerNames;
@@ -50,7 +50,7 @@ export const entryOptionsValidator = createSelector(
       playerNames: validatePlayerName(playerNames, t),
     };
     return removeUndef(res);
-  }
+  },
 );
 
 /**

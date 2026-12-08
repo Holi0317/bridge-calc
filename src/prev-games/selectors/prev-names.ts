@@ -8,5 +8,5 @@ import { prevGamesSelector } from "./prev-games";
 export const prevNamesSelector = createSelector(
   prevGamesSelector,
   (prevGames: PrevGameEntry[]): string[][] =>
-    prevGames.map((game) => Object.values(game.names))
+    prevGames.map((game) => Object.values(game.names)),
 );

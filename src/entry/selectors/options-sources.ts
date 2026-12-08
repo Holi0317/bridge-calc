@@ -25,7 +25,7 @@ export const optionsSourcesSelector = createSelector(
       rounds,
       startingRound,
     };
-  }
+  },
 );
 
 export interface IEntrySource {

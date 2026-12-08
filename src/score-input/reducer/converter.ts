@@ -3,7 +3,7 @@ import { bidWinGenerator } from "./bid-win-generator";
 import { IWaitingBidState, IWaitingWinState, IEndedState } from "./types";
 
 export function toWaitingBidState(
-  state: IWaitingBidState | IWaitingWinState
+  state: IWaitingBidState | IWaitingWinState,
 ): IWaitingBidState {
   return {
     stage: GameStage.waitingBid,
@@ -19,7 +19,7 @@ export function toWaitingBidState(
 }
 
 export function toWaitingWinState(
-  state: IWaitingBidState | IWaitingWinState
+  state: IWaitingBidState | IWaitingWinState,
 ): IWaitingWinState {
   return {
     ...toWaitingBidState(state),
@@ -32,7 +32,7 @@ export function toWaitingWinState(
 
 export function toEndedState(
   state: IWaitingBidState | IWaitingWinState,
-  endTime: number
+  endTime: number,
 ): IEndedState {
   return {
     stage: GameStage.ended,

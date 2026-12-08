@@ -35,7 +35,7 @@ export interface IChangePlayersAction {
 export function changePlayersAction(
   newNames: IPlayerMap<string>,
   maker: string,
-  rounds: number
+  rounds: number,
 ): IChangePlayersAction {
   return {
     type: ActionTypes.CHANGE_PLAYERS,

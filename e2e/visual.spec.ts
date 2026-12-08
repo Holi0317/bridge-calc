@@ -36,7 +36,7 @@ test("new game with expanded options", async ({ page }) => {
   // Select the floating <label>: plain text matching would also hit the
   // outline notch's hidden <span> inside the Select.
   await expect(
-    page.locator("label", { hasText: "Number of rounds" })
+    page.locator("label", { hasText: "Number of rounds" }),
   ).toBeVisible();
   await capture(page, "new-game-options-desktop.png");
 });
@@ -48,7 +48,7 @@ test("bid entry", async ({ page }) => {
   await expect(page.getByText("Time: 02:00:00", { exact: true })).toBeVisible();
   // See "new game with expanded options" for why the floating <label> is used.
   await expect(
-    page.locator("label", { hasText: "Bid for Alice" })
+    page.locator("label", { hasText: "Bid for Alice" }),
   ).toBeVisible();
   await capture(page, "bid-entry-desktop.png");
 });
@@ -59,7 +59,7 @@ test("win entry", async ({ page }) => {
   });
   // See "new game with expanded options" for why the floating <label> is used.
   await expect(
-    page.locator("label", { hasText: "Win for Alice" })
+    page.locator("label", { hasText: "Win for Alice" }),
   ).toBeVisible();
   await capture(page, "win-entry-desktop.png");
 });
@@ -87,7 +87,7 @@ test("previous games", async ({ page }) => {
     previousGames: [endedGame],
   });
   await expect(
-    page.getByText("Game on 15 Jan 2024", { exact: true })
+    page.getByText("Game on 15 Jan 2024", { exact: true }),
   ).toBeVisible();
   await capture(page, "previous-games-desktop.png");
 });
@@ -99,7 +99,7 @@ test("previous game details", async ({ page }) => {
   await page.getByText("Game on 15 Jan 2024", { exact: true }).click();
   await expect(page.getByRole("dialog")).toBeVisible();
   await expect(
-    page.getByText("Previous game details", { exact: true })
+    page.getByText("Previous game details", { exact: true }),
   ).toBeVisible();
   await capture(page, "previous-game-details-desktop.png");
 });
@@ -145,7 +145,7 @@ test("mobile previous game details", async ({ page }) => {
   await page.getByText("Game on 15 Jan 2024", { exact: true }).click();
   await expect(page.getByRole("dialog")).toBeVisible();
   await expect(
-    page.getByText("Previous game details", { exact: true })
+    page.getByText("Previous game details", { exact: true }),
   ).toBeVisible();
   await capture(page, "previous-game-details-mobile.png");
 });

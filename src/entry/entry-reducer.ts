@@ -41,7 +41,7 @@ function playerNameAction(state: IEntryState, playerNames: string[]) {
 
 export function entryReducer(
   state: IEntryState = defaultState,
-  action: EntryActions
+  action: EntryActions,
 ) {
   switch (action.type) {
     case ActionTypes.SET_ENTRY_PROPS: {

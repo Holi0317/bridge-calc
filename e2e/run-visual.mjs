@@ -9,7 +9,7 @@ const gitCommonDir = path.resolve(
   execFileSync("git", ["rev-parse", "--git-common-dir"], {
     cwd: root,
     encoding: "utf8",
-  }).trim()
+  }).trim(),
 );
 const forwardedArgs = process.argv.slice(2);
 
@@ -47,7 +47,7 @@ const result = spawnSync(
     "-lc",
     command,
   ],
-  { stdio: "inherit" }
+  { stdio: "inherit" },
 );
 
 if (result.error) {

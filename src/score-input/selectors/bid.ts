@@ -23,5 +23,5 @@ export function bidSelector(state: IRootState): IPlayerMap<number> {
 export const strBidSelector = createSelector(
   bidSelector,
   (bid: IPlayerMap<number>): IPlayerMap<string> =>
-    mapValues(bid, (value) => `${value}`)
+    mapValues(bid, (value) => `${value}`),
 );

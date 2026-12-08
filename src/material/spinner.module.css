@@ -30,7 +30,8 @@ Credit to https://codepen.io/jczimm/pen/vEBpoL
 .path {
   stroke-dasharray: 1, 200;
   stroke-dashoffset: 0;
-  animation: splash-dash 1.5s ease-in-out infinite,
+  animation:
+    splash-dash 1.5s ease-in-out infinite,
     splash-color 6s ease-in-out infinite;
   stroke-linecap: round;
 }

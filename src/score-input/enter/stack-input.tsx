@@ -21,17 +21,17 @@ export function StackInput() {
   const dispatch = useAppDispatch();
 
   const bidDisabled = useAppSelector(
-    (state) => stageSelector(state) !== GameStage.waitingBid
+    (state) => stageSelector(state) !== GameStage.waitingBid,
   );
   const winDisabled = useAppSelector(
-    (state) => stageSelector(state) !== GameStage.waitingWin
+    (state) => stageSelector(state) !== GameStage.waitingWin,
   );
   const playerOrder = useAppSelector(playerOrderSelector);
   const bid = useAppSelector(bidSelector);
   const win = useAppSelector(winSelector);
   const names = useAppSelector(namesSelector);
   const error = useAppSelector((state) =>
-    stackInputValidatorWithProps(state, t)
+    stackInputValidatorWithProps(state, t),
   );
   const bidStackInput = useAppSelector(bidStackInputSourceSelector);
   const winStackInput = useAppSelector(winStackInputSourceSelector);
@@ -42,7 +42,7 @@ export function StackInput() {
         setBidAction({
           ...bid,
           [playerID]: value,
-        })
+        }),
       );
     };
   };
@@ -53,7 +53,7 @@ export function StackInput() {
         setWinAction({
           ...win,
           [playerID]: value,
-        })
+        }),
       );
     };
   };

@@ -27,7 +27,7 @@ import classes from "./name-input-list.module.css";
 function createChangeHandler<T>(
   items: T[],
   setter: Setter<T>,
-  change: (newItems: T[]) => void
+  change: (newItems: T[]) => void,
 ) {
   return (index: number) => (newValue: string) => {
     const newItems = items.slice();
@@ -70,7 +70,7 @@ export function NameInputList<T, V>({
     useSensor(PointerSensor, { activationConstraint: { distance: 5 } }),
     useSensor(KeyboardSensor, {
       coordinateGetter: sortableKeyboardCoordinates,
-    })
+    }),
   );
 
   const keysRef = React.useRef<string[]>([]);
@@ -84,7 +84,7 @@ export function NameInputList<T, V>({
     keys = [];
     for (let i = 0; i < values.length; i++) {
       keys.push(
-        i < previous.length ? previous[i] : `item-${keyCounter.current++}`
+        i < previous.length ? previous[i] : `item-${keyCounter.current++}`,
       );
     }
     keysRef.current = keys;

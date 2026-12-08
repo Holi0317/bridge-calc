@@ -7,7 +7,7 @@ import { devEnhancer, prodEnchancer } from "./enhancer";
 
 export const store = createStore(
   rootReducer,
-  import.meta.env.MODE === "production" ? prodEnchancer() : devEnhancer()
+  import.meta.env.MODE === "production" ? prodEnchancer() : devEnhancer(),
 );
 // redux-persist's typings predate redux 5: its `persistStore` parameter is
 // `Store<any, UnknownAction, unknown>`, and the app's `Actions` union lacks

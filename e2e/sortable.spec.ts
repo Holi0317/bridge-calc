@@ -23,7 +23,7 @@ async function rowCenter(handle: Locator) {
 // derived from the initial values: the first two rows swap.
 async function readNames(page: Page) {
   return inputs(page).evaluateAll((els) =>
-    els.map((el) => (el instanceof HTMLInputElement ? el.value : ""))
+    els.map((el) => (el instanceof HTMLInputElement ? el.value : "")),
   );
 }
 

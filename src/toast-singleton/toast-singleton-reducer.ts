@@ -15,7 +15,7 @@ const defaultState: IToastSingletonState = {
 
 export function toastSingletonReducer(
   state = defaultState,
-  action: ToastSingletonActions
+  action: ToastSingletonActions,
 ): IToastSingletonState {
   switch (action.type) {
     case ActionTypes.SHOW_TOAST:

@@ -16,7 +16,7 @@ export function ChangeMaker() {
   const { t } = useTranslation();
   const disabled = useAppSelector(changeMakerDisabledSelector);
   const expanded = useAppSelector(
-    (state) => expandedPanelSelector(state) === PANEL.CHANGE_MAKER
+    (state) => expandedPanelSelector(state) === PANEL.CHANGE_MAKER,
   );
   const dispatch = useAppDispatch();
   const toggleExpand = (panel: PANEL) => dispatch(toggleExpandAction(panel));

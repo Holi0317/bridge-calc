@@ -16,7 +16,7 @@ export interface ISettingsError {
 
 function validateNames(
   names: IPlayerMap<string>,
-  t: TFunction
+  t: TFunction,
 ): IPlayerMap<string> {
   const duplicates = dupe(Object.values(names));
   const res: IPlayerMap<string | null> = mapValues(names, (name: string) => {
@@ -35,7 +35,7 @@ function validateMisc(
   names: IPlayerMap<string>,
   currentRound: number,
   expectedRounds: number,
-  t: TFunction
+  t: TFunction,
 ): string | null {
   const size = Object.keys(names).length;
   if (size < 2) {
@@ -67,13 +67,13 @@ export const settingsValidator = createSelector(
     names: IPlayerMap<string>,
     currentRound: number | null,
     expectedRounds: number,
-    t: TFunction
+    t: TFunction,
   ): ISettingsError => ({
     names: validateNames(names, t),
     // currentRound is null when no game is running or it has ended; comparing
     // null already yielded false before, so coalescing to 0 preserves that.
     misc: validateMisc(names, currentRound ?? 0, expectedRounds, t),
-  })
+  }),
 );
 
 /**
@@ -83,5 +83,5 @@ export const settingsValidator = createSelector(
  */
 export const isSettingsValid = createSelector(
   settingsValidator,
-  (error: ISettingsError): boolean => isOk(error.names) && error.misc === null
+  (error: ISettingsError): boolean => isOk(error.names) && error.misc === null,
 );

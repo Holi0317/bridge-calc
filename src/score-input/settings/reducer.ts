@@ -35,7 +35,7 @@ const defaultState: ISettingsState = {
 
 export function settingsReducer(
   state: ISettingsState = defaultState,
-  action: GameSettingsActions
+  action: GameSettingsActions,
 ): ISettingsState {
   switch (action.type) {
     case ActionTypes.INIT_SETTINGS: {

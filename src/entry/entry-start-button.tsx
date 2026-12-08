@@ -17,7 +17,7 @@ export function EntryStartButton() {
   const startingRound = useAppSelector((state) => state.entry.startingRound);
   const valid = useAppSelector((state) => isEntryOptionsValid(state, t));
   const miscError = useAppSelector(
-    (state) => entryOptionsValidator(state, t).misc
+    (state) => entryOptionsValidator(state, t).misc,
   );
 
   const startGame = () => {

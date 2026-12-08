@@ -7,7 +7,7 @@
 export function isOk(error: any): boolean {
   const cloned = { ...error };
   Object.entries(cloned).forEach(
-    ([key, value]) => value == null && delete cloned[key]
+    ([key, value]) => value == null && delete cloned[key],
   );
   return Object.keys(cloned).length === 0;
 }

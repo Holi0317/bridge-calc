@@ -12,5 +12,5 @@ export const makerSourceSelector = createSelector(
     Object.entries(names).map(([ID, name]) => ({
       value: ID,
       label: name,
-    }))
+    })),
 );

@@ -15,7 +15,7 @@ export function ProtectedView({ comp: Comp }: IProtectedViewProps) {
   const { t } = useTranslation();
   const dispatch = useAppDispatch();
   const ended = useAppSelector(
-    (state) => stageSelector(state) === GameStage.ended
+    (state) => stageSelector(state) === GameStage.ended,
   );
 
   useEffect(() => {

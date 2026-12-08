@@ -19,7 +19,7 @@ export function EntryPlayerList() {
 
   const playerNames = useAppSelector((state) => state.entry.playerNames);
   const playerNamesError = useAppSelector(
-    (state) => entryOptionsValidator(state, t).playerNames
+    (state) => entryOptionsValidator(state, t).playerNames,
   );
   const setPlayerNames = (newNames: string[]) =>
     dispatch(setPlayerNamesAction(newNames));

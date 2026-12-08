@@ -6,7 +6,7 @@ import { IChangePlayersAction } from "../actions/change-players";
 
 export function changePlayersHandler(
   rawState: IWaitingBidState | IWaitingWinState,
-  { newNames, rounds, maker, time }: IChangePlayersAction
+  { newNames, rounds, maker, time }: IChangePlayersAction,
 ): IWaitingBidState | IEndedState {
   // Short circuit. When action.rounds is less than current round
   if (rounds < rawState.currentRound) {
@@ -14,7 +14,7 @@ export function changePlayersHandler(
     state.names = newNames;
     state.rounds = rounds;
     state.scores = mapValues(state.scores, (score: number[]) =>
-      score.slice(0, rounds)
+      score.slice(0, rounds),
     );
     return state;
   }
@@ -26,20 +26,20 @@ export function changePlayersHandler(
   const newPlayerIDList = Object.keys(newNames);
   state.currentPlayerOrder = toFront(
     newPlayerIDList,
-    newPlayerIDList.indexOf(maker)
+    newPlayerIDList.indexOf(maker),
   );
 
   // Change scores
   const oldScores = state.scores;
   const freshScores = range(state.currentRound - 1).fill(0); // Score for new players. I am terrible at naming.
   state.scores = mapValues(newNames, (_: string, ID: string): number[] =>
-    ID in oldScores ? oldScores[ID] : freshScores
+    ID in oldScores ? oldScores[ID] : freshScores,
   );
 
   // Change bid
   const oldBid = state.bid;
   state.bid = mapValues(newNames, (_: string, ID: string): number =>
-    ID in oldBid ? oldBid[ID] : 0
+    ID in oldBid ? oldBid[ID] : 0,
   );
 
   // Change names field lastly

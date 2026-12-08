@@ -111,5 +111,5 @@ export default defineConfig(
   },
 
   // Keep Prettier authoritative for formatting.
-  prettier
+  prettier,
 );

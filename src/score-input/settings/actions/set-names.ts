@@ -20,7 +20,7 @@ export function setNamesAction(newNames: IPlayerMap<string>): ISetNamesAction {
 }
 
 export function setNamesFromArrayAction(
-  newNames: PlayerName[]
+  newNames: PlayerName[],
 ): ISetNamesAction {
   return {
     type: ActionTypes.SET_NAMES,

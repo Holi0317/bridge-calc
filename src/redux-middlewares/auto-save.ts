@@ -11,7 +11,7 @@ export const autoSave: Middleware = (store) => (next) => (action) => {
   const newState = store.getState();
   if (prevState.currentGame !== newState.currentGame) {
     console.log(
-      "[Redux auto save middleware] Current game state changed. Triggering save game action."
+      "[Redux auto save middleware] Current game state changed. Triggering save game action.",
     );
     return next(saveGameAction(newState.currentGame));
   }

@@ -7,7 +7,7 @@ export interface IReplaceCurrentGameAction {
 }
 
 export function replaceCurrentGameAction(
-  payload: GameState
+  payload: GameState,
 ): IReplaceCurrentGameAction {
   return { type: ActionTypes.REPLACE_CURRENT_GAME, payload };
 }

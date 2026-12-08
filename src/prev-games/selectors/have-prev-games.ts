@@ -4,5 +4,5 @@ import { PrevGameEntry } from "../types";
 
 export const havePrevGamesSelector = createSelector(
   prevGamesSelector,
-  (prevGames: PrevGameEntry[]) => prevGames.length !== 0
+  (prevGames: PrevGameEntry[]) => prevGames.length !== 0,
 );

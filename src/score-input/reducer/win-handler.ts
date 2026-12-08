@@ -11,7 +11,7 @@ import { IWinAction } from "../actions/win";
  */
 export function winHandler(
   state: IWaitingBidState | IWaitingWinState,
-  action: IWinAction
+  action: IWinAction,
 ): GameState {
   if (state.stage === GameStage.waitingBid) {
     return state;

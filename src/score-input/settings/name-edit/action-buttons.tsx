@@ -11,7 +11,7 @@ interface IActionButtonProps {
 export function ActionButtons({ requestDialog }: IActionButtonProps) {
   const { t } = useTranslation();
   const changeDisabled = useAppSelector((state) =>
-    allowNamesCommitSelector(state, t)
+    allowNamesCommitSelector(state, t),
   );
 
   return (

@@ -37,7 +37,7 @@ export function SkipRounds() {
           if (currentRound !== null) {
             const msg = t(
               "Skipped round(s). You are now playing round {{round}}",
-              { round: currentRound }
+              { round: currentRound },
             );
             showToast(msg);
           }

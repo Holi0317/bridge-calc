@@ -31,7 +31,7 @@ export function SettingsPlayerList() {
   const { t } = useTranslation();
   const names = useAppSelector(nameInputListSourceSelector);
   const errors = useAppSelector(
-    (state: IRootState) => settingsValidator(state, t).names
+    (state: IRootState) => settingsValidator(state, t).names,
   );
   const dispatch = useAppDispatch();
   const changeNames = (names: PlayerName[]) =>

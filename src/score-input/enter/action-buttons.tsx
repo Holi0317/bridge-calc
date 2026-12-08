@@ -14,7 +14,7 @@ export function ActionButtons() {
   const { t } = useTranslation();
   const dispatch = useAppDispatch();
   const undoDisabled = useAppSelector(
-    (state) => stageSelector(state) !== GameStage.waitingWin
+    (state) => stageSelector(state) !== GameStage.waitingWin,
   );
   const nextDisabled = useAppSelector((state) => !isStackInputValid(state, t));
   const currentGame = useAppSelector((state) => state.currentGame);

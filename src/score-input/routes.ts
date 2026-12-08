@@ -8,7 +8,7 @@ export const routes: IRoute[] = [
     path: "/score-input",
     name: "Input",
     component: lazy(() =>
-      import("./enter").then((mod) => ({ default: mod.Enter }))
+      import("./enter").then((mod) => ({ default: mod.Enter })),
     ),
     title: CurrentGameTitle,
   },
@@ -16,7 +16,7 @@ export const routes: IRoute[] = [
     path: "/score-input/scoreboard",
     name: "Scoreboard",
     component: lazy(() =>
-      import("./scoreboard").then((mod) => ({ default: mod.Scoreboard }))
+      import("./scoreboard").then((mod) => ({ default: mod.Scoreboard })),
     ),
     title: titleAugment("Scoreboard"),
   },
@@ -24,7 +24,7 @@ export const routes: IRoute[] = [
     path: "/score-input/settings",
     name: "Settings",
     component: lazy(() =>
-      import("./settings").then((mod) => ({ default: mod.Settings }))
+      import("./settings").then((mod) => ({ default: mod.Settings })),
     ),
     title: titleAugment("Settings"),
   },

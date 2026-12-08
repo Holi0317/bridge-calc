@@ -4,7 +4,7 @@ import { Navigate } from "react-router-dom";
 import { useAppSelector } from "../hooks";
 
 const Content = lazy(() =>
-  import("../score-input/layout").then((mod) => ({ default: mod.Layout }))
+  import("../score-input/layout").then((mod) => ({ default: mod.Layout })),
 );
 
 export function ScoreInputView() {

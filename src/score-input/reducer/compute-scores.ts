@@ -13,7 +13,7 @@ import { IPlayerMap } from "../../types";
 export function computeScores(
   bids: IPlayerMap<number>,
   wins: IPlayerMap<number>,
-  scores: IPlayerMap<number[]>
+  scores: IPlayerMap<number[]>,
 ) {
   return mapValues(scores, (score, playerID) => {
     const bid = bids[playerID];

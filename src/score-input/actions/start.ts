@@ -33,7 +33,7 @@ function namesToMap(playerNames: string[]): IPlayerMap<string> {
 export function startAction(
   rounds: number,
   playerNames: string[],
-  startingRound: number
+  startingRound: number,
 ): IStartAction {
   return {
     type: ActionTypes.START,
