@@ -14,6 +14,7 @@
   "homepage": "https://github.com/holi0317/bridge-calc",
   "scripts": {
     "test": "vitest run",
+    "coverage": "vitest run --coverage",
     "test:visual": "node e2e/run-visual.mjs",
     "test:visual:update": "node e2e/run-visual.mjs --update-snapshots",
     "dev": "vite",

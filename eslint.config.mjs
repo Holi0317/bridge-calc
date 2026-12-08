@@ -32,7 +32,6 @@ export default defineConfig(
       // Superseded by @typescript-eslint/no-unused-vars, which the
       // recommended set below applies to every file here.
       "no-unused-vars": "off",
-      // Ported from the old .eslintrc.yml and tslint.json.
       "array-callback-return": "error",
       "dot-location": ["warn", "property"],
       "dot-notation": "error",
@@ -65,8 +64,8 @@ export default defineConfig(
     plugins: { "react-hooks": reactHooks },
     rules: {
       "no-duplicate-imports": "error",
-      // Deliberately weaker than the full recommended set: TSLint never
-      // enforced `any` bans, and this pre-strict codebase leans on them.
+      // Deliberately weaker than the full recommended set: `any` is
+      // tolerated where a typed boundary would be ceremony.
       "@typescript-eslint/no-explicit-any": "off",
       // `({ key, ...rest })` omit patterns are idiomatic here.
       "@typescript-eslint/no-unused-vars": [
