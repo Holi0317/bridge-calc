@@ -1,3 +1,4 @@
+// @ts-check
 import { defineConfig } from "eslint/config";
 import js from "@eslint/js";
 import css from "@eslint/css";
@@ -61,7 +62,10 @@ export default defineConfig(
   // TypeScript-specific deltas.
   {
     files: ["**/*.{ts,tsx}"],
-    plugins: { "react-hooks": reactHooks },
+    // eslint-plugin-react-hooks' export predates the flat Plugin shape.
+    plugins: {
+      "react-hooks": /** @type {import("eslint").ESLint.Plugin} */ (reactHooks),
+    },
     rules: {
       "no-duplicate-imports": "error",
       // Deliberately weaker than the full recommended set: `any` is

@@ -19,7 +19,7 @@ const defaultState: IEntryState = {
  * Action handler for PLAYER_NAMES_SET.
  * Because it is fairly complex, this reducer is moved into a separate function.
  * (I don't want to look at this code with 8 space before each line ._.).
- * See test/entry-reducer.spec.js for expected result on this.
+ * See entry-reducer.spec.ts for expected result on this.
  * ATTENTION: This function will mutate given state object
  * @param state - previous state of reducer
  * @param playerNames - original player names before updating

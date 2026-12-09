@@ -2,7 +2,7 @@
  * Mocked translate function for i18next.t
  * Used in testing only.
  */
-export function trans(key: string, options: any) {
+export function trans(key: string, options?: Record<string, string>) {
   if (options == null) {
     return key;
   }
