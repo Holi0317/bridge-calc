@@ -11,6 +11,6 @@ steps {
     prefix = List("pnpm", "exec")
   }
   ["tsc"] = (Builtins.tsc) {
-    prefix = "pnpm exec"
+    check = "pnpm exec tsc --noEmit -p tsconfig.json && pnpm exec tsc --noEmit -p tsconfig.node.json"
   }
 }

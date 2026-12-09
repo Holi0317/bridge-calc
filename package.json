@@ -15,14 +15,14 @@
   "scripts": {
     "test": "vitest run",
     "coverage": "vitest run --coverage",
-    "test:visual": "node e2e/run-visual.mjs",
-    "test:visual:update": "node e2e/run-visual.mjs --update-snapshots",
+    "test:visual": "node e2e/run-visual.ts",
+    "test:visual:update": "node e2e/run-visual.ts --update-snapshots",
     "dev": "vite",
     "preview": "vite preview",
     "build": "vite build",
     "lint": "eslint . --cache",
     "fmt": "prettier --write .",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.node.json"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",
