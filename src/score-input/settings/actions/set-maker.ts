@@ -1,12 +1,7 @@
-import { ActionTypes } from "../../../action-types";
+import type { PayloadAction } from "@reduxjs/toolkit";
+import { settingsSlice } from "../reducer";
 
-export interface ISetMakerAction {
-  type: ActionTypes.SET_MAKER;
-  /**
-   * The Player ID of maker to be set.
-   */
-  maker: string;
-}
+export type ISetMakerAction = PayloadAction<string, "GAME_SETTINGS/SET_MAKER">;
 
 /**
  * Set maker in UI settings UI.
@@ -14,5 +9,5 @@ export interface ISetMakerAction {
  * @param maker - Player ID of the maker to be set.
  */
 export function setMakerAction(maker: string): ISetMakerAction {
-  return { type: ActionTypes.SET_MAKER, maker };
+  return settingsSlice.actions.SET_MAKER(maker);
 }

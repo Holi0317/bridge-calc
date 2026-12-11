@@ -1,24 +1,24 @@
-import { ActionTypes } from "../../action-types";
+import type { PayloadAction } from "@reduxjs/toolkit";
+import { entrySlice } from "../entry-reducer";
 
-/**
- * Set entry properties on entry reducer.
- * All properties are optional. If they are set, the action will
- * override value on state.
- */
-export interface ISetEntryPropsAction {
-  type: ActionTypes.SET_ENTRY_PROPS;
+export interface IEntryProps {
   rounds?: number;
   startingRound?: number;
   importOpened?: boolean;
   playerNames?: string[];
 }
 
+export type ISetEntryPropsAction = PayloadAction<
+  IEntryProps,
+  "ENTRY/SET_PROPS"
+>;
+
 /**
  * Set rounds for entry options.
  * @param rounds - The rounds to be set
  */
 export function setRoundsAction(rounds: number): ISetEntryPropsAction {
-  return { type: ActionTypes.SET_ENTRY_PROPS, rounds };
+  return entrySlice.actions.SET_PROPS({ rounds });
 }
 
 /**
@@ -28,7 +28,7 @@ export function setRoundsAction(rounds: number): ISetEntryPropsAction {
 export function setStartingRoundAction(
   startingRound: number,
 ): ISetEntryPropsAction {
-  return { type: ActionTypes.SET_ENTRY_PROPS, startingRound };
+  return entrySlice.actions.SET_PROPS({ startingRound });
 }
 
 /**
@@ -38,7 +38,7 @@ export function setStartingRoundAction(
 export function setImportOpenAction(
   importOpened: boolean,
 ): ISetEntryPropsAction {
-  return { type: ActionTypes.SET_ENTRY_PROPS, importOpened };
+  return entrySlice.actions.SET_PROPS({ importOpened });
 }
 
 /**
@@ -51,5 +51,5 @@ export function setImportOpenAction(
 export function setPlayerNamesAction(
   playerNames: string[],
 ): ISetEntryPropsAction {
-  return { type: ActionTypes.SET_ENTRY_PROPS, playerNames };
+  return entrySlice.actions.SET_PROPS({ playerNames });
 }

@@ -1,10 +1,11 @@
+import type { PayloadAction } from "@reduxjs/toolkit";
 import { IPlayerMap } from "../../types";
-import { ActionTypes } from "../../action-types";
+import { currentGameSlice } from "../reducer/reducer";
 
-export interface IBidAction {
-  type: ActionTypes.BID;
-  payload?: IPlayerMap<number>;
-}
+export type IBidAction = PayloadAction<
+  IPlayerMap<number> | undefined,
+  "CURRENT_GAME/BID"
+>;
 
 /**
  * End bidding process in bridge game
@@ -12,5 +13,5 @@ export interface IBidAction {
  * If undefined, bid property in currentGame state will be used
  */
 export function bidAction(payload?: IPlayerMap<number>): IBidAction {
-  return { type: ActionTypes.BID, payload };
+  return currentGameSlice.actions.BID(payload);
 }

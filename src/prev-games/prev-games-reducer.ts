@@ -1,6 +1,5 @@
+import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 import { PrevGameEntry } from "./types";
-import { PrevGamesActions } from "./actions";
-import { ActionTypes } from "../action-types";
 
 export interface IPrevGamesState {
   /**
@@ -19,57 +18,51 @@ const defaultState: IPrevGamesState = {
   modalEntry: null,
 };
 
-export function prevGamesReducer(
-  state = defaultState,
-  action: PrevGamesActions,
-) {
-  switch (action.type) {
-    case ActionTypes.ADD_GAME:
-      return {
-        ...state,
-        prevGames: [...state.prevGames, action.payload],
-      };
-
-    case ActionTypes.DELETE_GAME: {
-      const prevGames = state.prevGames.slice();
-      prevGames.splice(action.index, 1);
-      return {
-        ...state,
-        prevGames,
-      };
-    }
-
-    case ActionTypes.SAVE_GAME: {
-      if (action.entry !== null) {
-        const { entry } = action;
+export const prevGamesSlice = createSlice({
+  name: "PREV_GAMES",
+  initialState: defaultState,
+  reducers: {
+    ADD_GAME: (state, action: PayloadAction<PrevGameEntry>) => {
+      state.prevGames.push(action.payload);
+    },
+    DELETE_GAME: {
+      reducer: (state, action: PayloadAction<number>) => {
+        state.prevGames.splice(action.payload, 1);
+      },
+      prepare(index: number) {
+        return { payload: index };
+      },
+    },
+    SAVE_GAME: {
+      reducer: (state, action: PayloadAction<PrevGameEntry | null>) => {
+        const entry = action.payload;
+        if (entry === null) return;
         const index = state.prevGames.findIndex((game) => game.id === entry.id);
         if (index === -1) {
-          return {
-            ...state,
-            prevGames: [...state.prevGames, entry],
-          };
+          state.prevGames.push(entry);
+        } else {
+          state.prevGames[index] = entry;
         }
+      },
+      prepare(entry: PrevGameEntry | null) {
+        return { payload: entry };
+      },
+    },
+    SET_GAME_MODAL: {
+      reducer: (state, action: PayloadAction<number | null>) => {
+        state.modalEntry = action.payload;
+      },
+      prepare(index: number | null) {
+        return { payload: index };
+      },
+    },
+    RESET_GAMES: {
+      reducer: () => defaultState,
+      prepare() {
+        return { payload: undefined };
+      },
+    },
+  },
+});
 
-        const newState = {
-          ...state,
-        };
-        newState.prevGames[index] = action.entry;
-        return newState;
-      }
-
-      return state;
-    }
-
-    case ActionTypes.SET_GAME_MODAL:
-      return {
-        ...state,
-        modalEntry: action.index,
-      };
-
-    case ActionTypes.RESET_GAMES:
-      return defaultState;
-
-    default:
-      return state;
-  }
-}
+export const prevGamesReducer = prevGamesSlice.reducer;

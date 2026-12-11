@@ -15,7 +15,7 @@ test("it should do no-op when state is waitingBid", () => {
   const expected = {
     ...waitingBidState,
   };
-  const actual = winHandler(state, action);
+  const actual = winHandler(state, action.payload);
   expect(actual).toEqual(expected);
 });
 
@@ -24,7 +24,7 @@ test("it should use given win to calculate score", () => {
     ...waitingWinState,
   };
   const action = winAction(genMap(0, 0, 0, 1));
-  const actual = winHandler(state, action);
+  const actual = winHandler(state, action.payload);
   expect(actual).toMatchSnapshot();
 });
 
@@ -34,7 +34,7 @@ test("it should use win in state object to calculate score when win is not given
     win: genMap(1, 0, 0, 0),
   };
   const action = winAction();
-  const actual = winHandler(state, action);
+  const actual = winHandler(state, action.payload);
   expect(actual).toMatchSnapshot();
 });
 
@@ -47,7 +47,7 @@ test("it should end game when it is dispatched at last round", () => {
     rounds: 1,
   };
   const action = winAction(genMap(1, 0, 0, 0));
-  const actual = winHandler(state, action);
+  const actual = winHandler(state, action.payload);
   expect(actual).toMatchSnapshot();
 
   vi.useRealTimers();

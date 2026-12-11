@@ -17,7 +17,7 @@ test("it should no-op when new player map is identical to original one", () => {
   const expected = {
     ...waitingBidState,
   };
-  const actual = changePlayersHandler(state, action);
+  const actual = changePlayersHandler(state, action.payload);
   expect(actual).toEqual(expected);
 });
 
@@ -30,7 +30,7 @@ test("it should revert waiting win state to waiting bid state", () => {
   const expected = {
     ...waitingBidState,
   };
-  const actual = changePlayersHandler(state, action);
+  const actual = changePlayersHandler(state, action.payload);
   expect(actual).toEqual(expected);
 });
 
@@ -44,7 +44,7 @@ test("it should change player's names from given map", () => {
   };
   const newNames = genMap("John", "DPGJW", "Henry", "Joe");
   const action = changePlayersAction(newNames, "a", 13);
-  const actual = changePlayersHandler(state, action);
+  const actual = changePlayersHandler(state, action.payload);
   expect(actual).toEqual(expected);
 });
 
@@ -66,7 +66,7 @@ test("it should change all maps order from given map (For no addition nor deleti
   };
   const newNames = genReorderedMap("Mary", "Henry", "Joe", "John");
   const action = changePlayersAction(newNames, "b", 13);
-  const actual = changePlayersHandler(state, action);
+  const actual = changePlayersHandler(state, action.payload);
   expect(actual).toEqual(expected);
 });
 
@@ -81,7 +81,7 @@ test("it should re-order players by given maker", () => {
 
   const newNames = genMap("John", "Mary", "Henry", "Joe");
   const action = changePlayersAction(newNames, "c", 13);
-  const actual = changePlayersHandler(state, action);
+  const actual = changePlayersHandler(state, action.payload);
   expect(actual).toEqual(expected);
 });
 
@@ -95,7 +95,7 @@ test("it should change rounds from given payload", () => {
   };
   const newNames = genMap("John", "Mary", "Henry", "Joe");
   const action = changePlayersAction(newNames, "a", 12);
-  const actual = changePlayersHandler(state, action);
+  const actual = changePlayersHandler(state, action.payload);
   expect(actual).toEqual(expected);
 });
 
@@ -117,7 +117,7 @@ test("it should remove all data from removed player", () => {
   };
   const newNames = genSmallMap("John", "Mary", "Henry");
   const action = changePlayersAction(newNames, "a", 13);
-  const actual = changePlayersHandler(state, action);
+  const actual = changePlayersHandler(state, action.payload);
   expect(actual).toEqual(expected);
 });
 
@@ -142,7 +142,7 @@ test("it should assign 0 mark for ended rounds of new player", () => {
   };
   const newNames = genNewMap("John", "Mary", "Henry", "Joe", "DPGJW");
   const action = changePlayersAction(newNames, "b", 13);
-  const actual = changePlayersHandler(state, action);
+  const actual = changePlayersHandler(state, action.payload);
   expect(actual).toEqual(expected);
 });
 
@@ -160,7 +160,7 @@ test("it should end game when given rounds is less than current round", () => {
   };
   const newNames = genMap("Mary", "John", "Henry", "Joe");
   const action = changePlayersAction(newNames, "a", 1);
-  const actual = changePlayersHandler(state, action);
+  const actual = changePlayersHandler(state, action.payload);
 
   expect(actual.stage).toEqual(GameStage.ended);
   expect(actual).toMatchSnapshot();

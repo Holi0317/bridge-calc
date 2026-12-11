@@ -1,5 +1,5 @@
-import { EntryActions } from "./actions";
-import { ActionTypes } from "../action-types";
+import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
+import type { IEntryProps } from "./actions/set-entry-props";
 
 export interface IEntryState {
   rounds: number;
@@ -16,57 +16,52 @@ const defaultState: IEntryState = {
 };
 
 /**
- * Action handler for PLAYER_NAMES_SET.
- * Because it is fairly complex, this reducer is moved into a separate function.
- * (I don't want to look at this code with 8 space before each line ._.).
- * See entry-reducer.spec.ts for expected result on this.
- * ATTENTION: This function will mutate given state object
- * @param state - previous state of reducer
- * @param playerNames - original player names before updating
+ * Adjust the selected rounds after changing the number of players.
+ * See entry-reducer.spec.ts for expected results.
  */
-function playerNameAction(state: IEntryState, playerNames: string[]) {
+function playerNameAction(state: IEntryState, previousPlayerNum: number) {
   const newPlayerNum = state.playerNames.length;
   const newRounds = Math.floor(52 / newPlayerNum);
-  const playerNum = playerNames.length;
-  const oldRounds = Math.floor(52 / playerNum);
+  const oldRounds = Math.floor(52 / previousPlayerNum);
 
-  if (newPlayerNum > playerNum && newRounds <= state.rounds) {
+  if (newPlayerNum > previousPlayerNum && newRounds <= state.rounds) {
     // Add player and currently selected rounds is too large
     state.rounds = newRounds;
-  } else if (newPlayerNum < playerNum && state.rounds === oldRounds) {
+  } else if (newPlayerNum < previousPlayerNum && state.rounds === oldRounds) {
     // Remove player and currently selected rounds is at maximum (i.e. default)
     state.rounds = newRounds;
   }
 }
 
-export function entryReducer(
-  state: IEntryState = defaultState,
-  action: EntryActions,
-) {
-  switch (action.type) {
-    case ActionTypes.SET_ENTRY_PROPS: {
-      const { type, ...props } = action;
-      const res: IEntryState = {
-        ...state,
-        ...props,
-      };
-      if (res.startingRound > res.rounds) {
-        res.startingRound = 1;
-      }
-      playerNameAction(res, state.playerNames);
-      return res;
-    }
-    case ActionTypes.ADD_PLAYER: {
-      const res: IEntryState = {
-        ...state,
-        playerNames: [...state.playerNames, action.payload],
-      };
-      playerNameAction(res, state.playerNames);
-      return res;
-    }
-    case ActionTypes.RESET_ENTRY:
-      return defaultState;
-    default:
-      return state;
-  }
-}
+export const entrySlice = createSlice({
+  name: "ENTRY",
+  initialState: defaultState,
+  reducers: {
+    SET_PROPS: {
+      reducer: (state, action: PayloadAction<IEntryProps>) => {
+        const previousPlayerNum = state.playerNames.length;
+        Object.assign(state, action.payload);
+        if (state.startingRound > state.rounds) {
+          state.startingRound = 1;
+        }
+        playerNameAction(state, previousPlayerNum);
+      },
+      prepare(props: IEntryProps) {
+        return { payload: props };
+      },
+    },
+    ADD_PLAYER: (state, action: PayloadAction<string>) => {
+      const previousPlayerNum = state.playerNames.length;
+      state.playerNames.push(action.payload);
+      playerNameAction(state, previousPlayerNum);
+    },
+    RESET: {
+      reducer: () => defaultState,
+      prepare() {
+        return { payload: undefined };
+      },
+    },
+  },
+});
+
+export const entryReducer = entrySlice.reducer;

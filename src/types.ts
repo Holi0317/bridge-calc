@@ -1,16 +1,17 @@
 import { Dispatch as ReduxDispatch } from "redux";
-import { CurrentGameActions } from "./score-input/actions";
-import { EntryActions } from "./entry/actions";
 import { GameState } from "./score-input/reducer";
-import { IEntryState } from "./entry/entry-reducer";
-import { ISettingsState } from "./score-input/settings/reducer";
-import { GameSettingsActions } from "./score-input/settings/actions";
-import { IPrevGamesState } from "./prev-games/prev-games-reducer";
-import { PrevGamesActions } from "./prev-games/actions";
-import { IToastSingletonState } from "./toast-singleton/toast-singleton-reducer";
-import { IThemeState } from "./theme/theme-reducer";
-import { ToastSingletonActions } from "./toast-singleton/actions";
-import { ThemeActions } from "./theme/actions";
+import { IEntryState, entrySlice } from "./entry/entry-reducer";
+import { ISettingsState, settingsSlice } from "./score-input/settings/reducer";
+import {
+  IPrevGamesState,
+  prevGamesSlice,
+} from "./prev-games/prev-games-reducer";
+import {
+  IToastSingletonState,
+  toastSingletonSlice,
+} from "./toast-singleton/toast-singleton-reducer";
+import { IThemeState, themeSlice } from "./theme/theme-reducer";
+import { currentGameSlice } from "./score-input/reducer/reducer";
 
 export interface IPlayerMap<T> {
   [playerID: string]: T;
@@ -25,12 +26,18 @@ export interface IRootState {
   theme: IThemeState;
 }
 
+type SliceActions<
+  T extends {
+    actions: Record<string, (...args: never[]) => { type: string }>;
+  },
+> = ReturnType<T["actions"][keyof T["actions"]]>;
+
 export type Actions =
-  | CurrentGameActions
-  | EntryActions
-  | GameSettingsActions
-  | PrevGamesActions
-  | ToastSingletonActions
-  | ThemeActions;
+  | SliceActions<typeof currentGameSlice>
+  | SliceActions<typeof entrySlice>
+  | SliceActions<typeof settingsSlice>
+  | SliceActions<typeof prevGamesSlice>
+  | SliceActions<typeof toastSingletonSlice>
+  | SliceActions<typeof themeSlice>;
 
 export type Dispatch = ReduxDispatch<Actions>;

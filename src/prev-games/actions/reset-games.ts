@@ -1,12 +1,14 @@
-import { ActionTypes } from "../../action-types";
+import type { PayloadAction } from "@reduxjs/toolkit";
+import { prevGamesSlice } from "../prev-games-reducer";
 
-export interface IResetGamesAction {
-  type: ActionTypes.RESET_GAMES;
-}
+export type IResetGamesAction = PayloadAction<
+  undefined,
+  "PREV_GAMES/RESET_GAMES"
+>;
 
 /**
  * Clear previous games array from redux state tree.
  */
 export function resetGamesAtion(): IResetGamesAction {
-  return { type: ActionTypes.RESET_GAMES };
+  return prevGamesSlice.actions.RESET_GAMES();
 }

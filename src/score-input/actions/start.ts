@@ -1,9 +1,8 @@
+import type { PayloadAction } from "@reduxjs/toolkit";
 import { IPlayerMap } from "../../types";
-import { ActionTypes } from "../../action-types";
-import { cuid } from "../../utils";
+import { currentGameSlice } from "../reducer/reducer";
 
-export interface IStartAction {
-  type: ActionTypes.START;
+export interface IStartActionPayload {
   rounds: number;
   playerNames: IPlayerMap<string>;
   startTime: number;
@@ -11,16 +10,10 @@ export interface IStartAction {
   id: string;
 }
 
-/**
- * Helper function to Change player names array to object with random generated player ID as key.
- */
-function namesToMap(playerNames: string[]): IPlayerMap<string> {
-  const result: IPlayerMap<string> = {};
-  playerNames.forEach((name) => {
-    result[cuid()] = name;
-  });
-  return result;
-}
+export type IStartAction = PayloadAction<
+  IStartActionPayload,
+  "CURRENT_GAME/START"
+>;
 
 /**
  * Start a new game that overrides existing game.
@@ -35,12 +28,5 @@ export function startAction(
   playerNames: string[],
   startingRound: number,
 ): IStartAction {
-  return {
-    type: ActionTypes.START,
-    rounds,
-    playerNames: namesToMap(playerNames),
-    startTime: new Date().getTime(),
-    startingRound,
-    id: cuid(),
-  };
+  return currentGameSlice.actions.START(rounds, playerNames, startingRound);
 }

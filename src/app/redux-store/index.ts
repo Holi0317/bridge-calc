@@ -1,15 +1,25 @@
-// `legacy_createStore` is `createStore` without redux 5's runtime deprecation
-// warning; the RTK replacement is intentionally out of scope here.
-import { legacy_createStore as createStore, Store } from "redux";
-import { persistStore } from "redux-persist";
+import { configureStore } from "@reduxjs/toolkit";
+import {
+  FLUSH,
+  PAUSE,
+  PERSIST,
+  PURGE,
+  REGISTER,
+  REHYDRATE,
+  persistStore,
+} from "redux-persist";
+import { autoSave } from "../../redux-middlewares/auto-save";
 import { rootReducer } from "./root-reducer";
-import { devEnhancer, prodEnchancer } from "./enhancer";
 
-export const store = createStore(
-  rootReducer,
-  import.meta.env.MODE === "production" ? prodEnchancer() : devEnhancer(),
-);
-// redux-persist's typings predate redux 5: its `persistStore` parameter is
-// `Store<any, UnknownAction, unknown>`, and the app's `Actions` union lacks
-// UnknownAction's string index signature. The two are compatible at runtime.
-export const persistor = persistStore(store as Store);
+export const store = configureStore({
+  reducer: rootReducer,
+  devTools: import.meta.env.MODE !== "production",
+  middleware: (getDefaultMiddleware) =>
+    getDefaultMiddleware({
+      serializableCheck: {
+        ignoredActions: [FLUSH, REHYDRATE, PAUSE, PERSIST, PURGE, REGISTER],
+      },
+    }).concat(autoSave),
+});
+
+export const persistor = persistStore(store);

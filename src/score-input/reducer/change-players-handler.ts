@@ -2,11 +2,11 @@ import { mapValues, range } from "es-toolkit";
 import { toEndedState, toWaitingBidState } from "./converter";
 import { toFront } from "../../utils";
 import { IEndedState, IWaitingBidState, IWaitingWinState } from "./types";
-import { IChangePlayersAction } from "../actions/change-players";
+import type { IChangePlayersActionPayload } from "../actions/change-players";
 
 export function changePlayersHandler(
   rawState: IWaitingBidState | IWaitingWinState,
-  { newNames, rounds, maker, time }: IChangePlayersAction,
+  { newNames, rounds, maker, time }: IChangePlayersActionPayload,
 ): IWaitingBidState | IEndedState {
   // Short circuit. When action.rounds is less than current round
   if (rounds < rawState.currentRound) {

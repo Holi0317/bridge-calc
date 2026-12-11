@@ -4,22 +4,23 @@ import { toEndedState, toWaitingBidState } from "./converter";
 import { bidWinGenerator } from "./bid-win-generator";
 import { toFront } from "../../utils";
 import { GameState, IWaitingBidState, IWaitingWinState } from "./types";
-import { IWinAction } from "../actions/win";
+import type { IWinActionPayload } from "../actions/win";
 
 /**
  * Handler for WIN action
  */
 export function winHandler(
   state: IWaitingBidState | IWaitingWinState,
-  action: IWinAction,
+  action: IWinActionPayload,
 ): GameState {
   if (state.stage === GameStage.waitingBid) {
     return state;
   }
-  const win = action.win || state.win;
+  const { win: actionWin, time } = action;
+  const win = actionWin || state.win;
   if (state.rounds === state.currentRound) {
     // Last round
-    const newState = toEndedState(state, action.time);
+    const newState = toEndedState(state, time);
     return {
       ...newState,
       scores: computeScores(state.bid, win, state.scores),

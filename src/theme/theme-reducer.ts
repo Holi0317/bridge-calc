@@ -1,5 +1,4 @@
-import { ThemeActions } from "./actions";
-import { ActionTypes } from "../action-types";
+import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 
 export interface IThemeState {
   /** Currently selected theme */
@@ -13,22 +12,27 @@ const defaultState: IThemeState = {
   dark: false,
 };
 
-export function themeReducer(
-  state = defaultState,
-  action: ThemeActions,
-): IThemeState {
-  switch (action.type) {
-    case ActionTypes.SET_THEME:
-      return {
-        ...state,
-        theme: action.theme,
-      };
-    case ActionTypes.TOGGLE_DARK:
-      return {
-        ...state,
-        dark: !state.dark,
-      };
-    default:
-      return state;
-  }
-}
+export const themeSlice = createSlice({
+  name: "THEME",
+  initialState: defaultState,
+  reducers: {
+    SET_THEME: {
+      reducer: (state, action: PayloadAction<string>) => {
+        state.theme = action.payload;
+      },
+      prepare(theme: string) {
+        return { payload: theme };
+      },
+    },
+    TOGGLE_DARK: {
+      reducer: (state) => {
+        state.dark = !state.dark;
+      },
+      prepare() {
+        return { payload: undefined };
+      },
+    },
+  },
+});
+
+export const themeReducer = themeSlice.reducer;
