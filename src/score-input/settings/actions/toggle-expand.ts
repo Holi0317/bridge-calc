@@ -1,13 +1,11 @@
+import type { PayloadAction } from "@reduxjs/toolkit";
 import { PANEL } from "../panel";
-import { ActionTypes } from "../../../action-types";
+import { settingsSlice } from "../reducer";
 
-export interface IToggleExpandAction {
-  type: ActionTypes.TOGGLE_SETTING_PANEL;
-  /**
-   * The panel to be toggled.
-   */
-  panel: PANEL;
-}
+export type IToggleExpandAction = PayloadAction<
+  PANEL,
+  "GAME_SETTINGS/TOGGLE_SETTING_PANEL"
+>;
 
 /**
  * Toggle expansion state a setting panel
@@ -15,5 +13,5 @@ export interface IToggleExpandAction {
  * @param panel - The panel to be toggled
  */
 export function toggleExpandAction(panel: PANEL): IToggleExpandAction {
-  return { type: ActionTypes.TOGGLE_SETTING_PANEL, panel };
+  return settingsSlice.actions.TOGGLE_SETTING_PANEL(panel);
 }

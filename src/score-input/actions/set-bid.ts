@@ -1,10 +1,11 @@
+import type { PayloadAction } from "@reduxjs/toolkit";
 import { IPlayerMap } from "../../types";
-import { ActionTypes } from "../../action-types";
+import { currentGameSlice } from "../reducer/reducer";
 
-export interface ISetBidAction {
-  type: ActionTypes.SET_BID;
-  payload: IPlayerMap<number>;
-}
+export type ISetBidAction = PayloadAction<
+  IPlayerMap<number>,
+  "CURRENT_GAME/SET_BID"
+>;
 
 /**
  * Set the bid property in current game cache.
@@ -13,5 +14,5 @@ export interface ISetBidAction {
  * @param payload - A map that maps player ID to their bid choice
  */
 export function setBidAction(payload: IPlayerMap<number>): ISetBidAction {
-  return { type: ActionTypes.SET_BID, payload };
+  return currentGameSlice.actions.SET_BID(payload);
 }

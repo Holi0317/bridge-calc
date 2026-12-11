@@ -1,11 +1,13 @@
+import type { PayloadAction } from "@reduxjs/toolkit";
 import { IPlayerMap } from "../../types";
-import { ActionTypes } from "../../action-types";
+import { currentGameSlice } from "../reducer/reducer";
 
-export interface IWinAction {
-  type: ActionTypes.WIN;
-  win?: IPlayerMap<number>;
+export interface IWinActionPayload {
+  win: IPlayerMap<number> | undefined;
   time: number;
 }
+
+export type IWinAction = PayloadAction<IWinActionPayload, "CURRENT_GAME/WIN">;
 
 /**
  * End winning process in bridge game.
@@ -15,5 +17,5 @@ export interface IWinAction {
  * If this is not defined, win property in currentGame state will be used as fallback.
  */
 export function winAction(win?: IPlayerMap<number>): IWinAction {
-  return { type: ActionTypes.WIN, win, time: new Date().getTime() };
+  return currentGameSlice.actions.WIN(win);
 }

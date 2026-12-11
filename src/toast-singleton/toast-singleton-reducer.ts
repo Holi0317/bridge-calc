@@ -1,5 +1,5 @@
-import { ToastSingletonActions } from "./actions";
-import { ActionTypes } from "../action-types";
+import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
+import type { IShowToastActionPayload } from "./actions/show-toast";
 
 export interface IToastSingletonState {
   open: boolean;
@@ -13,23 +13,29 @@ const defaultState: IToastSingletonState = {
   autoHideDuration: 3000,
 };
 
-export function toastSingletonReducer(
-  state = defaultState,
-  action: ToastSingletonActions,
-): IToastSingletonState {
-  switch (action.type) {
-    case ActionTypes.SHOW_TOAST:
-      return {
-        open: true,
-        message: action.message,
-        autoHideDuration: action.autoHideDuration,
-      };
-    case ActionTypes.CLOSE_TOAST:
-      return {
-        ...state,
-        open: false,
-      };
-    default:
-      return state;
-  }
-}
+export const toastSingletonSlice = createSlice({
+  name: "TOAST",
+  initialState: defaultState,
+  reducers: {
+    SHOW: {
+      reducer: (state, action: PayloadAction<IShowToastActionPayload>) => {
+        state.open = true;
+        state.message = action.payload.message;
+        state.autoHideDuration = action.payload.autoHideDuration;
+      },
+      prepare(message: string, autoHideDuration = 3000) {
+        return { payload: { message, autoHideDuration } };
+      },
+    },
+    CLOSE: {
+      reducer: (state) => {
+        state.open = false;
+      },
+      prepare() {
+        return { payload: undefined };
+      },
+    },
+  },
+});
+
+export const toastSingletonReducer = toastSingletonSlice.reducer;

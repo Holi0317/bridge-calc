@@ -1,12 +1,11 @@
-import { ActionTypes } from "../../action-types";
+import type { PayloadAction } from "@reduxjs/toolkit";
+import { themeSlice } from "../theme-reducer";
 
-export interface IToggleDarkAction {
-  type: ActionTypes.TOGGLE_DARK;
-}
+export type IToggleDarkAction = PayloadAction<undefined, "THEME/TOGGLE_DARK">;
 
 /**
  * Toggle if dark theme should be used or not.
  */
 export function toggleDarkAction(): IToggleDarkAction {
-  return { type: ActionTypes.TOGGLE_DARK };
+  return themeSlice.actions.TOGGLE_DARK();
 }

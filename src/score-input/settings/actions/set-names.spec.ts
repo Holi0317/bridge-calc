@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { ActionTypes } from "../../../action-types";
+
 import { genMap } from "../../../../test-fixtures/current-game-states";
 import { setNamesAction, setNamesFromArrayAction } from "./set-names";
 import type { PlayerName } from "../selectors/name-input-list-source";
@@ -7,8 +7,8 @@ import type { PlayerName } from "../selectors/name-input-list-source";
 test("it should return set names action", () => {
   const newNames = genMap("John", "Mark", "Mary");
   const expected = {
-    type: ActionTypes.SET_NAMES,
-    newNames,
+    type: "GAME_SETTINGS/SET_NAMES",
+    payload: newNames,
   };
   const actual = setNamesAction(newNames);
   expect(actual).toEqual(expected);
@@ -20,8 +20,8 @@ test("from array form should set names", () => {
     ["b", "Joe"],
   ];
   const expected = {
-    type: ActionTypes.SET_NAMES,
-    newNames: {
+    type: "GAME_SETTINGS/SET_NAMES",
+    payload: {
       a: "John",
       b: "Joe",
     },

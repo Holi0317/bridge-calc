@@ -1,12 +1,11 @@
-import { ActionTypes } from "../../action-types";
+import type { PayloadAction } from "@reduxjs/toolkit";
+import { entrySlice } from "../entry-reducer";
 
-export interface IResetAction {
-  type: ActionTypes.RESET_ENTRY;
-}
+export type IResetAction = PayloadAction<undefined, "ENTRY/RESET">;
 
 /**
  * Reset state to default one.
  */
 export function resetAction(): IResetAction {
-  return { type: ActionTypes.RESET_ENTRY };
+  return entrySlice.actions.RESET();
 }

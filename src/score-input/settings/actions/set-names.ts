@@ -1,14 +1,12 @@
-import { ActionTypes } from "../../../action-types";
+import type { PayloadAction } from "@reduxjs/toolkit";
 import { IPlayerMap } from "../../../types";
 import { PlayerName } from "../selectors/name-input-list-source";
+import { settingsSlice } from "../reducer";
 
-export interface ISetNamesAction {
-  type: ActionTypes.SET_NAMES;
-  /**
-   * New name map to be set.
-   */
-  newNames: IPlayerMap<string>;
-}
+export type ISetNamesAction = PayloadAction<
+  IPlayerMap<string>,
+  "GAME_SETTINGS/SET_NAMES"
+>;
 
 /**
  * Set names state in settings UI.
@@ -16,14 +14,11 @@ export interface ISetNamesAction {
  * @param newNames - New name map to be set.
  */
 export function setNamesAction(newNames: IPlayerMap<string>): ISetNamesAction {
-  return { type: ActionTypes.SET_NAMES, newNames };
+  return settingsSlice.actions.SET_NAMES(newNames);
 }
 
 export function setNamesFromArrayAction(
   newNames: PlayerName[],
 ): ISetNamesAction {
-  return {
-    type: ActionTypes.SET_NAMES,
-    newNames: Object.fromEntries(newNames),
-  };
+  return setNamesAction(Object.fromEntries(newNames));
 }

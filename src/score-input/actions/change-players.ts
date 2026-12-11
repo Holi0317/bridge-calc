@@ -1,13 +1,18 @@
+import type { PayloadAction } from "@reduxjs/toolkit";
 import { IPlayerMap } from "../../types";
-import { ActionTypes } from "../../action-types";
+import { currentGameSlice } from "../reducer/reducer";
 
-export interface IChangePlayersAction {
-  type: ActionTypes.CHANGE_PLAYERS;
+export interface IChangePlayersActionPayload {
   newNames: IPlayerMap<string>;
   maker: string;
   rounds: number;
   time: number;
 }
+
+export type IChangePlayersAction = PayloadAction<
+  IChangePlayersActionPayload,
+  "CURRENT_GAME/CHANGE_PLAYERS"
+>;
 
 /**
  * Change players of current game.
@@ -37,11 +42,5 @@ export function changePlayersAction(
   maker: string,
   rounds: number,
 ): IChangePlayersAction {
-  return {
-    type: ActionTypes.CHANGE_PLAYERS,
-    newNames,
-    maker,
-    rounds,
-    time: new Date().getTime(),
-  };
+  return currentGameSlice.actions.CHANGE_PLAYERS(newNames, maker, rounds);
 }

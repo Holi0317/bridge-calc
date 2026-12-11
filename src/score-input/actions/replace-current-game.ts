@@ -1,13 +1,14 @@
+import type { PayloadAction } from "@reduxjs/toolkit";
 import { GameState } from "../reducer";
-import { ActionTypes } from "../../action-types";
+import { currentGameSlice } from "../reducer/reducer";
 
-export interface IReplaceCurrentGameAction {
-  type: ActionTypes.REPLACE_CURRENT_GAME;
-  payload: GameState;
-}
+export type IReplaceCurrentGameAction = PayloadAction<
+  GameState,
+  "CURRENT_GAME/REPLACE_CURRENT_GAME"
+>;
 
 export function replaceCurrentGameAction(
   payload: GameState,
 ): IReplaceCurrentGameAction {
-  return { type: ActionTypes.REPLACE_CURRENT_GAME, payload };
+  return currentGameSlice.actions.REPLACE_CURRENT_GAME(payload);
 }

@@ -15,12 +15,12 @@ afterEach(() => {
 
 test("it should generate state according to action", () => {
   const action = startAction(13, playerNames, 1);
-  const actual = start(action);
+  const actual = start(action.payload);
   expect(actual).toMatchSnapshot();
 });
 
 test("Starting in the middle of the game should work", () => {
   const action = startAction(13, playerNames, 5);
-  const actual = start(action);
+  const actual = start(action.payload);
   expect(actual).toMatchSnapshot();
 });

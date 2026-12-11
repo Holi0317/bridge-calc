@@ -1,17 +1,15 @@
+import type { PayloadAction } from "@reduxjs/toolkit";
 import { randomName } from "../../example-names";
-import { ActionTypes } from "../../action-types";
+import { entrySlice } from "../entry-reducer";
 
-export interface IAddPlayerAction {
-  type: ActionTypes.ADD_PLAYER;
-  payload: string;
-}
+export type IAddPlayerAction = PayloadAction<string, "ENTRY/ADD_PLAYER">;
 
 /**
  * Add a new player for entry options.
  * @parm payload - The name of new player
  */
 export function addPlayerAction(payload: string): IAddPlayerAction {
-  return { type: ActionTypes.ADD_PLAYER, payload };
+  return entrySlice.actions.ADD_PLAYER(payload);
 }
 
 /**

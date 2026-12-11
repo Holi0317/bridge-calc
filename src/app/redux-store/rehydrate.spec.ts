@@ -1,9 +1,6 @@
 import { beforeEach, describe, expect, test } from "vitest";
-import {
-  legacy_createStore as createStore,
-  combineReducers,
-  Store,
-} from "redux";
+import { configureStore } from "@reduxjs/toolkit";
+import { combineReducers, Store } from "redux";
 import { persistStore } from "redux-persist";
 import { currentGameReducer } from "../../score-input/reducer";
 import { startAction } from "../../score-input/actions/start";
@@ -31,8 +28,8 @@ const PERSIST_KEY = "persist:root";
  * have before it is written to storage.
  */
 function buildCaptureStore() {
-  return createStore(
-    combineReducers({
+  return configureStore({
+    reducer: combineReducers({
       entry: entryReducer,
       gameSettings: settingsReducer,
       currentGame: currentGameReducer,
@@ -40,7 +37,7 @@ function buildCaptureStore() {
       toastSingleton: toastSingletonReducer,
       theme: themeReducer,
     }),
-  );
+  });
 }
 
 /**
@@ -91,7 +88,7 @@ function rehydrateStore(): Promise<{
   store: Store<IRootState & PersistPartial>;
   persistor: ReturnType<typeof persistStore>;
 }> {
-  const store = createStore(rootReducer);
+  const store = configureStore({ reducer: rootReducer });
   return new Promise((resolve) => {
     const persistor = persistStore(store as unknown as Store, {}, () =>
       resolve({

@@ -1,16 +1,13 @@
+import type { PayloadAction } from "@reduxjs/toolkit";
 import { GameState } from "../../score-input/reducer";
 import { PrevGameEntry } from "../types";
 import { gameStateToPrevGame } from "../converter";
-import { ActionTypes } from "../../action-types";
+import { prevGamesSlice } from "../prev-games-reducer";
 
-export interface ISaveGameAction {
-  type: ActionTypes.SAVE_GAME;
-  /**
-   * Content of the game to be saved.
-   * If undefined, no-op will be done (as to handle null in GameState).
-   */
-  entry: PrevGameEntry | null;
-}
+export type ISaveGameAction = PayloadAction<
+  PrevGameEntry | null,
+  "PREV_GAMES/SAVE_GAME"
+>;
 
 /**
  * Save current game to prevGame state.
@@ -20,8 +17,7 @@ export interface ISaveGameAction {
  * @param state - Game state to be saved
  */
 export function saveGameAction(state: GameState): ISaveGameAction {
-  if (state == null) {
-    return { type: ActionTypes.SAVE_GAME, entry: null };
-  }
-  return { type: ActionTypes.SAVE_GAME, entry: gameStateToPrevGame(state) };
+  return prevGamesSlice.actions.SAVE_GAME(
+    state === null ? null : gameStateToPrevGame(state),
+  );
 }

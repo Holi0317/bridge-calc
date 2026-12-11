@@ -1,13 +1,11 @@
-import { ActionTypes } from "../../../action-types";
+import type { PayloadAction } from "@reduxjs/toolkit";
 import { GameState } from "../../reducer";
+import { settingsSlice } from "../reducer";
 
-export interface IInitSettingsAction {
-  type: ActionTypes.INIT_SETTINGS;
-  /**
-   * Game state to be followed for setting settings state.
-   */
-  state: GameState;
-}
+export type IInitSettingsAction = PayloadAction<
+  GameState,
+  "GAME_SETTINGS/INIT_SETTINGS"
+>;
 
 /**
  * Initiate state of settings section by given game state.
@@ -15,5 +13,5 @@ export interface IInitSettingsAction {
  * @param state - Game state of on-going session
  */
 export function initSettingsAction(state: GameState): IInitSettingsAction {
-  return { type: ActionTypes.INIT_SETTINGS, state };
+  return settingsSlice.actions.INIT_SETTINGS(state);
 }

@@ -1,10 +1,11 @@
+import type { PayloadAction } from "@reduxjs/toolkit";
 import { IPlayerMap } from "../../types";
-import { ActionTypes } from "../../action-types";
+import { currentGameSlice } from "../reducer/reducer";
 
-export interface ISetWinAction {
-  type: ActionTypes.SET_WIN;
-  payload: IPlayerMap<number>;
-}
+export type ISetWinAction = PayloadAction<
+  IPlayerMap<number>,
+  "CURRENT_GAME/SET_WIN"
+>;
 
 /**
  * Set the win property in current game cache.
@@ -13,5 +14,5 @@ export interface ISetWinAction {
  * @param payload - A map that maps player ID to their win choice
  */
 export function setWinAction(payload: IPlayerMap<number>): ISetWinAction {
-  return { type: ActionTypes.SET_WIN, payload };
+  return currentGameSlice.actions.SET_WIN(payload);
 }

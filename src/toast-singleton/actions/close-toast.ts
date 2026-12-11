@@ -1,9 +1,8 @@
-import { ActionTypes } from "../../action-types";
+import type { PayloadAction } from "@reduxjs/toolkit";
+import { toastSingletonSlice } from "../toast-singleton-reducer";
 
-export interface ICloseToastAction {
-  type: ActionTypes.CLOSE_TOAST;
-}
+export type ICloseToastAction = PayloadAction<undefined, "TOAST/CLOSE">;
 
 export function closeToastAction(): ICloseToastAction {
-  return { type: ActionTypes.CLOSE_TOAST };
+  return toastSingletonSlice.actions.CLOSE();
 }
