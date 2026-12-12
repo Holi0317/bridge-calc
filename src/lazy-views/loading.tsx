@@ -1,6 +1,21 @@
 import * as React from "react";
+import { keyframes } from "@emotion/react";
+import { styled } from "@mui/material/styles";
 import { Spinner } from "../material/spinner";
-import classes from "./loading.module.css";
+
+const show = keyframes`
+  0%, 50% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+`;
+
+const LoadingContainer = styled("div")({
+  animation: `${show} 1s linear`,
+});
 
 const DELAY_MS = 200;
 
@@ -22,8 +37,8 @@ export function RouteLoading() {
   }
 
   return (
-    <div className={classes.container}>
+    <LoadingContainer>
       <Spinner />
-    </div>
+    </LoadingContainer>
   );
 }

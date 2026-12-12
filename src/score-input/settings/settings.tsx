@@ -5,16 +5,16 @@ import { RoundManagement } from "./round-management";
 import { SettingsInitializer } from "./settings-initializer";
 import { ChangeMaker } from "./change-maker";
 import { ProtectedView } from "../protected-view";
-import classes from "./settings.module.css";
+import { PanelContainer } from "./settings.styles";
 
 export function SettingsImpl() {
   return (
     <Container>
-      <div className={classes.panelContainer}>
+      <PanelContainer>
         <NameEdit />
         <ChangeMaker />
         <RoundManagement />
-      </div>
+      </PanelContainer>
 
       <SettingsInitializer />
     </Container>

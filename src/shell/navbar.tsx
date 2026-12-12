@@ -6,10 +6,18 @@ import Toolbar from "@mui/material/Toolbar";
 import IconButton from "@mui/material/IconButton";
 import Typography from "@mui/material/Typography";
 import Tooltip from "@mui/material/Tooltip";
+import { styled } from "@mui/material/styles";
 import ActionHelp from "@mui/icons-material/Help";
 import NavigationArrowBack from "@mui/icons-material/ArrowBack";
 import { Titles } from "./titles";
-import classes from "./navbar.module.css";
+
+const NavbarToolbar = styled(Toolbar)({
+  flexGrow: 1,
+});
+
+const Title = styled(Typography)({
+  flex: 1,
+});
 
 export function Navbar() {
   const { t } = useTranslation();
@@ -19,21 +27,18 @@ export function Navbar() {
 
   return (
     <AppBar position="static">
-      <Toolbar className={classes.toolbar}>
+      <NavbarToolbar>
         {hasBackBtn && (
           <Tooltip title={t("Back to menu")}>
-            <IconButton
-              className={classes.backBtn}
-              onClick={() => navigate("/")}
-            >
+            <IconButton onClick={() => navigate("/")}>
               <NavigationArrowBack width="24px" height="24px" />
             </IconButton>
           </Tooltip>
         )}
 
-        <Typography variant="h6" color="inherit" className={classes.title}>
+        <Title variant="h6" color="inherit">
           <Titles />
-        </Typography>
+        </Title>
 
         <Tooltip title={t("Help")}>
           <IconButton
@@ -44,7 +49,7 @@ export function Navbar() {
             <ActionHelp width="24px" height="24px" />
           </IconButton>
         </Tooltip>
-      </Toolbar>
+      </NavbarToolbar>
     </AppBar>
   );
 }

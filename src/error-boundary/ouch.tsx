@@ -1,6 +1,37 @@
 import * as React from "react";
 import { useTranslation } from "react-i18next";
-import classes from "./ouch.module.css";
+import { styled } from "@mui/material/styles";
+
+const CenterContainer = styled("div")({
+  height: "100%",
+  margin: "0.5em",
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+  flexFlow: "column",
+  textAlign: "center",
+});
+
+const Text = styled("div")({
+  color: "var(--text-color)",
+});
+
+const SadFace = styled(Text)({
+  fontWeight: 700,
+  fontSize: 72,
+  paddingBottom: "1em",
+});
+
+const ErrorMessage = styled(Text)({
+  fontWeight: 200,
+  fontSize: 12,
+});
+
+const ReloadLink = styled("div")({
+  color: "#428bca",
+  textDecoration: "underline",
+  cursor: "pointer",
+});
 
 function reload() {
   window.location.reload();
@@ -14,15 +45,15 @@ export function Ouch({ error }: IOuchProps) {
   const { t } = useTranslation();
 
   return (
-    <div className={classes.centerContainer}>
-      <div className={classes.sadFace}>:-(</div>
-      <div className={classes.text}>{t("Ouch! An error has occurred.")}</div>
-      <div className={classes.reloadLink} onClick={reload}>
+    <CenterContainer>
+      <SadFace>:-(</SadFace>
+      <Text>{t("Ouch! An error has occurred.")}</Text>
+      <ReloadLink onClick={reload}>
         {t("Hopefully your data is safe. Refresh page may fix the problem.")}
-      </div>
-      <div className={classes.errorMessage}>
+      </ReloadLink>
+      <ErrorMessage>
         {t("Error message: {{message}}", { message: error.message })}
-      </div>
-    </div>
+      </ErrorMessage>
+    </CenterContainer>
   );
 }

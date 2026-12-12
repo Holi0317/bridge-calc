@@ -6,8 +6,23 @@ import IconButton from "@mui/material/IconButton";
 import TextField from "@mui/material/TextField";
 import Tooltip from "@mui/material/Tooltip";
 import ActionDelete from "@mui/icons-material/Delete";
-import { DragHandle } from "./drag-handle";
-import classes from "./name-input-list.module.css";
+import { DragHandle, Handle } from "./drag-handle";
+import { styled } from "@mui/material/styles";
+
+const ItemContainer = styled("div", {
+  shouldForwardProp: (prop) => prop !== "dragging",
+})<{ dragging: boolean }>(({ dragging }) => ({
+  display: "flex",
+  flexDirection: "row",
+  alignItems: "center",
+  ...(dragging && {
+    position: "relative",
+    zIndex: 1,
+    [`& ${Handle}`]: {
+      cursor: ["move", "grabbing"],
+    },
+  }),
+}));
 
 interface ISortableItemProps {
   /** Stable row id; dnd-kit sorts by id, not by position. */
@@ -37,14 +52,10 @@ export function SortableItem({
   } = useSortable({ id });
 
   return (
-    <div
+    <ItemContainer
       ref={setNodeRef}
       style={{ transform: CSS.Transform.toString(transform), transition }}
-      className={
-        isDragging
-          ? `${classes.itemContainer} ${classes.dragging}`
-          : classes.itemContainer
-      }
+      dragging={isDragging}
     >
       <DragHandle
         setActivatorNodeRef={setActivatorNodeRef}
@@ -68,6 +79,6 @@ export function SortableItem({
           <ActionDelete width="24px" height="24px" />
         </IconButton>
       </Tooltip>
-    </div>
+    </ItemContainer>
   );
 }

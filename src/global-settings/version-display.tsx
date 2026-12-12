@@ -1,7 +1,18 @@
 import * as React from "react";
 import { useTranslation } from "react-i18next";
 import Typography from "@mui/material/Typography";
-import classes from "./version-display.module.css";
+import { styled } from "@mui/material/styles";
+
+const Text = styled("div")({
+  paddingTop: "0.5em",
+  "& a": {
+    color: "#ff4081",
+    textDecoration: "none",
+  },
+  "& a:hover": {
+    textDecoration: "underline",
+  },
+});
 
 // Variables are injected by Vite
 declare const VERSION: string;
@@ -11,7 +22,7 @@ export function VersionDisplay() {
   const { t } = useTranslation();
 
   return (
-    <div className={classes.text}>
+    <Text>
       <Typography variant="caption">
         {t("Version: {{version}}", { version: `${VERSION}-${HASH}` })}
       </Typography>
@@ -24,6 +35,6 @@ export function VersionDisplay() {
           {t("See Changelog")}
         </a>
       </Typography>
-    </div>
+    </Text>
   );
 }

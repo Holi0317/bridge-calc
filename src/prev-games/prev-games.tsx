@@ -15,7 +15,11 @@ import { showGameModalAction } from "./actions/game-modal";
 import { havePrevGamesSelector } from "./selectors/have-prev-games";
 import { reversedPrevGamesSelector } from "./selectors/reversed-prev-games";
 import { PrevGameEntry } from "./types";
-import classes from "./prev-games.module.css";
+import { styled } from "@mui/material/styles";
+
+const PrevGameContainer = styled("div")({
+  marginTop: "1em",
+});
 
 export function PrevGames() {
   const { t } = useTranslation();
@@ -49,7 +53,7 @@ export function PrevGames() {
   if (havePrevGame) {
     return (
       <Container>
-        <div className={classes.prevGameContainer}>
+        <PrevGameContainer>
           <Typography variant="h4" gutterBottom>
             {t("Click on an entry for details")}
           </Typography>
@@ -63,7 +67,7 @@ export function PrevGames() {
               />
             ))}
           </List>
-        </div>
+        </PrevGameContainer>
         <GameModal />
         <ResetModal />
       </Container>

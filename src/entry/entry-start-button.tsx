@@ -5,7 +5,19 @@ import Button from "@mui/material/Button";
 import { entryOptionsValidator, isEntryOptionsValid } from "./entry-validator";
 import { startAction } from "../score-input/actions/start";
 import { useAppDispatch, useAppSelector } from "../hooks";
-import classes from "./entry.module.css";
+import { styled } from "@mui/material/styles";
+
+const StartButtonContainer = styled("div")({
+  marginTop: "1em",
+  display: "flex",
+  flexDirection: "row",
+  alignItems: "center",
+});
+
+const ErrorMessage = styled("span")({
+  color: "var(--error-text-color)",
+  paddingLeft: "1em",
+});
 
 export function EntryStartButton() {
   const { t } = useTranslation();
@@ -26,7 +38,7 @@ export function EntryStartButton() {
   };
 
   return (
-    <div className={classes.startBtnContainer}>
+    <StartButtonContainer>
       <Button
         variant="contained"
         color="primary"
@@ -35,7 +47,7 @@ export function EntryStartButton() {
       >
         {t("Start")}
       </Button>
-      <span className={classes.errorMessage}>{miscError}</span>
-    </div>
+      <ErrorMessage>{miscError}</ErrorMessage>
+    </StartButtonContainer>
   );
 }

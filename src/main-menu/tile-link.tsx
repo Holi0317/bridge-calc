@@ -1,6 +1,14 @@
 import * as React from "react";
 import { Link } from "react-router-dom";
-import classes from "./tile.module.css";
+import { styled } from "@mui/material/styles";
+
+const linkStyles = {
+  color: "inherit",
+  textDecoration: "none",
+};
+
+const ExternalLink = styled("a")(linkStyles);
+const InternalLink = styled(Link)(linkStyles);
 
 export interface ITileLinkProps {
   /**
@@ -24,14 +32,14 @@ export interface ITileLinkProps {
 export function TileLink({ to, external, target, children }: ITileLinkProps) {
   if (external) {
     return (
-      <a href={to} target={target} className={classes.link} rel="noopener">
+      <ExternalLink href={to} target={target} rel="noopener">
         {children}
-      </a>
+      </ExternalLink>
     );
   }
   return (
-    <Link to={to} target={target} className={classes.link}>
+    <InternalLink to={to} target={target}>
       {children}
-    </Link>
+    </InternalLink>
   );
 }

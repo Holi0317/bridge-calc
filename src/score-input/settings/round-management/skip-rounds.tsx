@@ -1,6 +1,5 @@
 import * as React from "react";
 import { useTranslation } from "react-i18next";
-import Button from "@mui/material/Button";
 import { skipAction } from "../../actions/skip";
 import { initSettingsAction } from "../actions/init-settings";
 import { showToastAction } from "../../../toast-singleton/actions/show-toast";
@@ -8,7 +7,7 @@ import { remainingRoundsSelector } from "../../selectors/remaining-rounds";
 import { currentRoundSelector } from "../../selectors/current-round";
 import { useAppDispatch, useAppSelector } from "../../../hooks";
 import AccordionDetails from "@mui/material/AccordionDetails";
-import classes from "../settings.module.css";
+import { SkipRoundsButton } from "../settings.styles";
 
 export function SkipRounds() {
   const { t } = useTranslation();
@@ -48,28 +47,22 @@ export function SkipRounds() {
 
   return (
     <AccordionDetails>
-      <Button
-        variant="outlined"
-        className={classes.skipRoundsBtn}
-        onClick={skipRounds(1)}
-      >
+      <SkipRoundsButton variant="outlined" onClick={skipRounds(1)}>
         {t("Skip this round")}
-      </Button>
-      <Button
+      </SkipRoundsButton>
+      <SkipRoundsButton
         variant="outlined"
-        className={classes.skipRoundsBtn}
         disabled={remainingRounds <= 1}
         onClick={skipRounds(remainingRounds - 1)}
       >
         {t("Skip to last round")}
-      </Button>
-      <Button
+      </SkipRoundsButton>
+      <SkipRoundsButton
         variant="outlined"
-        className={classes.skipRoundsBtn}
         onClick={skipRounds(remainingRounds)}
       >
         {t("End game")}
-      </Button>
+      </SkipRoundsButton>
     </AccordionDetails>
   );
 }

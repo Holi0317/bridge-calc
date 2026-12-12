@@ -13,11 +13,6 @@ export default defineConfig(({ mode }) => ({
   build: {
     outDir: "dist",
   },
-  css: {
-    modules: {
-      localsConvention: "camelCaseOnly",
-    },
-  },
   define: {
     global: "globalThis",
     "process.env.NODE_ENV": JSON.stringify(mode),

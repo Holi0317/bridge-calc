@@ -7,7 +7,12 @@ import GetApp from "@mui/icons-material/GetApp";
 import { addRandomPlayerAction } from "./actions/add-player";
 import { setImportOpenAction } from "./actions/set-entry-props";
 import { useAppDispatch } from "../hooks";
-import classes from "./entry.module.css";
+import { styled } from "@mui/material/styles";
+
+const ActionButtonContainer = styled("div")({
+  display: "flex",
+  justifyContent: "space-between",
+});
 
 export function EntryActionButtons() {
   const { t } = useTranslation();
@@ -17,7 +22,7 @@ export function EntryActionButtons() {
   const setImportOpen = (open: boolean) => dispatch(setImportOpenAction(open));
 
   return (
-    <div className={classes.actionButtonContainer}>
+    <ActionButtonContainer>
       <Tooltip title={t("Add player")}>
         <IconButton onClick={addRandomPlayer}>
           <ContentAdd width="28px" height="28px" />
@@ -29,6 +34,6 @@ export function EntryActionButtons() {
           <GetApp width="28px" height="28px" />
         </IconButton>
       </Tooltip>
-    </div>
+    </ActionButtonContainer>
   );
 }

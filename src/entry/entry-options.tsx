@@ -7,7 +7,16 @@ import {
 } from "./actions/set-entry-props";
 import { optionsSourcesSelector } from "./selectors/options-sources";
 import { useAppDispatch, useAppSelector } from "../hooks";
-import classes from "./entry.module.css";
+import { styled } from "@mui/material/styles";
+
+const OptionsRootContainer = styled("div")({
+  display: "flex",
+  flexDirection: "column",
+});
+
+const OptionsDropdown = styled(Dropdown)({
+  width: "100% !important",
+});
 
 export function EntryOptions() {
   const { t } = useTranslation();
@@ -22,22 +31,20 @@ export function EntryOptions() {
     dispatch(setStartingRoundAction(value));
 
   return (
-    <div className={classes.optionsRootContainer}>
-      <Dropdown
+    <OptionsRootContainer>
+      <OptionsDropdown
         label={t("Number of rounds")}
-        className={classes.optionsDropdown}
         value={rounds}
         source={sources.rounds}
         onChange={setRounds}
       />
 
-      <Dropdown
+      <OptionsDropdown
         label={t("Starting round")}
-        className={classes.optionsDropdown}
         value={startingRound}
         source={sources.startingRound}
         onChange={setStartingRound}
       />
-    </div>
+    </OptionsRootContainer>
   );
 }

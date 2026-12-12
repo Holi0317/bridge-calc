@@ -6,9 +6,29 @@ import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import TableCell from "@mui/material/TableCell";
 import TableBody from "@mui/material/TableBody";
+import { styled } from "@mui/material/styles";
 import { computeData } from "./compute-data";
 import type { GameState } from "../reducer";
-import classes from "./scoreboard.module.css";
+
+const TableContainer = styled(Paper)({
+  overflowX: "auto",
+});
+
+const ScoreboardTableElement = styled(Table)({
+  whiteSpace: "nowrap",
+});
+
+const ScoreTableCell = styled(TableCell, {
+  shouldForwardProp: (prop) => prop !== "$negative",
+})<{ $negative?: boolean }>(({ $negative }) => ({
+  color: $negative ? "var(--error-text-color) !important" : undefined,
+}));
+
+const TotalScoreRow = styled(TableRow)({
+  "& td": {
+    fontWeight: "bold",
+  },
+});
 
 interface IScoreboardTableProps {
   entry: NonNullable<GameState>;
@@ -21,8 +41,8 @@ export function ScoreboardTable({ entry, mini }: IScoreboardTableProps) {
     computeData(entry);
 
   return (
-    <Paper className={classes.tableContainer}>
-      <Table className={classes.table}>
+    <TableContainer>
+      <ScoreboardTableElement>
         <TableHead>
           {/* Player names */}
           <TableRow>
@@ -38,13 +58,13 @@ export function ScoreboardTable({ entry, mini }: IScoreboardTableProps) {
             <TableRow>
               <TableCell>{t("Previous round score")}</TableCell>
               {Object.entries(prevScores).map(([playerID, score]) => (
-                <TableCell
+                <ScoreTableCell
                   align="right"
                   key={playerID}
-                  className={score < 0 ? classes.errorText : ""}
+                  $negative={score < 0}
                 >
                   {score}
-                </TableCell>
+                </ScoreTableCell>
               ))}
             </TableRow>
           ) : (
@@ -52,31 +72,31 @@ export function ScoreboardTable({ entry, mini }: IScoreboardTableProps) {
               <TableRow key={i}>
                 <TableCell>{t("Round {{n}}", { n: i })}</TableCell>
                 {Object.entries(scores).map(([playerID, score]) => (
-                  <TableCell
+                  <ScoreTableCell
                     align="right"
                     key={playerID}
-                    className={score[i - 1] < 0 ? classes.errorText : ""}
+                    $negative={score[i - 1] < 0}
                   >
                     {score[i - 1]}
-                  </TableCell>
+                  </ScoreTableCell>
                 ))}
               </TableRow>
             ))
           )}
 
           {/* Total scores */}
-          <TableRow className={classes.totalScore}>
+          <TotalScoreRow>
             <TableCell>{t("Total score")}</TableCell>
             {Object.entries(totalScores).map(([playerID, total]) => (
-              <TableCell
+              <ScoreTableCell
                 align="right"
                 key={playerID}
-                className={total < 0 ? classes.errorText : ""}
+                $negative={total < 0}
               >
                 {total}
-              </TableCell>
+              </ScoreTableCell>
             ))}
-          </TableRow>
+          </TotalScoreRow>
 
           {/* Rank */}
           <TableRow>
@@ -88,7 +108,7 @@ export function ScoreboardTable({ entry, mini }: IScoreboardTableProps) {
             ))}
           </TableRow>
         </TableBody>
-      </Table>
-    </Paper>
+      </ScoreboardTableElement>
+    </TableContainer>
   );
 }
