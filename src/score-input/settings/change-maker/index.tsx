@@ -10,7 +10,7 @@ import { toggleExpandAction } from "../actions/toggle-expand";
 import { PANEL } from "../panel";
 import { MakerEditor } from "./maker-editor";
 import { useAppDispatch, useAppSelector } from "../../../hooks";
-import classes from "../settings.module.css";
+import { PanelHeading, PanelSubheading } from "../settings.styles";
 
 export function ChangeMaker() {
   const { t } = useTranslation();
@@ -32,19 +32,12 @@ export function ChangeMaker() {
       onChange={() => toggleExpand(PANEL.CHANGE_MAKER)}
     >
       <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-        <div className={classes.panelHeading}>
-          <Typography className={classes.heading}>
-            {t("Change maker")}
-          </Typography>
-        </div>
-        <div className={classes.panelSubheading}>
-          <Typography
-            className={classes.secondaryHeading}
-            color="textSecondary"
-          >
-            {subHeading}
-          </Typography>
-        </div>
+        <PanelHeading>
+          <Typography>{t("Change maker")}</Typography>
+        </PanelHeading>
+        <PanelSubheading>
+          <Typography color="textSecondary">{subHeading}</Typography>
+        </PanelSubheading>
       </AccordionSummary>
 
       <MakerEditor />

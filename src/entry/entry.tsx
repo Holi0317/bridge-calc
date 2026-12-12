@@ -8,14 +8,18 @@ import { EntryActionButtons } from "./entry-action-buttons";
 import { CollapsedEntryOptions } from "./collapsed-entry-options";
 import { EntryStartButton } from "./entry-start-button";
 import { ImportNamesDialog } from "./import-names";
-import classes from "./entry.module.css";
+import { styled } from "@mui/material/styles";
+
+const Heading = styled("h3")({
+  color: "var(--text-color)",
+});
 
 export function Entry() {
   const { t } = useTranslation();
 
   return (
     <Container>
-      <h3 className={classes.text}>{t("Player Names")}</h3>
+      <Heading>{t("Player Names")}</Heading>
       <EntryPlayerList />
       <EntryActionButtons />
       <Divider />

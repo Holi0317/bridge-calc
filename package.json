@@ -48,7 +48,6 @@
     "reselect": "^5.3.0"
   },
   "devDependencies": {
-    "@eslint/css": "^2.0.1",
     "@eslint/js": "^10.0.1",
     "@playwright/test": "1.65.2",
     "@types/node": "24.19.4",

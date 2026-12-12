@@ -4,8 +4,12 @@ import MenuItem from "@mui/material/MenuItem";
 import FormControl from "@mui/material/FormControl";
 import InputLabel from "@mui/material/InputLabel";
 import FormHelperText from "@mui/material/FormHelperText";
+import { styled } from "@mui/material/styles";
 import { cuid } from "../utils";
-import classes from "./dropdown.module.css";
+
+const StyledSelect = styled(Select)({
+  minWidth: 150,
+});
 
 export interface IDropdownSource<T extends number | string> {
   value: T;
@@ -38,16 +42,12 @@ export class Dropdown<
     return (
       <FormControl error={error != null} margin="normal">
         <InputLabel htmlFor={this._uid}>{label}</InputLabel>
-        <Select
+        <StyledSelect
           {...rest}
           // Required for the outlined notch: carves a gap in the border for
           // the floating label (MUI v5+ removed the implicit context path).
           label={label}
           inputProps={{ name: label, id: this._uid }}
-          classes={{
-            root: classes.dropdownRoot,
-            select: classes.dropdownSelectMenu,
-          }}
           onChange={this.handleChange}
         >
           {source.map((item) => (
@@ -59,7 +59,7 @@ export class Dropdown<
               {item.label}
             </MenuItem>
           ))}
-        </Select>
+        </StyledSelect>
         {error != null && <FormHelperText>{error}</FormHelperText>}
       </FormControl>
     );

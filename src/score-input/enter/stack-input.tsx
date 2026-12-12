@@ -1,6 +1,7 @@
 import * as React from "react";
 import { useTranslation } from "react-i18next";
 import Typography from "@mui/material/Typography";
+import { styled } from "@mui/material/styles";
 import { Dropdown } from "../../material/dropdown";
 import { GameStage } from "../game-stage";
 import { stageSelector } from "../selectors/stage";
@@ -14,7 +15,46 @@ import { winStackInputSourceSelector } from "../selectors/win-stack-input-source
 import { setBidAction } from "../actions/set-bid";
 import { setWinAction } from "../actions/set-win";
 import { useAppSelector, useAppDispatch } from "../../hooks";
-import classes from "./stack-input.module.css";
+
+const TableContainer = styled("div")({
+  overflowX: "auto",
+  overflowY: "hidden",
+});
+
+const Table = styled("table")({
+  tableLayout: "fixed",
+  whiteSpace: "nowrap",
+  "& tr": {
+    height: "3.5em",
+  },
+});
+
+const Head = styled("thead")({
+  "& th": {
+    textAlign: "left",
+    width: "300px",
+    minWidth: "100px",
+    display: "table-cell",
+    fontWeight: "bold",
+    fontSize: "16px",
+  },
+});
+
+const Body = styled("tbody")({
+  "& .MuiSelect-select": {
+    minWidth: 150,
+  },
+  "& td": {
+    width: "300px",
+    minWidth: "100px",
+  },
+  "& td:first-of-type": {
+    paddingRight: "0.5em",
+    display: "table-cell",
+    fontSize: "16px",
+    fontWeight: 400,
+  },
+});
 
 export function StackInput() {
   const { t } = useTranslation();
@@ -59,9 +99,9 @@ export function StackInput() {
   };
 
   return (
-    <div className={classes.tableContainer}>
-      <table className={classes.table}>
-        <thead className={classes.head}>
+    <TableContainer>
+      <Table>
+        <Head>
           <tr>
             <th />
             {playerOrder.map((playerID) => (
@@ -70,8 +110,8 @@ export function StackInput() {
               </Typography>
             ))}
           </tr>
-        </thead>
-        <tbody className={classes.body}>
+        </Head>
+        <Body>
           <tr>
             <Typography component="td">{t("Bid")}</Typography>
             {playerOrder.map((playerID) => (
@@ -103,8 +143,8 @@ export function StackInput() {
               </td>
             ))}
           </tr>
-        </tbody>
-      </table>
-    </div>
+        </Body>
+      </Table>
+    </TableContainer>
   );
 }

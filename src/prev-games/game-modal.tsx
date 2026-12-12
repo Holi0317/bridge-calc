@@ -20,7 +20,11 @@ import { deleteGameAction } from "./actions/delete-game";
 import { closeGameModalAction } from "./actions/game-modal";
 import { replaceCurrentGameAction } from "../score-input/actions/replace-current-game";
 import { PrevGameEntry } from "./types";
-import classes from "./prev-games.module.css";
+import { styled } from "@mui/material/styles";
+
+const FlexTypography = styled(Typography)({
+  flex: 1,
+});
 
 function GameModalView() {
   const { t } = useTranslation();
@@ -58,14 +62,14 @@ function GameModalView() {
       aria-labelledby="game-modal-title"
     >
       {fullScreen ? (
-        <AppBar className={classes.appBar}>
+        <AppBar>
           <Toolbar>
             <IconButton color="inherit" onClick={close} aria-label="Close">
               <CloseIcon />
             </IconButton>
-            <Typography variant="h6" color="inherit" className={classes.flex}>
+            <FlexTypography variant="h6" color="inherit">
               {t("Previous game details")}
-            </Typography>
+            </FlexTypography>
             <Button color="inherit" onClick={delEntry}>
               <Typography variant="subtitle1" color="inherit">
                 {t("Load")}

@@ -10,7 +10,7 @@ import { expandedPanelSelector } from "../selectors/expanded-panel";
 import { PANEL } from "../panel";
 import { NameEditor } from "./name-editor";
 import { useAppDispatch, useAppSelector } from "../../../hooks";
-import classes from "../settings.module.css";
+import { PanelHeading, PanelSubheading } from "../settings.styles";
 
 export function NameEdit() {
   const { t } = useTranslation();
@@ -32,19 +32,12 @@ export function NameEdit() {
       onChange={() => toggleExpand(PANEL.NAME_EDIT)}
     >
       <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-        <div className={classes.panelHeading}>
-          <Typography className={classes.heading}>
-            {t("Edit players")}
-          </Typography>
-        </div>
-        <div className={classes.panelSubheading}>
-          <Typography
-            className={classes.secondaryHeading}
-            color="textSecondary"
-          >
-            {subHeading}
-          </Typography>
-        </div>
+        <PanelHeading>
+          <Typography>{t("Edit players")}</Typography>
+        </PanelHeading>
+        <PanelSubheading>
+          <Typography color="textSecondary">{subHeading}</Typography>
+        </PanelSubheading>
       </AccordionSummary>
 
       <NameEditor />

@@ -9,7 +9,7 @@ import { toggleExpandAction } from "../actions/toggle-expand";
 import { PANEL } from "../panel";
 import { SkipRounds } from "./skip-rounds";
 import { useAppDispatch, useAppSelector } from "../../../hooks";
-import classes from "../settings.module.css";
+import { PanelHeading, PanelSubheading } from "../settings.styles";
 
 export function RoundManagement() {
   const { t } = useTranslation();
@@ -25,19 +25,14 @@ export function RoundManagement() {
       onChange={() => toggleExpand(PANEL.ROUND_MANAGEMENT)}
     >
       <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-        <div className={classes.panelHeading}>
-          <Typography className={classes.heading}>
-            {t("Skip rounds")}
-          </Typography>
-        </div>
-        <div className={classes.panelSubheading}>
-          <Typography
-            className={classes.secondaryHeading}
-            color="textSecondary"
-          >
+        <PanelHeading>
+          <Typography>{t("Skip rounds")}</Typography>
+        </PanelHeading>
+        <PanelSubheading>
+          <Typography color="textSecondary">
             {t("Jump to other rounds")}
           </Typography>
-        </div>
+        </PanelSubheading>
       </AccordionSummary>
 
       <SkipRounds />

@@ -17,7 +17,11 @@ import {
 } from "@dnd-kit/sortable";
 import { SortableItem } from "./item";
 import { INameInputListProps, Setter } from "./types";
-import classes from "./name-input-list.module.css";
+import { styled } from "@mui/material/styles";
+
+const Container = styled("div")({
+  width: "100%",
+});
 
 /**
  * Create a change handler for change in input.
@@ -115,7 +119,7 @@ export function NameInputList<T, V>({
       onDragEnd={handleDragEnd}
     >
       <SortableContext items={keys} strategy={verticalListSortingStrategy}>
-        <div className={classes.container}>
+        <Container>
           {values.map((value, index) => (
             <SortableItem
               key={keys[index]}
@@ -126,7 +130,7 @@ export function NameInputList<T, V>({
               remove={removeHandler(index)}
             />
           ))}
-        </div>
+        </Container>
       </SortableContext>
     </DndContext>
   );

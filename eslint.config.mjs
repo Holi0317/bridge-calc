@@ -1,7 +1,6 @@
 // @ts-check
 import { defineConfig } from "eslint/config";
 import js from "@eslint/js";
-import css from "@eslint/css";
 import tseslint from "typescript-eslint";
 import prettier from "eslint-config-prettier";
 import globals from "globals";
@@ -95,21 +94,6 @@ export default defineConfig(
     files: ["**/*.{js,cjs,mjs}"],
     rules: {
       "@typescript-eslint/no-require-imports": "off",
-    },
-  },
-
-  // CSS: correctness-focused rules only; Prettier handles formatting.
-  {
-    ...css.configs.recommended,
-    files: ["**/*.css"],
-    language: "css/css",
-    rules: {
-      ...css.configs.recommended.rules,
-      // Legacy MUI v1 overrides rely on !important.
-      "css/no-important": "off",
-      // Theme custom properties are assigned from JS at runtime
-      // (src/theme/selectors/css-props.ts), not from any stylesheet.
-      "css/no-invalid-properties": ["error", { allowUnknownVariables: true }],
     },
   },
 

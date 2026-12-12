@@ -1,6 +1,7 @@
 import * as React from "react";
 import { useTranslation } from "react-i18next";
 import Button from "@mui/material/Button";
+import { styled } from "@mui/material/styles";
 import { GameStage } from "../game-stage";
 import { stageSelector } from "../selectors/stage";
 import { isStackInputValid } from "./stack-input-validator";
@@ -8,7 +9,16 @@ import { bidAction } from "../actions/bid";
 import { winAction } from "../actions/win";
 import { undoAction } from "../actions/undo";
 import { useAppSelector, useAppDispatch } from "../../hooks";
-import classes from "./action-buttons.module.css";
+
+const ButtonContainer = styled("div")({
+  marginTop: "0.5em",
+  paddingTop: "0.5em",
+  display: "flex",
+});
+
+const Stretch = styled("div")({
+  flexGrow: 1,
+});
 
 export function ActionButtons() {
   const { t } = useTranslation();
@@ -35,7 +45,7 @@ export function ActionButtons() {
   };
 
   return (
-    <div className={classes.btnContainer}>
+    <ButtonContainer>
       <Button
         variant="contained"
         color="primary"
@@ -44,10 +54,10 @@ export function ActionButtons() {
       >
         {t("Next")}
       </Button>
-      <div className={classes.stretch} />
+      <Stretch />
       <Button variant="contained" disabled={undoDisabled} onClick={undo}>
         {t("Undo")}
       </Button>
-    </div>
+    </ButtonContainer>
   );
 }
