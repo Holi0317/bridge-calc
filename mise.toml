@@ -2,7 +2,48 @@
 node = "24"
 pnpm = "latest"
 actionlint = "latest"
+gh = "latest"
 hk = "latest"
 
 [settings]
 lockfile = true
+
+[tasks.release]
+description = "Bump the version, push a tag, and create a GitHub release"
+usage = 'arg "<version>" help="Release version (major.minor.patch)"'
+shell = "bash -c"
+run = '''
+set -euo pipefail
+
+version="${usage_version#v}"
+if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+([+-][0-9A-Za-z.-]+)?$ ]]; then
+  echo "Invalid version: $usage_version (expected major.minor.patch)" >&2
+  exit 2
+fi
+tag="v${version}"
+
+if [[ "$(git branch --show-current)" != "main" ]]; then
+  echo "Releases must be created from main." >&2
+  exit 1
+fi
+if [[ -n "$(git status --porcelain)" ]]; then
+  echo "Releases require a clean working tree." >&2
+  exit 1
+fi
+
+gh auth status
+git fetch origin main --tags
+
+if [[ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]]; then
+  echo "main must match origin/main before releasing." >&2
+  exit 1
+fi
+if git rev-parse --verify --quiet "refs/tags/${tag}" >/dev/null; then
+  echo "Tag already exists: $tag" >&2
+  exit 1
+fi
+
+pnpm version "$version" --message "Bump version to %s"
+git push --atomic origin main "$tag"
+gh release create "$tag" --title "$tag Release" --generate-notes
+'''
