@@ -4,6 +4,8 @@ A simple calculator for German Bridge
 
 [Stable release](https://bridge.holi0317.net)
 
+[Staging release](https://main-bridge-calc.hollis-wu.workers.dev/) (deploy from main branch)
+
 ## Overview
 
 Bridge calc helps to calculate score for a German Bridge game.
@@ -25,6 +27,16 @@ pnpm test:visual:update
 ```
 
 Playwright writes failure screenshots, image diffs, traces, and its HTML report to ignored `test-results/` and `playwright-report/` directories. CI uploads these diagnostics when the visual job fails.
+
+## Release
+
+Releases must be created from a clean, up-to-date `main` checkout. Authenticate the GitHub CLI with `gh auth login`, and configure the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repository secrets for deployment.
+
+```sh
+mise run release 2.3.0
+```
+
+The task bumps `package.json`, creates the version commit and `v2.3.0` tag, pushes both atomically, and creates a GitHub Release with generated notes. The tag triggers CI, build, and visual tests; a successful pipeline deploys the release to Cloudflare.
 
 ## Bug report
 
