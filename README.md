@@ -30,13 +30,20 @@ Playwright writes failure screenshots, image diffs, traces, and its HTML report 
 
 ## Release
 
-Releases must be created from a clean, up-to-date `main` checkout. Authenticate the GitHub CLI with `gh auth login`, and configure the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repository secrets for deployment.
+Release preparation must start from a clean, up-to-date `main` checkout. Authenticate the GitHub CLI with `gh auth login`, and configure the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repository secrets for deployment.
 
 ```sh
-mise run release 2.3.0
+mise run release:prepare 2.3.0
 ```
 
-The task bumps `package.json`, creates the version commit and `v2.3.0` tag, pushes both atomically, and creates a GitHub Release with generated notes. The tag triggers CI, build, and visual tests; a successful pipeline deploys the release to Cloudflare.
+The task creates a release branch, bumps `package.json`, and opens a pull request. After the required checks pass, squash-merge the PR, then publish it:
+
+```sh
+git switch main
+mise run release:publish 2.3.0
+```
+
+The publish task fast-forwards `main`, verifies the merged version, pushes the `v2.3.0` tag, and creates a GitHub Release with generated notes. The tag triggers CI, build, and visual tests; a successful pipeline deploys the release to Cloudflare.
 
 ## Bug report
 
