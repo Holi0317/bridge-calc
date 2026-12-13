@@ -112,6 +112,6 @@ export async function capture(page: Page, name: string) {
   await expect(page).toHaveScreenshot(name, {
     fullPage: true,
     // The version contains the current Git hash, which changes every commit.
-    mask: [page.getByText(/2\.2\.2-[0-9a-f]+/)],
+    mask: [page.getByText(/\d+\.\d+\.\d+-[0-9a-f]+/)],
   });
 }
